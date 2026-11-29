@@ -1113,14 +1113,27 @@
     function num(x) { return typeof x === 'number' ? x : fn(x, '')(); }
     function vec(a) { return (Array.isArray(a) ? a : [a]).map(num); }
     function rango(a) { return [num(a[0]), num(a[1])]; }
+    /* color por una expresión en x, y, z: cf=expr; cr=mín,máx; pal=altura|divergente */
+    function colorF(e) {
+      if (!e.cf) return null; var g = fn(e.cf, 'x,y,z'), R = e.cr ? rango(e.cr) : [0, 1], pal = e.pal || 'altura';
+      return function (q) { return window.V3D.paleta(pal, (g(q[0], q[1], q[2]) - R[0]) / ((R[1] - R[0]) || 1)); };
+    }
     function f3(r, vars) { var F = r.map(function (e) { return fn(e, vars); }); return function (a, b) { return [F[0](a, b), F[1](a, b), F[2](a, b)]; }; }
 
     /* cada constructor recibe el avance s ∈ (0, 1] para animar su aparición */
     var HACE = {
       graf: function (S, e, s, en) { var f = fn(e.f, 'x,y'), X = rango(e.x), Y = rango(e.y);
-        return S.grafica(f, [X[0], X[1], Y[0], Y[0] + (Y[1] - Y[0]) * s], { en: en, color: e.color || 'altura', opacidad: e.op || 0.88, zc: e.zc && rango(e.zc), n: e.n || 48, alambre: 6 }); },
+        return S.grafica(f, [X[0], X[1], Y[0], Y[0] + (Y[1] - Y[0]) * s], { en: en, color: colorF(e) || e.color || 'altura', opacidad: e.op || 0.88, zc: e.zc && rango(e.zc), n: e.n || 48, alambre: 6 }); },
+      impl: function (S, e, s, en) { // F(x,y,z)=0: para cada (x,y) se busca la raíz z en el intervalo dado
+        var F = fn(e.f, 'x,y,z'), X = rango(e.x), Y = rango(e.y), Z = rango(e.z);
+        function raiz(x, y) { var n = 48, a = Z[0], fa = F(x, y, a);
+          for (var i = 1; i <= n; i++) { var b = Z[0] + (Z[1] - Z[0]) * i / n, fb = F(x, y, b);
+            if (isFinite(fa) && isFinite(fb) && (fa <= 0) !== (fb <= 0)) { for (var k = 0; k < 30; k++) { var m = (a + b) / 2, fm = F(x, y, m); if ((fm <= 0) === (fa <= 0)) { a = m; fa = fm; } else b = m; } return (a + b) / 2; }
+            a = b; fa = fb; }
+          return NaN; }
+        return S.grafica(raiz, [X[0], X[1], Y[0], Y[0] + (Y[1] - Y[0]) * s], { en: en, color: e.color || 'altura', opacidad: e.op || 0.85, n: e.n || 56, alambre: 7 }); },
       sup: function (S, e, s, en) { var r = f3(e.r, 'u,v'), U = rango(e.u), V = rango(e.v);
-        return S.parametrica(r, [U[0], U[1], V[0], V[0] + (V[1] - V[0]) * s], { en: en, color: e.color || 'altura', opacidad: e.op || 0.82, n: e.n || 48, alambre: 6 }); },
+        return S.parametrica(r, [U[0], U[1], V[0], V[0] + (V[1] - V[0]) * s], { en: en, color: colorF(e) || e.color || 'altura', opacidad: e.op || 0.82, n: e.n || 48, alambre: 6 }); },
       curva: function (S, e, s, en) { var r = f3(e.r, 't'), T = rango(e.t);
         return S.curva(function (t) { return r(t); }, [T[0], T[0] + (T[1] - T[0]) * Math.max(s, 0.01)], { en: en, color: e.color || K.c2, grosor: e.g || 0.045, n: 200 }); },
       nivel: function (S, e, s, en) {
@@ -1220,8 +1233,9 @@
         if (!ok) return;
         if (anima) { S.quita(anima); anima = null; }
         for (var i = 0; i < N; i++) if (!capas[i]) capas[i] = S.capa();
-        for (i = n; i < N; i++) S.limpia(capas[i]);
-        for (i = 0; i < n - 1; i++) if (!capas[i].children.length) construye(i, 1);
+        var desde = 0; for (i = 0; i < n; i++) if (G.pasos[i].solo) desde = i;
+        for (i = 0; i < N; i++) if (i >= n || i < desde) S.limpia(capas[i]);
+        for (i = desde; i < n - 1; i++) if (!capas[i].children.length) construye(i, 1);
         var k = n - 1; if (capas[k].children.length && n <= prev) { S.pinta(); return; }
         if (reducido) { construye(k, 1); return; }
         var t0 = null, D = 900;
@@ -1230,7 +1244,7 @@
       }
       cu._ve = ve; cu._dbg = function () { return { ok: ok, actual: actual, capas: capas.map(function (c) { return c.children.length; }) }; };
       ant.onclick = function () { ve(actual - 1); }; sig.onclick = function () { ve(actual + 1); };
-      todo.onclick = function () { if (!ok) return; if (anima) { S.quita(anima); anima = null; } for (var i = 0; i < N; i++) { if (!capas[i]) capas[i] = S.capa(); construye(i, 1); } actual = N; pinta(); };
+      todo.onclick = function () { if (!ok) return; if (anima) { S.quita(anima); anima = null; } var desde = 0; for (var i = 0; i < N; i++) { if (G.pasos[i].solo) desde = i; if (!capas[i]) capas[i] = S.capa(); } for (i = 0; i < N; i++) { if (i >= desde) construye(i, 1); else S.limpia(capas[i]); } actual = N; pinta(); };
       actual = 1; pinta();
       // los números de paso del texto llevan la figura a ese paso
       var sol = cu.closest('.pbody, .slide, details');

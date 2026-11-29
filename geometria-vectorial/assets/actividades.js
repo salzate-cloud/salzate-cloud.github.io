@@ -60,6 +60,14 @@
       (Array.isArray(p) ? p : [p]).forEach(function (h) { var id = bloques.length; bloques.push({ id: id, html: h, dist: false }); g.push(id); });
       esperados.push(g);
     });
+    /* órdenes alternativos: D.orden (índices de pasos; sublista = intercambiables) y D.alt */
+    var candidatos = [esperados];
+    if (D.orden) {
+      var idPaso = esperados.map(function (g) { return g[0]; });
+      candidatos = [D.orden].concat(D.alt || []).map(function (o) {
+        return o.map(function (x) { return (Array.isArray(x) ? x : [x]).map(function (i) { return idPaso[i]; }); });
+      });
+    }
     (D.distractores || []).forEach(function (h) { bloques.push({ id: bloques.length, html: h, dist: true }); });
     var cuerpo = el.querySelector('.abody');
     var hayDist = (D.distractores || []).length > 0;
@@ -139,6 +147,17 @@
 
     /* verificación: posición por posición, respetando grupos intercambiables */
     function evalua() {
+      var mejor = null;
+      candidatos.forEach(function (c) {
+        var r = evaluaCon(c);
+        var pr = function (x) { return [x.completo ? 1 : 0, x.primeroMal < 0 ? x.dados.length : x.primeroMal, x.marcas.filter(Boolean).length]; };
+        if (!mejor) { mejor = r; return; }
+        var a = pr(r), m = pr(mejor);
+        for (var i = 0; i < 3; i++) { if (a[i] !== m[i]) { if (a[i] > m[i]) mejor = r; return; } }
+      });
+      return mejor;
+    }
+    function evaluaCon(esperados) {
       var dados = Array.prototype.map.call(prueba.querySelectorAll('.bloque'), function (b) { return +b.getAttribute('data-id'); });
       var marcas = [], k = 0, primeroMal = -1;
       esperados.forEach(function (g) {

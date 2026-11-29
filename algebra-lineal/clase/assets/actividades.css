@@ -250,3 +250,7 @@ html.sin-animacion *,html.sin-animacion *::before,html.sin-animacion *::after{an
 .katex-display.kd-parte .katex-html>.base{margin:2px 0}
 .katex-display.kd-parte .katex-html>.tag{position:static;display:block;text-align:right;margin-top:.15em}
 .caja table,.formulario section table{break-inside:avoid}
+/* figura de la actividad (ordena / error) */
+.act figure.actfig{margin:4px auto 14px;max-width:360px;text-align:center}
+.act figure.actfig svg.actfig{width:100%;height:auto;max-height:260px;display:block;margin:0 auto}
+.slide .act figure.actfig svg.actfig{max-height:30vh}
