@@ -140,7 +140,7 @@ tr.f{transform:none}
 /* barra inferior */
 .barra-prog{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,102,51,.12);z-index:20}
 .barra-prog i{display:block;height:100%;background:var(--verde);transition:width .3s}
-.pie-d{position:absolute;left:0;right:0;bottom:5px;height:46px;display:flex;align-items:center;gap:6px;padding:0 16px;z-index:21;font-family:var(--sans);font-size:13px;color:var(--gris);pointer-events:none}
+.pie-d{position:absolute;left:0;right:0;bottom:5px;height:46px;display:flex;align-items:center;gap:6px;padding:0 16px 0 104px;z-index:21;font-family:var(--sans);font-size:13px;color:var(--gris);pointer-events:none}
 .pie-d>*{pointer-events:auto}
 .pie-d .tit-d{margin-right:auto;opacity:.8}
 .pie-d button{font:inherit;font-size:15px;border:1px solid #cfdcd4;background:rgba(255,255,255,.88);color:var(--verdeO);border-radius:9px;height:32px;min-width:34px;padding:0 9px;cursor:pointer}
@@ -231,3 +231,5 @@ ol.incisos>li>strong:first-child{margin-right:.25em}
 .slide.actividad .act .abody:has(>figure.actfig)>*{grid-column:1}
 .slide.actividad .act .abody>figure.actfig{grid-column:2;grid-row:1/span 30;max-width:none;width:100%;margin:6px 0 0;position:sticky;top:0}
 .slide.actividad .act figure.actfig svg.actfig{max-height:440px}
+.figu figure.interp svg{width:100%;height:auto;max-height:470px;display:block;margin:0 auto}
+.figu figure.interp figcaption{font-size:16px;color:var(--gris,#5a5a5a);text-align:center;margin-top:6px}
