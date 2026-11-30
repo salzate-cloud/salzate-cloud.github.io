@@ -201,5 +201,203 @@
   "w": 1275,
   "h": 1650,
   "v": "39ded188"
+ },
+ "en-taller01-metodo-directo": {
+  "titulo": "Workshop 1 · Proof methods: the direct method",
+  "curso": "Basic Geometry",
+  "paginas": 5,
+  "w": 1275,
+  "h": 1650,
+  "v": "40875fe6",
+  "lang": "en"
+ },
+ "en-taller02-contrarreciproco-absurdo-casos": {
+  "titulo": "Workshop 2 · Proof methods: contrapositive, contradiction and cases",
+  "curso": "Basic Geometry",
+  "paginas": 8,
+  "w": 1275,
+  "h": 1650,
+  "v": "fbf3742d",
+  "lang": "en"
+ },
+ "en-taller03-nociones-geometria": {
+  "titulo": "Workshop 3 · Basic notions of Euclidean geometry",
+  "curso": "Basic Geometry",
+  "paginas": 9,
+  "w": 1275,
+  "h": 1650,
+  "v": "0976f434",
+  "lang": "en"
+ },
+ "en-taller04-triangulos": {
+  "titulo": "Workshop 4 · Triangles and congruence",
+  "curso": "Basic Geometry",
+  "paginas": 10,
+  "w": 1275,
+  "h": 1650,
+  "v": "3d32124d",
+  "lang": "en"
+ },
+ "en-taller05-perpendiculares-paralelas": {
+  "titulo": "Workshop 5 · Perpendicularity and parallelism",
+  "curso": "Basic Geometry",
+  "paginas": 8,
+  "w": 1275,
+  "h": 1650,
+  "v": "fc1d456e",
+  "lang": "en"
+ },
+ "en-taller06-aplicaciones-paralelismo": {
+  "titulo": "Workshop 6 · Applications of parallelism: notable angles and segments",
+  "curso": "Basic Geometry",
+  "paginas": 7,
+  "w": 1275,
+  "h": 1650,
+  "v": "2aab1732",
+  "lang": "en"
+ },
+ "en-taller07-paralelogramos": {
+  "titulo": "Workshop 7 · Polygons and parallelograms",
+  "curso": "Basic Geometry",
+  "paginas": 9,
+  "w": 1275,
+  "h": 1650,
+  "v": "2b14f318",
+  "lang": "en"
+ },
+ "en-taller08-base-media": {
+  "titulo": "Workshop 8 · The midsegment",
+  "curso": "Basic Geometry",
+  "paginas": 7,
+  "w": 1275,
+  "h": 1650,
+  "v": "0fbc5bbf",
+  "lang": "en"
+ },
+ "en-taller09-areas": {
+  "titulo": "Workshop 9 · Areas and perimeters",
+  "curso": "Basic Geometry",
+  "paginas": 7,
+  "w": 1275,
+  "h": 1650,
+  "v": "2df8a06a",
+  "lang": "en"
+ },
+ "en-taller10-semejanza": {
+  "titulo": "Workshop 10 · Similarity of triangles",
+  "curso": "Basic Geometry",
+  "paginas": 8,
+  "w": 1275,
+  "h": 1650,
+  "v": "23365d4d",
+  "lang": "en"
+ },
+ "en-taller11-circunferencia": {
+  "titulo": "Workshop 11 · The circle: chords, arcs and tangents",
+  "curso": "Basic Geometry",
+  "paginas": 6,
+  "w": 1275,
+  "h": 1650,
+  "v": "a5baf80f",
+  "lang": "en"
+ },
+ "en-taller12-circunferencia-problemas": {
+  "titulo": "Workshop 12 · Circles: angles, metric relations and areas",
+  "curso": "Basic Geometry",
+  "paginas": 11,
+  "w": 1275,
+  "h": 1650,
+  "v": "91f23eaa",
+  "lang": "en"
+ },
+ "en-taller13-volumenes": {
+  "titulo": "Workshop 13 · Areas and volumes of solids",
+  "curso": "Basic Geometry",
+  "paginas": 8,
+  "w": 1275,
+  "h": 1650,
+  "v": "351bb14e",
+  "lang": "en"
+ },
+ "en-taller14-coordenadas": {
+  "titulo": "Workshop 14 · Coordinates on the line and in the plane",
+  "curso": "Basic Geometry",
+  "paginas": 6,
+  "w": 1275,
+  "h": 1650,
+  "v": "90d1daec",
+  "lang": "en"
+ },
+ "en-taller15-eleccion-coordenadas": {
+  "titulo": "Workshop 15 · Choosing suitable coordinates",
+  "curso": "Basic Geometry",
+  "paginas": 4,
+  "w": 1275,
+  "h": 1650,
+  "v": "01ab21e2",
+  "lang": "en"
+ },
+ "en-taller16-ecuaciones-recta": {
+  "titulo": "Workshop 16 · Equations of the line",
+  "curso": "Basic Geometry",
+  "paginas": 5,
+  "w": 1275,
+  "h": 1650,
+  "v": "11b4e066",
+  "lang": "en"
+ },
+ "en-taller17-ecuacion-general": {
+  "titulo": "Workshop 17 · General equation of the line and distances",
+  "curso": "Basic Geometry",
+  "paginas": 5,
+  "w": 1275,
+  "h": 1650,
+  "v": "b505c2a6",
+  "lang": "en"
+ },
+ "en-taller18-rectas-espacio": {
+  "titulo": "Workshop 18 · Lines and planes in space",
+  "curso": "Basic Geometry",
+  "paginas": 5,
+  "w": 1275,
+  "h": 1650,
+  "v": "40591374",
+  "lang": "en"
+ },
+ "en-taller19-vectores-plano": {
+  "titulo": "Workshop 19 · Vectors in the plane",
+  "curso": "Basic Geometry",
+  "paginas": 5,
+  "w": 1275,
+  "h": 1650,
+  "v": "37efa13f",
+  "lang": "en"
+ },
+ "en-taller20-colinealidad-bases": {
+  "titulo": "Workshop 20 · Collinearity, linear independence and bases",
+  "curso": "Basic Geometry",
+  "paginas": 5,
+  "w": 1275,
+  "h": 1650,
+  "v": "463c9aa1",
+  "lang": "en"
+ },
+ "en-taller21-vectores-espacio": {
+  "titulo": "Workshop 21 · Vectors in space",
+  "curso": "Basic Geometry",
+  "paginas": 6,
+  "w": 1275,
+  "h": 1650,
+  "v": "cf3a7fea",
+  "lang": "en"
+ },
+ "en-taller22-producto-interno": {
+  "titulo": "Workshop 22 · The inner product",
+  "curso": "Basic Geometry",
+  "paginas": 6,
+  "w": 1275,
+  "h": 1650,
+  "v": "be441b4f",
+  "lang": "en"
  }
 }
