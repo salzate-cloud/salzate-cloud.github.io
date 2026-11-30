@@ -10,6 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Enlaces internos rotos
         run: python3 .github/auditoria/enlaces.py .
+      - name: Vista previa al compartir y sitemap
+        run: python3 .github/auditoria/estatico.py
   render:
     runs-on: ubuntu-latest
     steps:
