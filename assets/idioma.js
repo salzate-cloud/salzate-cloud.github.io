@@ -114,6 +114,7 @@
     if (hueco && hueco.classList.contains('esp')) hueco.parentNode.insertBefore(c, hueco.nextSibling);
     else if (hueco) hueco.appendChild(c);
     else { c.classList.add('flotante'); document.body.appendChild(c); }
+    var pb = c.parentNode; if (pb && pb !== document.body && pb.scrollWidth > pb.clientWidth + 1) pb.style.flexWrap = 'wrap';  // barras angostas (celular)
     cajas.push(c);
   }
   var css = document.createElement('style');
