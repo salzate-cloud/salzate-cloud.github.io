@@ -74,10 +74,22 @@
     t0 = null;
   });
 
+  /* Pantalla completa. Safari de iPhone no permite pantalla completa de una página:
+     allí se esconde el botón y la tecla F no hace nada (antes lanzaba un error). */
+  var raiz = document.documentElement;
+  var pedir = raiz.requestFullscreen || raiz.webkitRequestFullscreen;
+  if (!pedir) document.querySelectorAll('[data-accion="pantalla"]').forEach(function (b) { b.style.display = 'none'; });
   function pantalla() {
     var d = document;
-    if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    else { var el = d.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen).call(el); }
+    try {
+      if (d.fullscreenElement || d.webkitFullscreenElement) {
+        var salir = d.exitFullscreen || d.webkitExitFullscreen;
+        if (salir) salir.call(d);
+      } else if (pedir) {
+        var p = pedir.call(raiz);
+        if (p && p.catch) p.catch(function () {});
+      }
+    } catch (e) { /* el navegador rechazó la pantalla completa: no es un error de la clase */ }
   }
   /* ---------- índice (vista general) ---------- */
   var ind = document.querySelector('.indice-diapos');
