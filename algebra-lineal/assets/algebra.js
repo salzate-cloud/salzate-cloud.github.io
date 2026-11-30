@@ -247,7 +247,7 @@
   A['gauss-jordan'] = function (c) {
     var cu = c.querySelector('.acuerpo');
     var EJ = { 'Ejemplo 3×4': '1 2 0 1\n2 4 1 3\n-1 -2 1 0', 'Rango completo 3×3': '2 1 1\n4 3 3\n8 7 9', 'Sistema aumentado': '1 1 1 6\n0 2 5 -4\n2 5 -1 27', 'Espacio nulo 3×5': '1 3 -2 0 2\n2 6 -5 -2 4\n0 0 5 10 0' };
-    cu.innerHTML = '<div class="gj"><div class="gj-izq"><label>Matriz (filas en renglones, entradas separadas por espacios; se aceptan fracciones 1/2):</label><textarea rows="5" spellcheck="false"></textarea>' +
+    cu.innerHTML = '<div class="gj"><div class="gj-izq"><label>Matriz (filas en renglones, entradas separadas por espacios; se aceptan fracciones 1/2):</label><textarea rows="5" spellcheck="false" aria-label="matriz"></textarea>' +
       '<div class="gj-ej">' + Object.keys(EJ).map(function (k) { return '<button type="button" data-k="' + k + '">' + k + '</button>'; }).join('') + '</div>' +
       '<div class="gj-bot"><button type="button" data-a="ini">Cargar</button><button type="button" data-a="paso">Paso ›</button><button type="button" data-a="todo">Hasta la forma escalonada reducida »</button></div></div>' +
       '<div class="gj-der"><div class="gj-mat"></div><div class="gj-op"></div></div></div><div class="gj-log"></div><div class="gj-res"></div>';

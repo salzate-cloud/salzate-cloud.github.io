@@ -290,3 +290,7 @@ a.knowl.abierto{background:var(--tealC)}
   .hero:not(:has(> canvas.arbol)) .portada-ctl .pc-fila{justify-content:flex-start!important}
   .hero:not(:has(> canvas.arbol)) .ctrl{position:relative;z-index:3}
 }
+
+/* auditoría 2026-11: nada se sale de la pantalla en el celular */
+.hoja table{display:block;max-width:100%;overflow-x:auto}
+.cabecera{overflow:hidden}

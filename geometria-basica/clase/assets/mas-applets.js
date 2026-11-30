@@ -295,7 +295,7 @@
   };
   WID['contraejemplo'] = function (el) {
     function primo(n) { if (n < 2) return false; for (var d = 2; d * d <= n; d++) if (n % d === 0) return d; return true; }
-    el.innerHTML = '<div class="grande">¿Es primo n² + n + 41 para todo n natural?</div><input type="range" min="0" max="45" value="1"><div class="tabla"></div><div class="lect"></div>';
+    el.innerHTML = '<div class="grande">¿Es primo n² + n + 41 para todo n natural?</div><input type="range" min="0" max="45" value="1" aria-label="n"><div class="tabla"></div><div class="lect"></div>';
     var inp = el.querySelector('input'), tab = el.querySelector('.tabla'), lect = el.querySelector('.lect');
     function pinta() {
       var N = +inp.value, h = '<div style="display:flex;flex-wrap:wrap;gap:6px;font-size:17px">';

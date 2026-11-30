@@ -447,8 +447,8 @@
     var opsF = ''; for (var i = 1; i <= m; i++) opsF += '<option value="' + (i - 1) + '">F' + i + '</option>';
     cuerpo.insertAdjacentHTML('beforeend',
       '<table class="gj-tabla"></table>' +
-      '<div class="gj-ctrl"><select class="tipo"><option value="sum">Fi → Fi + c·Fj</option><option value="esc">Fi → c·Fi</option><option value="int">Fi ↔ Fj</option></select>' +
-      '<span>i =</span><select class="fi">' + opsF + '</select><span class="lj">j =</span><select class="fj">' + opsF + '</select>' +
+      '<div class="gj-ctrl"><select class="tipo" aria-label="tipo de operación de fila"><option value="sum">Fi → Fi + c·Fj</option><option value="esc">Fi → c·Fi</option><option value="int">Fi ↔ Fj</option></select>' +
+      '<span>i =</span><select class="fi" aria-label="fila i">' + opsF + '</select><span class="lj">j =</span><select class="fj" aria-label="fila j">' + opsF + '</select>' +
       '<span class="lc">c =</span><input class="c" value="-1" aria-label="escalar c"></div>' +
       '<div class="botones" style="justify-content:center"><button class="prim apl">Aplicar</button><button class="pista">¿Qué sigue?</button><button class="desh">Deshacer</button><button class="reini">Reiniciar</button></div>' +
       '<div class="gj-log"></div><div class="fb"></div>');

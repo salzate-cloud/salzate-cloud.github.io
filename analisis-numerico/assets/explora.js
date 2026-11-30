@@ -231,7 +231,7 @@
   W.telarana = function (c, D) {
     var G = { 'raíz: √(2 + x)': [function (x) { return Math.sqrt(2 + x); }, [0, 3, 0, 3]], 'coseno: cos x': [Math.cos, [0, 1.6, 0, 1.6]],
       'logística r = 2,8': [function (x) { return 2.8 * x * (1 - x); }, [0, 1, 0, 1]], 'logística r = 3,2': [function (x) { return 3.2 * x * (1 - x); }, [0, 1, 0, 1]], 'logística r = 3,9': [function (x) { return 3.9 * x * (1 - x); }, [0, 1, 0, 1]] };
-    var sel = document.createElement('select'); sel.className = 'exp-sel'; Object.keys(G).forEach(function (k) { var o = document.createElement('option'); o.textContent = k; sel.appendChild(o); });
+    var sel = document.createElement('select'); sel.className = 'exp-sel'; sel.setAttribute('aria-label', 'función a explorar'); Object.keys(G).forEach(function (k) { var o = document.createElement('option'); o.textContent = k; sel.appendChild(o); });
     var ctr = document.createElement('div'); ctr.className = 'exp-ctr'; c.appendChild(ctr); ctr.appendChild(sel);
     var a0 = deslizador(ctr, 'a₁', 0.05, 2.9, 0.01, 0.3), N = deslizador(ctr, 'pasos', 1, 60, 1, 12, function (v) { return String(v); });
     var L = Lienzo(c, 340, [0, 3, 0, 3]); var lec = lectura(c);

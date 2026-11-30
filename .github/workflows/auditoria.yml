@@ -1,0 +1,31 @@
+name: Auditoría del sitio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  enlaces:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enlaces internos rotos
+        run: python3 .github/auditoria/enlaces.py .
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Abrir cada página (JS, KaTeX, 404, accesibilidad básica)
+        run: |
+          python3 -m http.server 8766 >/dev/null 2>&1 &
+          sleep 2
+          SALIDA=render.json python3 .github/auditoria/render.py .
+          python3 .github/auditoria/juzga.py render.json
+          SALIDA=render-movil.json python3 .github/auditoria/render.py . '' movil
+          python3 .github/auditoria/juzga.py render-movil.json
