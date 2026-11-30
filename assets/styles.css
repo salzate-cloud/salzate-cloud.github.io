@@ -1420,3 +1420,6 @@ html[lang="en"] .cursos-v2 .nl-desc{display:none}
 .cursos-v3 .course-row.es-anterior .course-destacados .dest{padding:6px 10px 6px 6px;min-height:0}
 .cursos-v3 .course-row.es-anterior .course-destacados .d-ico{width:28px;height:28px;border-radius:8px}
 @media(max-width:720px){.cursos-v2 .course-destacados,.cursos-v2 .course-categories{grid-template-columns:1fr}}
+
+/* auditoría 2026-11: las celdas de las rejillas pueden encogerse (fórmulas largas no empujan la página en el celular) */
+.def-row > *, .tl-item > *, .talk > *, .home-links .row > *{ min-width:0; }
