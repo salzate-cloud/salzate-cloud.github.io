@@ -3,7 +3,7 @@ import json, sys
 D = json.load(open(sys.argv[1])); malos = []
 for p, r in sorted(D.items()):
     if 'fallo' in r: malos.append((p, 'no cargó: ' + r['fallo'])); continue
-    errs = [e for e in r['errores'] if 'ERR_' not in e and 'Failed to load resource' not in e]
+    errs = [e for e in r['errores'] if not any(x in e for x in ('ERR_', 'Failed to load resource', 'CORS policy'))]  # analítica y contador externos no responden a localhost
     if errs: malos.append((p, 'error JS: ' + errs[0]))
     if r['r404']: malos.append((p, 'recurso 404: ' + ', '.join(r['r404'][:3])))
     if r.get('katexN'): malos.append((p, 'KaTeX con error: %d' % r['katexN']))
