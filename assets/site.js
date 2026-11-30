@@ -438,6 +438,8 @@
     "research.p13": " Vol. 57, No. 3 (2019), Problem B-1235",
     "research.radical.cap": "the typical form of a nested radical, as in AMM problem 12063",
     "research.talks.h3": "Talks and presentations",
+    "research.talk0.title": "C<sup>∞</sup>-superstructures on Lie supergroups <svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\" style=\"vertical-align:-2px\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/></svg>",
+    "research.talk0.venue": "PhD proposal, Institute of Mathematics, Universidad de Antioquia · interactive presentation, password required",
     "research.talk2.venue": "Mathematics Seminar, Institute of Mathematics, Universidad de Antioquia",
     "research.talk3.venue": "Fifth Meeting on Algebra and Topology, Universidad de Antioquia",
 
