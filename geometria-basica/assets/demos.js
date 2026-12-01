@@ -2994,6 +2994,182 @@
   };
 })();
 
+/* Demostraciones interactivas · Capítulo 10 (geometría analítica del espacio) */
+(function () {
+  'use strict';
+  if (!window.GBdemos) return;
+  var D = window.GBdemos.D, H = window.GBdemos.H, C = H.C, G = window.GBgeo.G;
+  var T = '#1d2420', O3 = [0, 0, 0];
+  function n(x, d) { var r = Math.round(x * 100) / 100; return G.fmt(Math.abs(r) < 1e-9 ? 0 : r, d === undefined ? 2 : d); }
+  function par(X) { return '(' + X.map(function (z) { return n(z, 1); }).join('; ') + ')'; }
+  function sl(nm, et, mn, mx, va, pa) { return { nombre: nm, etiqueta: et, min: mn, max: mx, valor: va, paso: pa || 0.1, formato: function (x) { return G.fmt(x, pa && pa >= 1 ? 0 : 1); } }; }
+  function val(P, k, d) { return P['_' + k] === undefined ? d : P['_' + k]; }
+  var giro = { nombre: 'az', etiqueta: H.EN ? 'turn' : 'giro', min: -80, max: 80, valor: 30, formato: function (x) { return x + '°'; } };
+  function esp(P) { return H.esp(val(P, 'az', 30), 30); }
+  function seg(L, E, A, B, c, w, dash) { L.seg(E.p(A), E.p(B), { c: c, w: w || 2, dash: dash }); }
+  function v3(L, E, A, B, c, w, dash) { L.flecha(E.p(A), E.p(B), { c: c, w: w || 2.8, dash: dash }); }
+  function t3(L, E, X, t, c, dx, dy) { L.texto(E.p(X), t, { dx: dx === undefined ? 12 : dx, dy: dy === undefined ? -10 : dy, c: c }); }
+  function pt(L, E, X, c, r) { L.punto(E.p(X), { c: c || T, r: r || 4.5 }); }
+  var V3 = [-4.2, 4.6, -2.2, 4.8];
+  function plano(L, E, P0, a, b, c, fo) { L.poli([E.add(P0, E.add(E.mul(a, -1), E.mul(b, -1))), E.add(P0, E.add(a, E.mul(b, -1))), E.add(P0, E.add(a, b)), E.add(P0, E.add(E.mul(a, -1), b))].map(E.p), { f: c, fo: fo === undefined ? 0.12 : fo, c: c, w: 1 }); }
+  function base(N) { var a = Math.abs(N[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0], E = H.esp(); var u = E.cruz(N, a); u = E.mul(u, 1 / E.norm(u)); var v = E.cruz(N, u); v = E.mul(v, 1 / E.norm(v)); return [u, v]; }
+
+  /* ---------- 10.1.2 · Distancia entre dos puntos ---------- */
+  D['e10-1-2'] = {
+    vista: V3, H: 440, puntos: {},
+    deslizadores: [sl('x', 'b₁', -1, 3, 2.6), sl('y', 'b₂', -1, 3, 2), sl('z', 'b₃', 0, 3, 2.2), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), A = [0.4, 0.3, 0.4], B = [val(P, 'x', 2.6), val(P, 'y', 2), val(P, 'z', 2.2)], Cc = [B[0], B[1], A[2]];
+      E.ejes(L, 3.4);
+      if (k >= 1) { L.poli([[A[0], A[1], A[2]], [B[0], A[1], A[2]], Cc, [A[0], B[1], A[2]]].map(E.p), { f: C.teal, fo: 0.1, c: C.teal, w: 1, dash: '4 4' }); seg(L, E, A, Cc, C.teal, 2.6); pt(L, E, Cc); t3(L, E, Cc, 'C', T, 12, 14); }
+      if (k >= 2) { seg(L, E, Cc, B, C.ambar, 2.6); L.poli([A, Cc, B].map(E.p), { f: C.morado, fo: 0.12 }); }
+      seg(L, E, A, B, C.rojo, 2.8);
+      pt(L, E, A); pt(L, E, B); t3(L, E, A, 'A', T, -14, 14); t3(L, E, B, 'B', T);
+      var r = [['B', par(B)]];
+      if (k >= 1) r.push(['AC²', n(Math.pow(B[0] - A[0], 2) + Math.pow(B[1] - A[1], 2)), C.teal]);
+      if (k >= 2) r.push(['CB', n(Math.abs(B[2] - A[2])), C.ambar]);
+      if (k >= 3) r.push(['AB', n(E.norm(E.sub(B, A))), C.rojo]);
+      return H.lect(r) + '<span class="nota">A = (0,4; 0,3; 0,4)</span>';
+    }
+  };
+
+  /* ---------- 10.1.3 · Segmentos en el espacio ---------- */
+  D['e10-1-3'] = {
+    vista: V3, H: 440, puntos: {},
+    deslizadores: [sl('t', 't', 0, 1, 0.4, 0.05), sl('c', H.EN ? 'height of C' : 'altura de C', 0, 2.4, 1.1), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), A = [0.3, 0.2, 0.3], B = [2.8, 1.2, 1.4], Cc = [0.2, 2.2, val(P, 'c', 1.1)], t = val(P, 't', 0.4), X = E.add(A, E.mul(E.sub(B, A), t)), Dd = E.add(Cc, E.sub(B, A));
+      E.ejes(L, 3.4);
+      seg(L, E, A, B, T, 2.4);
+      if (k >= 1) { [A, X, B].forEach(function (Z) { seg(L, E, Z, [Z[0], Z[1], 0], C.gris, 1.2, '3 4'); }); seg(L, E, [A[0], A[1], 0], [B[0], B[1], 0], C.teal, 1.8); }
+      pt(L, E, X, C.rojo, 5.5); t3(L, E, X, 'P(t)', C.rojo, -8, -14);
+      if (k >= 2) { L.poli([A, B, Dd, Cc].map(E.p), { f: C.ambar, fo: 0.15, c: C.ambar, w: 1.4 }); seg(L, E, A, Dd, C.gris, 1.2, '4 4'); seg(L, E, B, Cc, C.gris, 1.2, '4 4'); pt(L, E, E.mul(E.add(B, Cc), 0.5), C.morado, 5); pt(L, E, Cc); pt(L, E, Dd); t3(L, E, Cc, 'C', T, -14); t3(L, E, Dd, 'D', T); }
+      if (k >= 3) { v3(L, E, O3, E.sub(B, A), C.teal, 2.4); v3(L, E, O3, E.sub(Dd, Cc), C.ambar, 1.8, '6 4'); }
+      pt(L, E, A); pt(L, E, B); t3(L, E, A, 'A', T, -14, 14); t3(L, E, B, 'B', T, 12, 14);
+      var r = [['P(t)', par(X), C.rojo], ['AP / AB', n(t)]];
+      if (k >= 2) r.push(['(A + D)/2', par(E.mul(E.add(A, Dd), 0.5)), C.morado], ['(B + C)/2', par(E.mul(E.add(B, Cc), 0.5)), C.morado]);
+      if (k >= 3) r.push(['D − C', par(E.sub(Dd, Cc))], ['B − A', par(E.sub(B, A))]);
+      return H.lect(r);
+    }
+  };
+
+  /* ---------- 10.2.1 · Ecuaciones de la recta ---------- */
+  D['e10-2-1'] = {
+    vista: V3, H: 440, puntos: {},
+    deslizadores: [sl('t', 't', -1.5, 2, 1.2, 0.05), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), P0 = [0.6, 0.4, 0.5], U = [1.2, 0.6, 0.8], t = val(P, 't', 1.2), X = E.add(P0, E.mul(U, t));
+      E.ejes(L, 3.4);
+      seg(L, E, E.add(P0, E.mul(U, -1.8)), E.add(P0, E.mul(U, 2.3)), T, 1.8);
+      v3(L, E, P0, E.add(P0, U), C.teal, 3);
+      if (k >= 1) v3(L, E, P0, X, C.rojo, 2.2, '6 4');
+      if (k >= 2) { seg(L, E, X, [X[0], X[1], 0], C.gris, 1.2, '3 4'); seg(L, E, [X[0], X[1], 0], [X[0], 0, 0], C.gris, 1.2, '3 4'); seg(L, E, [X[0], X[1], 0], [0, X[1], 0], C.gris, 1.2, '3 4'); }
+      pt(L, E, P0); t3(L, E, P0, 'P₀', T, -18, 14); pt(L, E, X, C.rojo, 5.5); t3(L, E, X, 'P(t)', C.rojo); t3(L, E, E.add(P0, U), 'U', C.teal, 12, 14);
+      var r = [['P(t)', par(X), C.rojo]];
+      if (k >= 2) { var q = [0, 1, 2].map(function (i) { return (X[i] - P0[i]) / U[i]; }); r.push(['(x − x₀)/u₁', n(q[0])], ['(y − y₀)/u₂', n(q[1])], ['(z − z₀)/u₃', n(q[2])]); }
+      return H.lect(r) + '<span class="nota">P₀ = (0,6; 0,4; 0,5), U = (1,2; 0,6; 0,8)</span>';
+    }
+  };
+
+  /* ---------- 10.2.3 · Paralelismo y perpendicularidad de rectas ---------- */
+  D['e10-2-3'] = {
+    vista: V3, H: 440, puntos: {},
+    deslizadores: [sl('a', H.EN ? 'direction of V' : 'dirección de V', -180, 180, 120, 1), sl('b', H.EN ? 'tilt of V' : 'inclinación de V', -80, 80, 20, 1), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), U = [2, 0.6, 0.4], a = val(P, 'a', 120) * Math.PI / 180, b = val(P, 'b', 20) * Math.PI / 180, V = [2 * Math.cos(b) * Math.cos(a), 2 * Math.cos(b) * Math.sin(a), 2 * Math.sin(b)];
+      var A = [0, -0.8, 1.6], Cc = [0.4, 1.4, 0.2];
+      E.ejes(L, 3.4);
+      seg(L, E, E.add(A, E.mul(U, -0.6)), E.add(A, E.mul(U, 1.4)), C.teal, 2); seg(L, E, E.add(Cc, E.mul(V, -0.6)), E.add(Cc, E.mul(V, 1.3)), C.ambar, 2);
+      t3(L, E, E.add(A, E.mul(U, 1.4)), 'L₁', C.teal); t3(L, E, E.add(Cc, E.mul(V, 1.3)), 'L₂', C.ambar);
+      if (k >= 1) { v3(L, E, O3, U, C.teal, 2.8); v3(L, E, O3, V, C.ambar, 2.8); t3(L, E, U, 'U', C.teal, 10, 14); t3(L, E, V, 'V', C.ambar); }
+      if (k >= 2) { seg(L, E, U, V, C.morado, 2); L.poli([O3, U, V].map(E.p), { f: C.morado, fo: 0.1 }); }
+      var cr = E.norm(E.cruz(U, V)), dp = E.dot(U, V), r = [['‖U × V‖', n(cr)], ['u₁v₁ + u₂v₂ + u₃v₃', '<b>' + n(dp) + '</b>', Math.abs(dp) < 0.06 ? C.rojo : null]];
+      if (k >= 2) r.push(['d(U,V)²', n(Math.pow(E.norm(E.sub(U, V)), 2))], ['OU² + OV²', n(E.dot(U, U) + E.dot(V, V))]);
+      return H.lect(r) + '<span class="nota">' + (H.EN ? 'Look for the direction that makes the dot product 0 (orthogonal lines, even if they do not meet).' : 'Busque la dirección que anula el producto (rectas ortogonales, aunque no se corten).') + '</span>';
+    }
+  };
+
+  /* ---------- 10.2.4 · Posiciones relativas de dos rectas ---------- */
+  D['e10-2-4'] = {
+    vista: V3, H: 440, puntos: {},
+    deslizadores: [sl('h', H.EN ? 'height of L₂' : 'altura de L₂', 0, 2.4, 1.2), sl('a', H.EN ? 'direction of L₂' : 'dirección de L₂', -90, 90, 50, 1), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), A = [0, 0, 1.2], U = [2.4, 0.4, 0], h = val(P, 'h', 1.2), a = val(P, 'a', 50) * Math.PI / 180;
+      var Cc = [1.2, 0.2, h], V = [1.6 * Math.cos(a + 0.165), 1.6 * Math.sin(a + 0.165), 0];
+      if (k === 1) { V = E.mul(U, 0.7); Cc = [1.2, 1.4, h]; }
+      E.ejes(L, 3.4);
+      if (k >= 2) { plano(L, E, [1.2, 0.2, 1.2], [1.8, 0, 0], [0, 1.8, 0], C.teal, 0.08); plano(L, E, [1.2, 0.2, h], [1.8, 0, 0], [0, 1.8, 0], C.ambar, 0.06); }
+      seg(L, E, E.add(A, E.mul(U, -0.4)), E.add(A, E.mul(U, 1.4)), C.teal, 2.6); seg(L, E, E.add(Cc, E.mul(V, -1.4)), E.add(Cc, E.mul(V, 1.4)), C.ambar, 2.6);
+      t3(L, E, E.add(A, E.mul(U, 1.4)), 'L₁', C.teal); t3(L, E, E.add(Cc, E.mul(V, 1.4)), 'L₂', C.ambar);
+      var par_ = E.norm(E.cruz(U, V)) < 1e-6, sobre = Math.abs(h - 1.2) < 0.05, pos;
+      if (par_) pos = sobre ? (H.EN ? 'coincident or parallel (same height)' : 'coincidentes o paralelas (misma altura)') : (H.EN ? 'parallel' : 'paralelas');
+      else pos = sobre ? (H.EN ? 'secant' : 'secantes') : (H.EN ? 'skew' : 'alabeadas');
+      if (!par_ && sobre) { var cU = function (p, q) { return p[0] * q[1] - p[1] * q[0]; }, X = E.add(Cc, E.mul(V, -cU(U, E.sub(Cc, A)) / cU(U, V))); pt(L, E, X, C.rojo, 6); }
+      if (!par_ && !sobre && k >= 2) { seg(L, E, [1.2, 0.2, 1.2], [1.2, 0.2, h], C.morado, 1.6, '4 4'); }
+      return H.lect([[H.EN ? 'U ∥ V?' : '¿U ∥ V?', par_ ? (H.EN ? 'yes' : 'sí') : 'no'], [H.EN ? 'position' : 'posición', '<b>' + pos + '</b>']]) +
+        '<span class="nota">' + (H.EN ? 'Set the height to 1.2 to make them meet.' : 'Ponga la altura en 1,2 para que se corten.') + '</span>';
+    }
+  };
+
+  /* ---------- 10.3.1 · Ecuación del plano ---------- */
+  D['e10-3-1'] = {
+    vista: V3, H: 440, puntos: {},
+    deslizadores: [sl('s', H.EN ? 'P across' : 'P a lo ancho', -2, 2, 1.4), sl('t', H.EN ? 'P along' : 'P a lo largo', -2, 2, 1), sl('z', H.EN ? 'P off the plane' : 'P fuera del plano', -1, 1, 0), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), P0 = [1, 1, 1], N = [0.5, -0.5, 1], Nh = E.mul(N, 1 / E.norm(N)), bs = base(Nh), u = E.mul(bs[0], 2.2), v = E.mul(bs[1], 2.2);
+      var X = E.add(E.add(E.add(P0, E.mul(bs[0], val(P, 's', 1.4))), E.mul(bs[1], val(P, 't', 1))), E.mul(Nh, val(P, 'z', 0)));
+      E.ejes(L, 3.4);
+      plano(L, E, P0, u, v, C.teal, 0.14);
+      if (k >= 1) { seg(L, E, E.add(P0, E.mul(Nh, -1.2)), E.add(P0, E.mul(Nh, 1.8)), C.rojo, 1.6, '5 4'); v3(L, E, P0, E.add(P0, E.mul(Nh, 1.4)), C.rojo, 3); t3(L, E, E.add(P0, E.mul(Nh, 1.4)), 'N', C.rojo); }
+      v3(L, E, P0, X, T, 2.2);
+      pt(L, E, P0); t3(L, E, P0, 'P₀', T, -18, 14); pt(L, E, X, Math.abs(val(P, 'z', 0)) < 0.05 ? C.rojo : T, 5.5); t3(L, E, X, 'P', T);
+      var w = E.sub(X, P0), r = [['P₀P', par(w)]];
+      if (k >= 2) r.push(['N·P₀P', '<b>' + n(E.dot(N, w)) + '</b>', C.rojo]);
+      if (k >= 3) r.push([H.EN ? 'plane' : 'plano', (H.EN ? '0.5x − 0.5y + z − 1 = 0' : '0,5x − 0,5y + z − 1 = 0')]);
+      return H.lect(r);
+    }
+  };
+
+  /* ---------- 10.3.3 · Posiciones relativas de planos ---------- */
+  D['e10-3-3'] = {
+    vista: V3, H: 440, puntos: {},
+    deslizadores: [sl('a', H.EN ? 'tilt of α₂' : 'inclinación de α₂', 0, 90, 35, 1), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), a = val(P, 'a', 35) * Math.PI / 180, N1 = [0, 0, 1], N2 = [0, -Math.sin(a), Math.cos(a)];
+      var P1 = [1.2, 1.2, 0.8], P2 = [1.2, 1.2, 1.8];
+      E.ejes(L, 3.4);
+      plano(L, E, P1, [1.6, 0, 0], [0, 1.6, 0], C.teal, 0.14);
+      var b2 = base(N2); plano(L, E, P2, E.mul([1, 0, 0], 1.6), E.mul(E.cruz(N2, [1, 0, 0]), -1.6), C.ambar, 0.14);
+      if (k >= 1) { v3(L, E, P1, E.add(P1, E.mul(N1, 1.2)), C.teal, 2.6); v3(L, E, P2, E.add(P2, E.mul(N2, 1.2)), C.ambar, 2.6); t3(L, E, E.add(P1, E.mul(N1, 1.2)), 'N₁', C.teal, -18); t3(L, E, E.add(P2, E.mul(N2, 1.2)), 'N₂', C.ambar); }
+      var ang = Math.acos(Math.max(-1, Math.min(1, E.dot(N1, N2)))) * 180 / Math.PI;
+      var r = [[H.EN ? 'angle between normals' : 'ángulo entre normales', H.v(ang, 1) + '°'], ['N₁·N₂', n(E.dot(N1, N2))]];
+      r.push([H.EN ? 'planes' : 'planos', '<b>' + (ang < 0.5 ? (H.EN ? 'parallel' : 'paralelos') : (Math.abs(ang - 90) < 0.5 ? (H.EN ? 'perpendicular' : 'perpendiculares') : (H.EN ? 'secant' : 'secantes'))) + '</b>']);
+      return H.lect(r) + '<span class="nota">' + (H.EN ? 'Try 0° and 90°.' : 'Pruebe 0° y 90°.') + '</span>';
+    }
+  };
+
+  /* ---------- 10.3.5 · Distancia de un punto a un plano ---------- */
+  D['e10-3-5'] = {
+    vista: V3, H: 440, puntos: {},
+    deslizadores: [sl('x', 'x₁', -0.5, 3, 2.2), sl('z', 'z₁', -0.5, 3.4, 2.8), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), N = [0.3, 0.2, 1], d = -1, P1 = [val(P, 'x', 2.2), 1.4, val(P, 'z', 2.8)];
+      var P0 = [1.2, 1.2, (1 - 0.3 * 1.2 - 0.2 * 1.2)], bs = base(E.mul(N, 1 / E.norm(N)));
+      var vv = E.dot(N, P1) + d, t = -vv / E.dot(N, N), Hh = E.add(P1, E.mul(N, t));
+      E.ejes(L, 3.4);
+      plano(L, E, P0, E.mul(bs[0], 2.4), E.mul(bs[1], 2.4), C.teal, 0.14);
+      if (k >= 1) seg(L, E, E.add(P1, E.mul(N, 0.6)), E.add(Hh, E.mul(N, -0.8)), C.ambar, 1.4, '5 4');
+      if (k >= 2) { pt(L, E, Hh, C.rojo, 5); t3(L, E, Hh, 'H', C.rojo, 12, 14); }
+      if (k >= 3) seg(L, E, P1, Hh, C.rojo, 3.2);
+      pt(L, E, P1, T, 5.5); t3(L, E, P1, 'P₁', T);
+      var r = [[H.EN ? 'plane' : 'plano', '0,3x + 0,2y + z − 1 = 0']];
+      if (k >= 2) r.push(['t', n(t, 3)]);
+      if (k >= 3) r.push(['|ax₁ + by₁ + cz₁ + d| / ‖N‖', n(Math.abs(vv) / E.norm(N), 3), C.rojo], ['P₁H', n(E.norm(E.sub(P1, Hh)), 3)]);
+      return H.lect(r) + '<span class="nota">y₁ = 1,4</span>';
+    }
+  };
+})();
+
 /* Demostraciones interactivas · Capítulo 11 (vectores) */
 (function () {
   'use strict';
