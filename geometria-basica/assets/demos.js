@@ -46,6 +46,23 @@
       return { A: A2, B: G.add(A2, G.mul(e, n)), C: G.add(G.add(A2, G.mul(e, ca)), G.mul(f, cb * s)) };
     },
     v: function (x, d) { return G.fmt(x, d === undefined ? 1 : d); },
+    // vista 3D ortográfica: giro az (grados) alrededor de z, inclinación el (grados)
+    esp: function (az, el) {
+      var a = (az === undefined ? 35 : az) * Math.PI / 180, e = (el === undefined ? 22 : el) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), ce = Math.cos(e), se = Math.sin(e);
+      function p(q) { var x = q[0] * ca - q[1] * sa, y = q[0] * sa + q[1] * ca; return [x, q[2] * ce + y * se]; }
+      function prof(q) { return q[0] * sa + q[1] * ca; }
+      return {
+        p: p, prof: prof,
+        add: function (u, v) { return [u[0] + v[0], u[1] + v[1], u[2] + v[2]]; }, sub: function (u, v) { return [u[0] - v[0], u[1] - v[1], u[2] - v[2]]; },
+        mul: function (u, t) { return [u[0] * t, u[1] * t, u[2] * t]; }, dot: function (u, v) { return u[0] * v[0] + u[1] * v[1] + u[2] * v[2]; },
+        cruz: function (u, v) { return [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; },
+        norm: function (u) { return Math.sqrt(u[0] * u[0] + u[1] * u[1] + u[2] * u[2]); },
+        ejes: function (L, n, o) {
+          o = o || {}; var c = o.c || '#8a958f', ns = ['x', 'y', 'z'];
+          [[n, 0, 0], [0, n, 0], [0, 0, n]].forEach(function (q, i) { L.seg(p(q.map(function (z) { return -0.25 * z; })), p([0, 0, 0]), { c: c, w: 1, dash: '3 4' }); L.flecha(p([0, 0, 0]), p(q), { c: c, w: 1.3 }); L.texto(p(q.map(function (z) { return 1.08 * z; })), ns[i], { c: '#6a756f' }); });
+        }
+      };
+    },
     // lectura: pares [texto, valor, color]
     lect: function (items) {
       return items.map(function (it) { return '<span>' + (it[2] ? '<b style="color:' + it[2] + '">' + it[0] + '</b>' : it[0]) + (it[1] !== undefined ? ' = ' + it[1] : '') + '</span>'; }).join('');
@@ -2972,6 +2989,192 @@
       if (k >= 3) r.push(['h', n(G.dist(Cc, Hh), 3), C.ambar]);
       if (k >= 4) r.push(['½ · AB · h', n(G.norm(U) * G.dist(Cc, Hh) / 2, 2)]);
       r.push(['½ |det|', n(Math.abs(dd) / 2, 2), C.rojo]);
+      return H.lect(r);
+    }
+  };
+})();
+
+/* Demostraciones interactivas · Capítulo 11 (vectores) */
+(function () {
+  'use strict';
+  if (!window.GBdemos) return;
+  var D = window.GBdemos.D, H = window.GBdemos.H, C = H.C, G = window.GBgeo.G;
+  var T = '#1d2420';
+  function n(x, d) { var r = Math.round(x * 100) / 100; return G.fmt(Math.abs(r) < 1e-9 ? 0 : r, d === undefined ? 2 : d); }
+  function par(X) { return '(' + n(X[0]) + '; ' + n(X[1]) + ')'; }
+  var snap = function (k, p) { return [Math.round(p[0]), Math.round(p[1])]; };
+  function nom(L, X, t, c, dx, dy) { L.texto(X, t, { dx: dx === undefined ? 14 : dx, dy: dy === undefined ? -14 : dy, c: c, it: true }); }
+  function det(U, V) { return U[0] * V[1] - U[1] * V[0]; }
+  var VQ = [-1.5, 9.5, -1.2, 6.2], VS = [-6.5, 6.5, -4.2, 4.2];
+  function vec(L, A, B, c, w, dash) { L.flecha(A, B, { c: c, w: w || 2.8, dash: dash }); }
+  var giro = { nombre: 'az', etiqueta: H.EN ? 'turn' : 'giro', min: -80, max: 80, valor: 30, formato: function (x) { return x + '°'; } };
+
+  /* ---------- 11.1.3 · Equipolencia ---------- */
+  D['e11-1-3'] = {
+    vista: VQ, H: 360, puntos: { A: [1, 1], B: [4, 2], C: [3, 4], D: [7, 5] }, ajusta: snap,
+    dibuja: function (L, P, G, k) {
+      L.ejes({ num: true });
+      var A = P.A, B = P.B, Cc = P.C, Dd = P.D, U = G.sub(B, A), V = G.sub(Dd, Cc), eq = U[0] === V[0] && U[1] === V[1];
+      var D2 = G.add(Cc, U);
+      if (k >= 1) { vec(L, Cc, D2, C.teal, 2, '6 4'); L.punto(D2, { c: C.teal, r: 4 }); }
+      if (k >= 3) { L.seg(A, Dd, { c: C.gris, w: 1.4, dash: '4 4' }); L.seg(B, Cc, { c: C.gris, w: 1.4, dash: '4 4' }); L.punto(G.mid(A, Dd), { c: C.rojo, r: 5 }); L.punto(G.mid(B, Cc), { c: C.morado, r: 4 }); }
+      vec(L, A, B, C.teal); vec(L, Cc, Dd, C.ambar);
+      nom(L, A, 'A', T, -14, 12); nom(L, B, 'B', T, 14, 12); nom(L, Cc, 'C', T, -14, -10); nom(L, Dd, 'D', T, 14, -10);
+      var si = H.EN ? 'yes' : 'sí', r = [];
+      if (k >= 2) r.push(['B − A', par(U), C.teal], ['D − C', par(V), C.ambar]);
+      if (k >= 3) r.push(['(A + D)/2', par(G.mid(A, Dd)), C.rojo], ['(B + C)/2', par(G.mid(B, Cc)), C.morado]);
+      r.push([H.EN ? 'equipollent?' : '¿equipolentes?', '<b>' + (eq ? si : 'no') + '</b>']);
+      return H.lect(r) + (k >= 1 && !eq ? '<span class="nota">' + (H.EN ? 'The dashed arrow is the translate of AB to C; move D onto its tip.' : 'La flecha punteada es el trasladado de AB a C; lleve D a su punta.') + '</span>' : '');
+    }
+  };
+
+  /* ---------- 11.2.5 · Reglas del triángulo y del paralelogramo ---------- */
+  D['e11-2-5'] = {
+    vista: VQ, H: 360, puntos: { A: [1, 1], B: [6, 2], D: [3, 4] }, ajusta: snap,
+    valido: function (P) { return H.nd(P.A, P.B, P.D); },
+    dibuja: function (L, P, G, k) {
+      L.ejes({ num: true });
+      var A = P.A, B = P.B, Dd = P.D, Cc = G.add(B, G.sub(Dd, A));
+      if (k >= 2) L.poli([A, B, Cc, Dd], { f: C.ambar, fo: 0.1 });
+      vec(L, A, B, C.teal); vec(L, A, Dd, C.ambar);
+      if (k >= 1) { vec(L, B, Cc, C.ambar, 2.2, '6 4'); }
+      if (k >= 1) vec(L, A, Cc, C.morado, 3.2);
+      if (k >= 3) vec(L, B, Dd, C.rojo, 2.6);
+      if (k >= 1) { L.punto(Cc); nom(L, Cc, 'C', T, 14, -8); }
+      nom(L, A, 'A', T, -14, 12); nom(L, B, 'B', T, 14, 12); nom(L, Dd, 'D', T, -14, -8);
+      L.texto(G.mid(A, B), 'u', { dy: 18, c: C.teal }); L.texto(G.mid(A, Dd), 'v', { dx: -14, c: C.ambar });
+      var u = G.sub(B, A), v = G.sub(Dd, A), r = [['u', par(u), C.teal], ['v', par(v), C.ambar]];
+      if (k >= 1) r.push(['u + v = AC', par(G.add(u, v)), C.morado]);
+      if (k >= 3) r.push(['v − u = BD', par(G.sub(v, u)), C.rojo]);
+      return H.lect(r);
+    }
+  };
+
+  /* ---------- 11.2.6 · Propiedades algebraicas ---------- */
+  D['e11-2-6'] = {
+    vista: [-1, 10, -1, 6.4], H: 360, puntos: { U: [3, 1], V: [1, 2] }, ajusta: snap,
+    deslizadores: [{ nombre: 'l', etiqueta: 'λ', min: 0.5, max: 2.5, valor: 1.6, paso: 0.1, formato: function (x) { return G.fmt(x, 1); } }],
+    dibuja: function (L, P, G, k) {
+      L.ejes({ num: true });
+      var O = [0, 0], U = P.U, V = P.V, S = G.add(U, V), lam = P._l || 1.6;
+      if (k <= 1) {
+        L.poli([O, U, S, V], { f: C.ambar, fo: 0.1 });
+        vec(L, O, U, C.teal); vec(L, O, V, C.ambar); vec(L, U, S, C.ambar, 2, '6 4'); vec(L, V, S, C.teal, 2, '6 4'); vec(L, O, S, C.morado, 3);
+        if (k === 1) L.texto(S, 'u + v = v + u', { dx: 10, dy: -16, c: C.morado, it: false });
+      } else {
+        var lu = G.mul(U, lam), ls = G.mul(S, lam);
+        L.poli([O, lu, ls], { f: C.ambar, fo: 0.12 }); L.poli([O, U, S], { f: C.teal, fo: 0.15 });
+        vec(L, O, U, C.teal); vec(L, U, S, C.ambar); vec(L, O, S, C.morado);
+        vec(L, O, lu, C.teal, 2, '6 4'); vec(L, lu, ls, C.ambar, 2, '6 4'); vec(L, O, ls, C.morado, 2, '6 4');
+        vec(L, O, V, C.ambar, 1.8);
+        L.texto(ls, 'λ(u + v)', { dx: 10, dy: -16, c: C.morado, it: false });
+      }
+      nom(L, U, 'u', C.teal, 14, 12); nom(L, V, 'v', C.ambar, -14, -8);
+      var r = [['u', par(U), C.teal], ['v', par(V), C.ambar]];
+      if (k <= 1) r.push(['u + v', par(S), C.morado]);
+      else r.push(['λ(u + v)', par(G.mul(S, lam)), C.morado], ['λu + λv', par(G.add(G.mul(U, lam), G.mul(V, lam)))]);
+      return H.lect(r);
+    }
+  };
+
+  /* ---------- 11.2.7 · Desigualdad triangular ---------- */
+  D['e11-2-7'] = {
+    vista: VQ, H: 360, puntos: { A: [1, 1], B: [5, 2], C: [7, 5] }, ajusta: snap,
+    dibuja: function (L, P, G, k) {
+      L.ejes({ num: true });
+      var A = P.A, B = P.B, Cc = P.C, U = G.sub(B, A), V = G.sub(Cc, B), S = G.add(U, V);
+      L.poli([A, B, Cc], { f: C.verde, fo: 0.1 });
+      vec(L, A, B, C.teal); vec(L, B, Cc, C.ambar); vec(L, A, Cc, C.morado, 3.2);
+      nom(L, A, 'A', T, -14, 12); nom(L, B, 'B', T, 14, 12); nom(L, Cc, 'C', T, 12, -10);
+      var r = [['‖u + v‖ = AC', n(G.norm(S)), C.morado], ['‖u‖ + ‖v‖ = AB + BC', n(G.norm(U) + G.norm(V))]];
+      if (k >= 2) r.push([H.EN ? 'equality?' : '¿igualdad?', Math.abs(det(U, V)) < 1e-9 && U[0] * V[0] + U[1] * V[1] >= 0 ? (H.EN ? 'yes: B ∈ AC' : 'sí: B ∈ AC') : 'no']);
+      return H.lect(r) + '<span class="nota">' + (H.EN ? 'u = AB and v = BC; drag B onto segment AC.' : 'u = AB y v = BC; lleve B al segmento AC.') + '</span>';
+    }
+  };
+
+  /* ---------- 11.3.3 · Dependencia lineal en el plano ---------- */
+  D['e11-3-3'] = {
+    vista: VS, H: 380, puntos: { U: [3, 1], V: [-2, 2] }, ajusta: snap,
+    dibuja: function (L, P, G, k) {
+      L.ejes({ num: true });
+      var O = [0, 0], U = P.U, V = P.V, dd = det(U, V);
+      if (U[0] || U[1]) L.recta(O, U, { c: C.teal, w: 1.2, dash: '5 4' });
+      vec(L, O, U, C.teal); vec(L, O, V, C.ambar);
+      if (dd !== 0) L.poli([O, U, G.add(U, V), V], { f: C.morado, fo: 0.12 });
+      nom(L, U, 'u', C.teal, 14, 12); nom(L, V, 'v', C.ambar, -14, -8);
+      var lam = Math.abs(U[0]) > 0 ? V[0] / U[0] : (U[1] ? V[1] / U[1] : 0), r = [['u₁v₂ − u₂v₁', '<b>' + n(dd, 0) + '</b>', dd === 0 ? C.rojo : null]];
+      if (dd === 0 && (U[0] || U[1])) r.push(['v = λu', 'λ = ' + n(lam)]);
+      r.push([H.EN ? 'dependent?' : '¿dependientes?', dd === 0 ? (H.EN ? 'yes' : 'sí') : 'no']);
+      return H.lect(r) + (dd !== 0 ? '<span class="nota">' + (H.EN ? 'Put v on the dashed line: the parallelogram collapses.' : 'Lleve v a la línea punteada: el paralelogramo se aplasta.') + '</span>' : '');
+    }
+  };
+
+  /* ---------- 11.3.4 · Bases del plano ---------- */
+  D['e11-3-4'] = {
+    vista: VS, H: 380, puntos: { U: [3, 1], V: [1, 2], W: [5, 4] }, ajusta: snap,
+    valido: function (P) { return det(P.U, P.V) !== 0; },
+    dibuja: function (L, P, G, k) {
+      L.ejes({ num: true });
+      var O = [0, 0], U = P.U, V = P.V, W = P.W, dd = det(U, V), al = det(W, V) / dd, be = det(U, W) / dd;
+      var Pp = G.mul(U, al), Q = G.mul(V, be);
+      L.recta(O, U, { c: C.teal, w: 1.2, dash: '5 4' }); L.recta(O, V, { c: C.ambar, w: 1.2, dash: '5 4' });
+      if (k >= 1) { L.recta(W, G.add(W, V), { c: C.gris, w: 1.4, dash: '3 4' }); L.punto(Pp, { c: C.teal, r: 5 }); nom(L, Pp, 'P', C.teal, 12, 16); }
+      if (k >= 2) { L.poli([O, Pp, W, Q], { f: C.morado, fo: 0.12, c: C.morado, w: 1.2 }); L.punto(Q, { c: C.ambar, r: 5 }); nom(L, Q, 'Q', C.ambar, -14, -8); vec(L, O, Pp, C.teal, 2.2, '6 4'); vec(L, O, Q, C.ambar, 2.2, '6 4'); }
+      vec(L, O, U, C.teal); vec(L, O, V, C.ambar); vec(L, O, W, C.morado, 3.2);
+      nom(L, U, 'u', C.teal, 10, 16); nom(L, V, 'v', C.ambar, -14, -8); nom(L, W, 'w', C.morado, 14, -10);
+      var r = [['w', par(W), C.morado]];
+      if (k >= 2) r.push(['α', n(al), C.teal], ['β', n(be), C.ambar], ['αu + βv', par(G.add(G.mul(U, al), G.mul(V, be)))]);
+      return H.lect(r);
+    }
+  };
+
+  /* ---------- 11.4.2 · Tres vectores coplanares ---------- */
+  D['e11-4-2'] = {
+    vista: [-4.4, 4.4, -2.6, 3.6], H: 380, puntos: {},
+    deslizadores: [{ nombre: 'a', etiqueta: 'α', min: -1.5, max: 1.5, valor: 0.8, paso: 0.1, formato: function (x) { return G.fmt(x, 1); } },
+      { nombre: 'g', etiqueta: H.EN ? 'height' : 'altura', min: -1.5, max: 1.5, valor: 1, paso: 0.1, formato: function (x) { return G.fmt(x, 1); } }, giro],
+    dibuja: function (L, P, G, k) {
+      var E = H.esp(P._az === undefined ? 30 : P._az, 20), p = E.p, al = P._a === undefined ? 0.8 : P._a, h = P._g === undefined ? 1 : P._g;
+      var u = [2.4, 0.4, 0], v = [0.3, 2.2, 0.6], nn = E.cruz(u, v), nN = E.norm(nn); nn = E.mul(nn, 1 / nN);
+      var w = E.add(E.add(E.mul(u, al), E.mul(v, 0.7)), E.mul(nn, h)), O = [0, 0, 0];
+      E.ejes(L, 3);
+      var c1 = E.mul(E.add(u, v), -0.6), pl = [E.add(c1, E.mul(u, 0)), E.add(c1, E.mul(u, 1.9)), E.add(E.add(c1, E.mul(u, 1.9)), E.mul(v, 1.9)), E.add(c1, E.mul(v, 1.9))].map(p);
+      L.poli(pl, { f: C.teal, fo: 0.12, c: C.teal, w: 1 });
+      var wp = E.add(E.mul(u, al), E.mul(v, 0.7));
+      if (k >= 1) { L.seg(p(w), p(wp), { c: C.gris, w: 1.4, dash: '4 4' }); L.punto(p(wp), { c: C.gris }); }
+      vec(L, p(O), p(u), C.teal); vec(L, p(O), p(v), C.ambar); vec(L, p(O), p(w), C.morado, 3.2);
+      L.texto(p(u), 'u', { dx: 12, dy: 12, c: C.teal }); L.texto(p(v), 'v', { dx: 12, dy: -8, c: C.ambar }); L.texto(p(w), 'w', { dx: 12, dy: -10, c: C.morado });
+      var dt = E.dot(E.cruz(u, v), w);
+      return H.lect([['det(u, v, w)', '<b>' + n(dt) + '</b>', Math.abs(dt) < 0.005 ? C.rojo : null], [H.EN ? 'coplanar?' : '¿coplanares?', Math.abs(h) < 0.05 ? (H.EN ? 'yes' : 'sí') : 'no']]) +
+        '<span class="nota">' + (H.EN ? 'Set the height to 0: w falls into the plane of u and v.' : 'Ponga la altura en 0: w cae en el plano de u y v.') + '</span>';
+    }
+  };
+
+  /* ---------- 11.4.3 · Bases del espacio ---------- */
+  D['e11-4-3'] = {
+    vista: [-3.6, 4.2, -1.6, 3.6], H: 400, puntos: {},
+    deslizadores: [{ nombre: 'a', etiqueta: 'x₁', min: -1, max: 3.4, valor: 2.6, paso: 0.1, formato: function (x) { return G.fmt(x, 1); } },
+      { nombre: 'b', etiqueta: 'x₂', min: -1, max: 3, valor: 1.8, paso: 0.1, formato: function (x) { return G.fmt(x, 1); } },
+      { nombre: 'c', etiqueta: 'x₃', min: -1, max: 2.8, valor: 1.4, paso: 0.1, formato: function (x) { return G.fmt(x, 1); } }, giro],
+    dibuja: function (L, P, G, k) {
+      var E = H.esp(P._az === undefined ? 30 : P._az, 20), p = E.p, O = [0, 0, 0];
+      var u = [2.2, 0, 0], v = [0.5, 2, 0], w = [0.6, 0.4, 1.8];
+      var x = [P._a === undefined ? 2.6 : P._a, P._b === undefined ? 1.8 : P._b, P._c === undefined ? 1.4 : P._c];
+      // x = αu + βv + γw
+      var ga = x[2] / w[2], r2 = E.sub(x, E.mul(w, ga)), be = r2[1] / v[1], al = (r2[0] - be * v[0]) / u[0];
+      var Pp = E.add(E.mul(u, al), E.mul(v, be));
+      E.ejes(L, 3.2);
+      if (k >= 1) L.poli([[-1.2, -0.8, 0], [3.6, -0.8, 0], [3.6, 3, 0], [-1.2, 3, 0]].map(p), { f: C.teal, fo: 0.1, c: C.teal, w: 1 });
+      if (k >= 1) L.texto(p([3.1, 2.5, 0]), 'π', { c: C.teal });
+      if (k >= 2) { L.seg(p(E.add(x, E.mul(w, 0.6))), p(E.add(Pp, E.mul(w, -0.6))), { c: C.gris, w: 1.3, dash: '4 4' }); L.punto(p(Pp), { c: C.rojo, r: 5 }); L.texto(p(Pp), 'P', { dx: 12, dy: 14, c: C.rojo }); }
+      if (k >= 3) vec(L, p(Pp), p(x), C.morado, 2.6);
+      if (k >= 4) { var A1 = E.mul(u, al), B1 = E.mul(v, be); L.poli([O, A1, Pp, B1].map(p), { f: C.ambar, fo: 0.18, c: C.ambar, w: 1 }); vec(L, p(O), p(A1), C.teal, 2, '6 4'); vec(L, p(O), p(B1), C.ambar, 2, '6 4'); vec(L, p(O), p(Pp), C.rojo, 2.2); }
+      vec(L, p(O), p(u), C.teal); vec(L, p(O), p(v), C.ambar); vec(L, p(O), p(w), C.morado);
+      vec(L, p(O), p(x), T, 3.2);
+      L.texto(p(u), 'u', { dx: 10, dy: 14, c: C.teal }); L.texto(p(v), 'v', { dx: 12, dy: -6, c: C.ambar }); L.texto(p(w), 'w', { dx: -14, dy: -4, c: C.morado }); L.texto(p(x), 'X', { dx: 12, dy: -10 });
+      var r = [['x', '(' + n(x[0], 1) + '; ' + n(x[1], 1) + '; ' + n(x[2], 1) + ')']];
+      if (k >= 3) r.push(['γ', n(ga), C.morado]);
+      if (k >= 4) r.push(['α', n(al), C.teal], ['β', n(be), C.ambar]);
       return H.lect(r);
     }
   };
