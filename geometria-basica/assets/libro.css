@@ -299,3 +299,38 @@ ol.incisos>li>strong:first-child{margin-right:.25em}
 /* auditoría 2026-11: nada se sale de la pantalla en el celular */
 .hoja table{display:block;max-width:100%;overflow-x:auto}
 .cabecera{overflow:hidden}
+/*demos*/
+.applet.demo{border-color:#b9d3e6;box-shadow:0 4px 18px rgba(25,85,160,.09)}
+.applet.demo:focus{outline:none}
+.applet.demo:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.applet.demo .ahead{background:linear-gradient(90deg,#e6eff8,#fff);color:#163f73}
+.applet.demo .ahead .tag{background:#1955a0}
+.demo .dpasos{border-top:1px solid #e3ede7;background:#fff;padding:10px 12px 12px}
+.demo .dpasos ol{list-style:none;margin:0;padding:0;max-height:320px;overflow-y:auto;scroll-behavior:smooth}
+.demo .dpasos li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:2px 0;border-radius:10px;cursor:pointer;
+  border-left:4px solid transparent;transition:background .2s,opacity .2s}
+.demo .dpasos li:hover{background:#f4f8f6}
+.demo .dpasos li .dn{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--sans);font-size:12px;font-weight:700;background:#e4ebe7;color:#4d5a53;margin-top:1px}
+.demo .dpasos li.hip .dn{background:#1955a0;color:#fff}
+.demo .dpasos li .af{display:block}
+.demo .dpasos li .rz{display:block;color:var(--gris);font-size:.88em;margin-top:2px}
+.demo .dpasos li .rz::before{content:"Razón: ";font-family:var(--sans);font-size:.85em;font-weight:700;letter-spacing:.3px;color:#8a958f}
+html[lang|=en] .demo .dpasos li .rz::before{content:"Reason: "}
+.demo .dpasos li.visto .dn{background:var(--verde);color:#fff}
+.demo .dpasos li.actual{background:var(--verdeC);border-left-color:var(--verde)}
+.demo .dpasos li.actual .dn{background:#c47800;color:#fff;box-shadow:0 0 0 3px rgba(196,120,0,.18)}
+.demo .dpasos li.futuro{opacity:.5}
+.demo .dpasos li.futuro .af,.demo .dpasos li.futuro .rz{filter:blur(4px);user-select:none}
+.demo .dctl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-family:var(--sans)}
+.demo .dctl button{font:600 14px var(--sans);border-radius:999px;padding:8px 16px;cursor:pointer;border:1px solid var(--verde);
+  background:#fff;color:var(--verde);transition:background .15s,color .15s}
+.demo .dctl button[data-d=sig]{background:var(--verde);color:#fff}
+.demo .dctl button:hover:not(:disabled){background:var(--verdeO);color:#fff;border-color:var(--verdeO)}
+.demo .dctl button:disabled{opacity:.35;cursor:default}
+.demo .dprog{font-size:13px;color:var(--gris);text-align:center}
+.demo.fin .dprog::after{content:"  ∎";color:var(--verde);font-weight:700}
+@media (max-width:560px){.demo .dctl button{padding:8px 11px;font-size:13px}.demo .dpasos ol{max-height:260px}}
+@media (prefers-reduced-motion:reduce){.demo .dpasos ol{scroll-behavior:auto}.demo .dpasos li{transition:none}}
+.applet .ahead .tag{white-space:nowrap;flex:none}
+/*/demos*/

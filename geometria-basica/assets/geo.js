@@ -185,6 +185,7 @@
       P['_' + r.name] = +r.value;
     });
     dibuja();
+    return { P: P, dibuja: dibuja, L: L, svg: svg };
   }
 
   function noDegenerado(A, B, Cc) { return Math.abs(cross(sub(B, A), sub(Cc, A))) > 0.4 && dist(A, B) > 0.5 && dist(B, Cc) > 0.5 && dist(A, Cc) > 0.5; }
@@ -468,6 +469,6 @@
       if (def && !el._ok) { el._ok = 1; Applet(el, def); }
     });
   }
-  window.GBgeo = { applets: A, G: G };
+  window.GBgeo = { applets: A, G: G, Applet: Applet, noDegenerado: noDegenerado };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicia); else inicia();
 })();
