@@ -2664,6 +2664,415 @@
   };
 })();
 
+/* Demostraciones interactivas · Capítulo 8 (geometría del espacio) */
+(function () {
+  'use strict';
+  if (!window.GBdemos) return;
+  var D = window.GBdemos.D, H = window.GBdemos.H, C = H.C, G = window.GBgeo.G;
+  var T = '#1d2420', PI = Math.PI;
+  function n(x, d) { var r = Math.round(x * 1000) / 1000; return G.fmt(Math.abs(r) < 1e-9 ? 0 : r, d === undefined ? 2 : d); }
+  function sl(nm, et, mn, mx, va, pa, dec) { return { nombre: nm, etiqueta: et, min: mn, max: mx, valor: va, paso: pa || 0.1, formato: function (x) { return G.fmt(x, dec === undefined ? (pa && pa >= 1 ? 0 : 1) : dec); } }; }
+  function val(P, k, d) { return P['_' + k] === undefined ? d : P['_' + k]; }
+  var giro = { nombre: 'az', etiqueta: H.EN ? 'turn' : 'giro', min: -80, max: 80, valor: 25, formato: function (x) { return x + '°'; } };
+  function esp(P, el) { return H.esp(val(P, 'az', 25), el === undefined ? 26 : el); }
+  function P3(L, E, ps, o) { L.poli(ps.map(E.p), o); }
+  function S3(L, E, a, b, c, w, dash, op) { L.seg(E.p(a), E.p(b), { c: c || T, w: w || 2, dash: dash, op: op }); }
+  function R3(L, E, a, b, c, w) { var d = E.sub(b, a); S3(L, E, E.add(a, E.mul(d, -3)), E.add(a, E.mul(d, 4)), c, w); }
+  function pt(L, E, X, c, r) { L.punto(E.p(X), { c: c || T, r: r || 4.5 }); }
+  function t3(L, E, X, t, c, dx, dy) { L.texto(E.p(X), t, { dx: dx === undefined ? 12 : dx, dy: dy === undefined ? -10 : dy, c: c }); }
+  function quad(L, E, c, u, v, col, fo, nombre) { P3(L, E, [E.sub(E.sub(c, u), v), E.sub(E.add(c, u), v), E.add(E.add(c, u), v), E.add(E.sub(c, u), v)], { f: col, fo: fo === undefined ? 0.12 : fo, c: col, w: 1 }); if (nombre) t3(L, E, E.add(E.add(c, u), v), nombre, col, -14, 14); }
+  function recto3(L, E, V, a, b, s) { s = s || 0.22; var u = E.mul(a, s / E.norm(a)), w = E.mul(b, s / E.norm(b)); L.poli([E.add(V, u), E.add(E.add(V, u), w), E.add(V, w)].map(E.p).concat([E.p(V)]), { f: 'none', c: T, w: 1.2 }); }
+  function polig(c, r, k, z, fase) { var ps = []; for (var i = 0; i < k; i++) { var t = (fase || 0) + 2 * PI * i / k; ps.push([c[0] + r * Math.cos(t), c[1] + r * Math.sin(t), z]); } return ps; }
+  function per(ps) { var s = 0; for (var i = 0; i < ps.length; i++) s += Math.hypot(ps[i][0] - ps[(i + 1) % ps.length][0], ps[i][1] - ps[(i + 1) % ps.length][1]); return s; }
+  function areaXY(ps) { var s = 0; for (var i = 0; i < ps.length; i++) { var p = ps[i], q = ps[(i + 1) % ps.length]; s += p[0] * q[1] - p[1] * q[0]; } return Math.abs(s) / 2; }
+  var V3 = [-4.4, 4.4, -2.4, 4.2], si = function () { return H.EN ? 'yes' : 'sí'; };
+
+  /* ---------- 8.2.2 · Paralelismo de recta y plano ---------- */
+  D['e8-2-2'] = {
+    vista: V3, H: 400, puntos: {},
+    deslizadores: [sl('h', H.EN ? 'height of ℓ' : 'altura de ℓ', 0.4, 2.4, 1.6), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), h = val(P, 'h', 1.6), u = [1, 0.35, 0], A = [-0.4, -0.3, 0], B = [-0.4, -0.3, h];
+      quad(L, E, [0.3, 0.4, 0], [2.6, 0, 0], [0, 1.8, 0], C.teal, 0.12, 'α');
+      if (k >= 1) P3(L, E, [E.add(A, E.mul(u, -2)), E.add(A, E.mul(u, 2.6)), E.add(B, E.mul(u, 2.6)), E.add(B, E.mul(u, -2))], { f: C.ambar, fo: 0.15, c: C.ambar, w: 1 });
+      S3(L, E, E.add(A, E.mul(u, -2)), E.add(A, E.mul(u, 2.6)), C.teal, 2.6); S3(L, E, E.add(B, E.mul(u, -2)), E.add(B, E.mul(u, 2.6)), C.rojo, 2.6);
+      t3(L, E, E.add(A, E.mul(u, 2.6)), 'm', C.teal); t3(L, E, E.add(B, E.mul(u, 2.6)), 'ℓ', C.rojo); if (k >= 1) t3(L, E, E.add(B, E.mul(u, -2)), 'β', C.ambar, -16, -6);
+      if (k >= 2) { var X = E.add(A, E.mul(u, 1)); S3(L, E, E.add(B, E.mul(u, 1)), X, C.morado, 1.6, '4 4'); pt(L, E, X, C.morado, 5); t3(L, E, X, 'P?', C.morado, 10, 16); }
+      return H.lect([['ℓ ∩ α', '∅'], ['d(ℓ, α)', n(h)]]);
+    }
+  };
+
+  /* ---------- 8.2.3 · Planos paralelos cortados por un tercero ---------- */
+  D['e8-2-3'] = {
+    vista: V3, H: 400, puntos: {},
+    deslizadores: [sl('a', H.EN ? 'tilt of γ' : 'inclinación de γ', 20, 80, 55, 1), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), a = val(P, 'a', 55) * PI / 180, z1 = 0, z2 = 2, d = [Math.cos(a), 0, Math.sin(a)], c0 = [0, 0, 1];
+      quad(L, E, [0, 0, z1], [2.6, 0, 0], [0, 1.7, 0], C.teal, 0.1, 'α'); quad(L, E, [0, 0, z2], [2.6, 0, 0], [0, 1.7, 0], C.teal, 0.1, 'β');
+      var tz = function (z) { var t = (z - c0[2]) / d[2]; return E.add(c0, E.mul(d, t)); };
+      P3(L, E, [E.add(tz(-0.4), [0, -1.7, 0]), E.add(tz(2.4), [0, -1.7, 0]), E.add(tz(2.4), [0, 1.7, 0]), E.add(tz(-0.4), [0, 1.7, 0])], { f: C.ambar, fo: 0.16, c: C.ambar, w: 1 });
+      t3(L, E, E.add(tz(2.4), [0, 1.7, 0]), 'γ', C.ambar);
+      if (k >= 1) { S3(L, E, E.add(tz(z1), [0, -1.7, 0]), E.add(tz(z1), [0, 1.7, 0]), C.rojo, 3); S3(L, E, E.add(tz(z2), [0, -1.7, 0]), E.add(tz(z2), [0, 1.7, 0]), C.rojo, 3); t3(L, E, E.add(tz(z1), [0, 1.7, 0]), 'ℓ', C.rojo, 12, 14); t3(L, E, E.add(tz(z2), [0, 1.7, 0]), 'm', C.rojo, 12, 14); }
+      return H.lect([['ℓ, m ⊂ γ', si()], ['ℓ ∩ m', '∅'], ['ℓ ∥ m', k >= 2 ? '<b>' + si() + '</b>' : '?']]);
+    }
+  };
+
+  /* ---------- 8.2.5 · Criterio de perpendicularidad ---------- */
+  D['e8-2-5'] = {
+    vista: V3, H: 420, puntos: {},
+    deslizadores: [sl('r', H.EN ? 'direction of r' : 'dirección de r', 20, 160, 115, 1), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P, 22), Pp = [0, 0, 0], m = [1, 0, 0], nn = [Math.cos(1.2), Math.sin(1.2), 0], th = val(P, 'r', 115) * PI / 180, r = [Math.cos(th), Math.sin(th), 0];
+      var Q = [0, 0, 1.7], Q2 = [0, 0, -1.7], A = E.mul(m, 2), B = E.mul(nn, -1.6);
+      var cr = function (p, q) { return p[0] * q[1] - p[1] * q[0]; }, s = cr(r, A) / cr(r, E.sub(A, B)), Cc = E.add(A, E.mul(E.sub(B, A), s));
+      quad(L, E, [0.2, 0.1, 0], [2.8, 0, 0], [0, 2, 0], C.teal, 0.1, 'α');
+      S3(L, E, E.mul(m, -2.4), E.mul(m, 2.6), C.teal, 2); S3(L, E, E.mul(nn, -2), E.mul(nn, 1.8), C.teal, 2); t3(L, E, E.mul(m, 2.6), 'm', C.teal); t3(L, E, E.mul(nn, 1.8), 'n', C.teal);
+      S3(L, E, E.mul(r, -2.2), E.mul(r, 2.2), C.ambar, 2.4); t3(L, E, E.mul(r, 2.2), 'r', C.ambar);
+      S3(L, E, [0, 0, -2.1], [0, 0, 2.3], C.rojo, 2.6); t3(L, E, [0, 0, 2.3], 'ℓ', C.rojo);
+      recto3(L, E, Pp, m, [0, 0, 1]); recto3(L, E, Pp, nn, [0, 0, 1]);
+      if (k >= 1) { pt(L, E, A); pt(L, E, B); S3(L, E, A, B, T, 1.6); pt(L, E, Cc, C.ambar, 5); t3(L, E, A, 'A', T, 8, 16); t3(L, E, B, 'B', T, -14, 14); t3(L, E, Cc, 'C', C.ambar, 10, 16); }
+      if (k >= 2) { pt(L, E, Q); pt(L, E, Q2); t3(L, E, Q, 'Q', T, -14); t3(L, E, Q2, 'Q′', T, -16, 10); [A, B].forEach(function (X) { S3(L, E, X, Q, C.morado, 1.4, '4 3'); S3(L, E, X, Q2, C.morado, 1.4, '4 3'); }); }
+      if (k >= 3) { S3(L, E, Cc, Q, C.rojo, 1.8); S3(L, E, Cc, Q2, C.rojo, 1.8); }
+      if (k >= 4) recto3(L, E, Pp, r, [0, 0, 1], 0.3);
+      pt(L, E, Pp); t3(L, E, Pp, 'P', T, -14, 14);
+      var x = [];
+      if (k >= 2) x.push(['AQ = AQ′', n(E.norm(E.sub(A, Q)))], ['BQ = BQ′', n(E.norm(E.sub(B, Q)))]);
+      if (k >= 3) x.push(['CQ', n(E.norm(E.sub(Cc, Q))), C.rojo], ['CQ′', n(E.norm(E.sub(Cc, Q2))), C.rojo]);
+      x.push(['∠(ℓ, r)', '90°']);
+      return H.lect(x);
+    }
+  };
+
+  /* ---------- 8.3.2 · Proyección de una recta ---------- */
+  D['e8-3-2'] = {
+    vista: V3, H: 400, puntos: {},
+    deslizadores: [sl('a', H.EN ? 'height of A' : 'altura de A', 0.3, 2.6, 2.2), sl('b', H.EN ? 'height of B' : 'altura de B', 0.3, 2.6, 1), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), A = [-1.6, -0.4, val(P, 'a', 2.2)], B = [1.8, 0.6, val(P, 'b', 1)], A1 = [A[0], A[1], 0], B1 = [B[0], B[1], 0];
+      quad(L, E, [0, 0.2, 0], [2.9, 0, 0], [0, 1.8, 0], C.teal, 0.12, 'α');
+      if (k >= 1) P3(L, E, [A1, B1, B, A], { f: C.ambar, fo: 0.18, c: C.ambar, w: 1 });
+      S3(L, E, A, A1, C.gris, 1.4, '4 4'); S3(L, E, B, B1, C.gris, 1.4, '4 4');
+      S3(L, E, A, B, T, 2.8); S3(L, E, A1, B1, C.teal, 2.8);
+      if (k >= 2) { var X = [B[0], B[1], A[2]]; S3(L, E, A, X, C.rojo, 1.8, '5 4'); P3(L, E, [A, X, B], { f: C.rojo, fo: 0.15 }); }
+      [[A, 'A'], [B, 'B'], [A1, 'A′'], [B1, 'B′']].forEach(function (z) { pt(L, E, z[0]); t3(L, E, z[0], z[1]); });
+      return H.lect([['AB', n(E.norm(E.sub(B, A))), T], ['A′B′', n(E.norm(E.sub(B1, A1))), C.teal]]);
+    }
+  };
+
+  /* ---------- 8.3.4 · Tres perpendiculares ---------- */
+  D['e8-3-4'] = {
+    vista: V3, H: 400, puntos: {},
+    deslizadores: [sl('r', H.EN ? 'direction of r' : 'dirección de r', 0, 170, 10, 1), sl('h', H.EN ? 'height of P' : 'altura de P', 0.6, 2.6, 2), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), th = val(P, 'r', 10) * PI / 180, d = [Math.cos(th), Math.sin(th), 0], P1 = [-0.6, -0.6, 0], Pp = [-0.6, -0.6, val(P, 'h', 2)], R0 = [0.4, 0.9, 0];
+      var Hh = E.add(R0, E.mul(d, E.dot(E.sub(P1, R0), d))), A = E.add(Hh, E.mul(d, -1.3)), B = E.add(Hh, E.mul(d, 1.3));
+      quad(L, E, [0, 0.2, 0], [2.9, 0, 0], [0, 2, 0], C.teal, 0.1, 'α');
+      S3(L, E, E.add(R0, E.mul(d, -3)), E.add(R0, E.mul(d, 3)), C.ambar, 2.4); t3(L, E, E.add(Hh, E.mul(d, 2.2)), 'r', C.ambar);
+      S3(L, E, Pp, P1, C.gris, 1.8); recto3(L, E, P1, [1, 0, 0], [0, 0, 1], 0.2);
+      S3(L, E, P1, Hh, C.teal, 2.2); recto3(L, E, Hh, d, E.sub(P1, Hh), 0.2);
+      if (k >= 1) { pt(L, E, A); pt(L, E, B); S3(L, E, P1, A, C.teal, 1.2, '4 4'); S3(L, E, P1, B, C.teal, 1.2, '4 4'); t3(L, E, A, 'A', T, -6, 16); t3(L, E, B, 'B', T, 4, 16); }
+      if (k >= 2) { S3(L, E, Pp, A, C.morado, 1.6); S3(L, E, Pp, B, C.morado, 1.6); P3(L, E, [Pp, A, B], { f: C.morado, fo: 0.12 }); }
+      if (k >= 3) { S3(L, E, Pp, Hh, C.rojo, 2.6); recto3(L, E, Hh, d, E.sub(Pp, Hh), 0.25); }
+      pt(L, E, Pp); pt(L, E, P1); pt(L, E, Hh, C.rojo, 5); t3(L, E, Pp, 'P'); t3(L, E, P1, 'P′', T, -18, 14); t3(L, E, Hh, 'H', C.rojo, 10, 16);
+      var x = [];
+      if (k >= 1) x.push(["P′A = P′B", n(E.norm(E.sub(P1, A)))]);
+      if (k >= 2) x.push(['PA', n(E.norm(E.sub(Pp, A))), C.morado], ['PB', n(E.norm(E.sub(Pp, B))), C.morado]);
+      var w = E.sub(Pp, Hh); x.push(['∠(PH, r)', H.v(Math.acos(E.dot(w, d) / E.norm(w)) * 180 / PI, 1) + '°', C.rojo]);
+      return H.lect(x);
+    }
+  };
+
+  /* ---------- 8.3.5 · Distancia entre rectas alabeadas ---------- */
+  D['e8-3-5'] = {
+    vista: V3, H: 400, puntos: {},
+    deslizadores: [sl('a', H.EN ? 'direction of ℓ' : 'dirección de ℓ', 20, 160, 70, 1), sl('t', H.EN ? 'point X on ℓ' : 'punto X en ℓ', -1.6, 1.6, 0.9), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), h = 1.8, th = val(P, 'a', 70) * PI / 180, u = [Math.cos(th), Math.sin(th), 0], m0 = [-0.3, -0.5, 0], mv = [1, 0, 0], l0 = [0.5, 0.3, h];
+      var cr = function (p, q) { return p[0] * q[1] - p[1] * q[0]; }, s = cr(u, E.sub(l0, m0)) / cr(u, mv), Bp = E.add(m0, E.mul(mv, s)), Ap = [Bp[0], Bp[1], h];
+      var X = E.add(Ap, E.mul(u, val(P, 't', 0.9)));
+      quad(L, E, [0, 0, 0], [2.9, 0, 0], [0, 2, 0], C.teal, 0.1, 'α');
+      S3(L, E, E.add(m0, E.mul(mv, -2.6)), E.add(m0, E.mul(mv, 2.6)), C.teal, 2.6); t3(L, E, E.add(m0, E.mul(mv, 2.6)), 'm', C.teal);
+      S3(L, E, E.add(Ap, E.mul(u, -2)), E.add(Ap, E.mul(u, 2)), C.ambar, 2.6); t3(L, E, E.add(Ap, E.mul(u, 2)), 'ℓ', C.ambar);
+      if (k >= 1) { S3(L, E, [Ap[0] - 2 * u[0], Ap[1] - 2 * u[1], 0], [Ap[0] + 2 * u[0], Ap[1] + 2 * u[1], 0], C.ambar, 1.6, '6 4'); t3(L, E, [Ap[0] + 2 * u[0], Ap[1] + 2 * u[1], 0], 'ℓ′', C.ambar, 10, 14); }
+      if (k >= 2) { S3(L, E, Ap, Bp, C.rojo, 3); pt(L, E, Ap, C.rojo); pt(L, E, Bp, C.rojo); t3(L, E, Ap, 'A', C.rojo, -14); t3(L, E, Bp, 'B', C.rojo, -14, 16); }
+      if (k >= 3) { var Y = E.add(Bp, E.mul(mv, -1.2)); S3(L, E, X, Y, C.morado, 1.8); S3(L, E, X, [X[0], X[1], 0], C.gris, 1.2, '4 4'); pt(L, E, X, C.morado); pt(L, E, Y, C.morado); t3(L, E, X, 'X', C.morado); t3(L, E, Y, 'Y', C.morado, -6, 16); }
+      var x = [['AB', n(h), C.rojo]];
+      if (k >= 3) x.push(['XY', n(E.norm(E.sub(X, E.add(Bp, E.mul(mv, -1.2))))), C.morado]);
+      return H.lect(x);
+    }
+  };
+
+  /* ---------- 8.3.6 · Thales en el espacio ---------- */
+  D['e8-3-6'] = {
+    vista: V3, H: 420, puntos: {},
+    deslizadores: [sl('z', H.EN ? 'middle plane' : 'plano del medio', 0.4, 2.4, 1.1), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P, 18), zs = [0, val(P, 'z', 1.1), 2.8], t0 = [-1.6, -0.3, 0], tv = [0.5, 0.25, 1], s0 = [1.2, 0.6, 0], sv = [-0.3, 0.3, 1];
+      var on = function (p, v, z) { return E.add(p, E.mul(v, z)); };
+      zs.forEach(function (z, i) { quad(L, E, [0, 0.3, z], [2.8, 0, 0], [0, 1.6, 0], i === 1 ? C.ambar : C.teal, 0.1); });
+      var A = on(t0, tv, 0), B = on(t0, tv, zs[1]), Cc = on(t0, tv, 2.8), A2 = on(s0, sv, 0), B2 = on(s0, sv, zs[1]), C2 = on(s0, sv, 2.8);
+      S3(L, E, on(t0, tv, -0.3), on(t0, tv, 3.1), T, 2.2); S3(L, E, on(s0, sv, -0.3), on(s0, sv, 3.1), T, 2.2);
+      t3(L, E, on(t0, tv, -0.3), 't', T, -12, 12); t3(L, E, on(s0, sv, -0.3), 't′', T, 12, 12);
+      if (k >= 2) { var X = E.add(A, E.mul(E.sub(C2, A), zs[1] / 2.8)); S3(L, E, A, C2, C.morado, 1.8, '5 4'); pt(L, E, X, C.morado, 5); t3(L, E, X, 'X', C.morado); S3(L, E, B, X, C.rojo, 1.4); S3(L, E, X, B2, C.rojo, 1.4); }
+      [[A, 'A'], [B, 'B'], [Cc, 'C'], [A2, 'A′'], [B2, 'B′'], [C2, 'C′']].forEach(function (z) { pt(L, E, z[0]); t3(L, E, z[0], z[1], T, -16, -4); });
+      var x = [['AB/BC', n(E.norm(E.sub(B, A)) / E.norm(E.sub(Cc, B)), 3)], ['A′B′/B′C′', n(E.norm(E.sub(B2, A2)) / E.norm(E.sub(C2, B2)), 3)]];
+      if (k >= 2) x.push(['AX/XC′', n(zs[1] / (2.8 - zs[1]), 3), C.morado]);
+      return H.lect(x);
+    }
+  };
+
+  /* ---------- 8.4.2 · Ángulos rectilíneos de un diedro ---------- */
+  D['e8-4-2'] = {
+    vista: V3, H: 400, puntos: {},
+    deslizadores: [sl('a', H.EN ? 'dihedral' : 'diedro', 30, 150, 75, 1), sl('o', "O′", -1.2, 2.4, 1.8), { nombre: 'az', etiqueta: H.EN ? 'turn' : 'giro', min: -80, max: 80, valor: 65, formato: function (x) { return x + '°'; } }],
+    dibuja: function (L, P, G, k) {
+      var E = H.esp(val(P, 'az', 65), 22), a = val(P, 'a', 75) * PI / 180, e = [0, 1, 0], f1 = [1, 0, 0], f2 = [Math.cos(a), 0, Math.sin(a)], r = 1.8;
+      var O = [0, -2, 0], O2 = [0, val(P, 'o', 1.8), 0];
+      P3(L, E, [[0, -2.8, 0], [0, 2.8, 0], E.add([0, 2.8, 0], E.mul(f1, 2.4)), E.add([0, -2.8, 0], E.mul(f1, 2.4))], { f: C.teal, fo: 0.14, c: C.teal, w: 1 });
+      P3(L, E, [[0, -2.8, 0], [0, 2.8, 0], E.add([0, 2.8, 0], E.mul(f2, 2.4)), E.add([0, -2.8, 0], E.mul(f2, 2.4))], { f: C.ambar, fo: 0.14, c: C.ambar, w: 1 });
+      S3(L, E, [0, -3, 0], [0, 3, 0], T, 2.6);
+      [[O, 'O', 'A', 'B'], [O2, 'O′', 'A′', 'B′']].forEach(function (z, i) {
+        var A = E.add(z[0], E.mul(f1, r)), B = E.add(z[0], E.mul(f2, r)), c = i ? C.morado : C.rojo;
+        S3(L, E, z[0], A, c, 2.4); S3(L, E, z[0], B, c, 2.4); recto3(L, E, z[0], e, f1, 0.18); recto3(L, E, z[0], e, f2, 0.18);
+        if (k >= 2) S3(L, E, A, B, c, 1.4, '4 3');
+        pt(L, E, z[0]); t3(L, E, z[0], z[1], T, -18, 12); t3(L, E, A, z[2], c, 8, 14); t3(L, E, B, z[3], c);
+      });
+      if (k >= 1) { [[f1, C.teal], [f2, C.ambar]].forEach(function (z) { S3(L, E, E.add(O, E.mul(z[0], r)), E.add(O2, E.mul(z[0], r)), z[1], 1.6, '6 4'); }); }
+      var A = E.add(O, E.mul(f1, r)), B = E.add(O, E.mul(f2, r));
+      return H.lect([['∠AOB', H.v(a * 180 / PI, 1) + '°', C.rojo], ['∠A′O′B′', H.v(a * 180 / PI, 1) + '°', C.morado], ['AB = A′B′', n(E.norm(E.sub(A, B)))]]);
+    }
+  };
+
+  /* ---------- 8.5.2 · Fórmula de Euler ---------- */
+  D['e8-5-2'] = {
+    vista: [-4.6, 4.6, -2.8, 3.2], H: 400, puntos: {},
+    deslizadores: [sl('n', H.EN ? 'sides of the base' : 'lados de la base', 3, 8, 5, 1), sl('t', H.EN ? 'prism (0) or pyramid (1)' : 'prisma (0) o pirámide (1)', 0, 1, 0, 1), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), nb = val(P, 'n', 5), pir = val(P, 't', 0) >= 0.5, b = polig([0, 0], 2, nb, 0, PI / 2), tp = polig([0, 0], pir ? 0 : 1.4, nb, 2.2, PI / 2);
+      var V = pir ? nb + 1 : 2 * nb, A = pir ? 2 * nb : 3 * nb, Cn = pir ? nb + 1 : nb + 2;
+      if (k === 0) {
+        P3(L, E, b, { f: C.teal, fo: 0.12, c: T, w: 2 });
+        if (pir) b.forEach(function (p) { S3(L, E, p, [0, 0, 2.6], T, 2); });
+        else { P3(L, E, tp, { f: C.ambar, fo: 0.15, c: T, w: 2 }); b.forEach(function (p, i) { S3(L, E, p, tp[i], T, 2); }); }
+        return H.lect([['V', V], ['A', A], ['C', Cn], ['V − A + C', '<b>' + (V - A + Cn) + '</b>']]);
+      }
+      // red plana (la cara de arriba se quita y el resto se aplasta)
+      var out = polig([0, 0], 2.6, nb, 0, PI / 2).map(function (p) { return [p[0], p[1]]; }), inn = pir ? [[0, 0]] : polig([0, 0], 1.1, nb, 0, PI / 2).map(function (p) { return [p[0], p[1]]; });
+      var edges = [], R = Cn - 1, Ae = A, Ve = V;
+      out.forEach(function (p, i) { edges.push([p, out[(i + 1) % nb]]); edges.push([p, pir ? inn[0] : inn[i]]); if (!pir) edges.push([inn[i], inn[(i + 1) % nb]]); });
+      L.poli(out, { f: C.teal, fo: 0.1 });
+      if (k >= 2) { var dg = 0; if (!pir) { out.forEach(function (p, i) { L.seg(p, inn[(i + 1) % nb], { c: C.ambar, w: 1.4, dash: '4 3' }); dg++; }); for (var j = 2; j < nb - 1; j++) { L.seg(inn[0], inn[j], { c: C.ambar, w: 1.4, dash: '4 3' }); dg++; } } else { for (j = 2; j < nb - 1; j++) { L.seg(out[0], out[j], { c: C.ambar, w: 1.4, dash: '4 3' }); dg++; } }
+        Ae += dg; R += dg; }
+      edges.forEach(function (e) { L.seg(e[0], e[1], { c: T, w: 2 }); });
+      out.concat(inn).forEach(function (p) { L.punto(p); });
+      var x = [['V', Ve], ['A', Ae], ['R', R], ['V − A + R', '<b>' + (Ve - Ae + R) + '</b>', C.rojo]];
+      return H.lect(x) + (k >= 3 ? '<span class="nota">' + (H.EN ? 'Removing a border triangle keeps V − A + R = 1.' : 'Quitar un triángulo del borde mantiene V − A + R = 1.') + '</span>' : '');
+    }
+  };
+
+  /* ---------- 8.5.4 · Sólidos platónicos ---------- */
+  D['e8-5-4'] = {
+    vista: [-4.4, 4.4, -2.8, 2.8], H: 360, puntos: {},
+    deslizadores: [sl('n', H.EN ? 'sides per face n' : 'lados por cara n', 3, 6, 3, 1), sl('m', H.EN ? 'faces per vertex m' : 'caras por vértice m', 3, 6, 4, 1)],
+    dibuja: function (L, P, G, k) {
+      var nn = val(P, 'n', 3), m = val(P, 'm', 4), ang = (nn - 2) * 180 / nn, tot = m * ang, ok = tot < 360 - 1e-9, r = 2.2, a0 = 90;
+      for (var i = 0; i < m; i++) {
+        var t1 = (a0 + i * ang) * PI / 180, t2 = (a0 + (i + 1) * ang) * PI / 180, A = [r * Math.cos(t1), r * Math.sin(t1)], B = [r * Math.cos(t2), r * Math.sin(t2)];
+        // polígono regular de n lados con lado OA y ángulo interior en O
+        var ps = [[0, 0], A], d = A, dir = Math.atan2(A[1], A[0]);
+        for (var j = 2; j < nn; j++) { dir += PI - (nn - 2) * PI / nn; var last = ps[ps.length - 1]; ps.push([last[0] + r * Math.cos(dir + PI), last[1] + r * Math.sin(dir + PI)]); }
+        var col = (i * ang + ang > 360 + 1e-9) ? C.rojo : [C.teal, C.ambar, C.morado, C.verde, C.gris, C.teal][i % 6];
+        L.poli([[0, 0], A, B], { f: col, fo: 0.25, c: T, w: 1.4 });
+        L.angulo(A, [0, 0], B, { c: col, r: 22 });
+      }
+      L.punto([0, 0], { r: 5 });
+      var nombre = { '3,3': H.EN ? 'tetrahedron' : 'tetraedro', '4,3': H.EN ? 'cube' : 'cubo', '3,4': H.EN ? 'octahedron' : 'octaedro', '5,3': H.EN ? 'dodecahedron' : 'dodecaedro', '3,5': H.EN ? 'icosahedron' : 'icosaedro' }[nn + ',' + m];
+      var x = [[H.EN ? 'face angle' : 'ángulo de cara', H.v(ang, 1) + '°'], ['m · ' + (H.EN ? 'angle' : 'ángulo'), H.v(tot, 1) + '°', ok ? C.teal : C.rojo]];
+      if (k >= 1) x.push(['(m − 2)(n − 2)', (m - 2) * (nn - 2)]);
+      x.push([H.EN ? 'solid' : 'sólido', '<b>' + (nombre || (H.EN ? 'none: the angles do not fit' : 'ninguno: los ángulos no caben')) + '</b>']);
+      return H.lect(x) + '<span class="nota">' + (H.EN ? 'The m faces meeting at a vertex, unfolded: the angles must add to less than 360°.' : 'Las m caras que concurren en un vértice, desplegadas: los ángulos deben sumar menos de 360°.') + '</span>';
+    }
+  };
+
+  /* ---------- 8.6.2 · Prisma: secciones y área lateral ---------- */
+  D['e8-6-2'] = {
+    vista: V3, H: 420, puntos: {},
+    deslizadores: [sl('z', H.EN ? 'section height' : 'altura de la sección', 0.1, 2.5, 1.3), sl('s', H.EN ? 'slant' : 'inclinación', 0, 1.4, 0.8), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), s = val(P, 's', 0.8), hgt = 2.6, ev = [s, 0.2, hgt], b = [[-1.6, -1, 0], [1.2, -1.2, 0], [1.6, 0.6, 0], [-0.2, 1.4, 0], [-1.8, 0.4, 0]], z = val(P, 'z', 1.3);
+      var top = b.map(function (p) { return E.add(p, ev); }), sec = b.map(function (p) { return E.add(p, E.mul(ev, z / hgt)); });
+      P3(L, E, b, { f: C.teal, fo: 0.18, c: T, w: 2 }); P3(L, E, top, { f: C.teal, fo: 0.08, c: T, w: 2 });
+      b.forEach(function (p, i) { S3(L, E, p, top[i], T, 1.8); });
+      if (k >= 1) { P3(L, E, sec, { f: C.ambar, fo: 0.35, c: C.ambar, w: 2.2 }); sec.forEach(function (p, i) { if (i < 2) S3(L, E, b[i], sec[i], C.rojo, 3, '', 0.7); }); S3(L, E, b[0], b[1], C.rojo, 3); S3(L, E, sec[0], sec[1], C.rojo, 3); }
+      var lad = function (ps, i) { return E.norm(E.sub(ps[(i + 1) % ps.length], ps[i])); };
+      var x = [];
+      if (k >= 1) x.push([H.EN ? 'base side' : 'lado de la base', n(lad(b, 0))], [H.EN ? 'section side' : 'lado de la sección', n(lad(sec, 0)), C.ambar], [H.EN ? 'areas' : 'áreas', n(areaXY(b)) + ' = ' + n(areaXY(sec))]);
+      if (k >= 2) { var e = E.norm(ev), uh = E.mul(ev, 1 / e), rs = b.map(function (p) { return E.sub(p, E.mul(uh, E.dot(p, uh))); }), pr = 0; for (var i = 0; i < 5; i++) pr += E.norm(E.sub(rs[(i + 1) % 5], rs[i])); var lat = 0; for (i = 0; i < 5; i++) { lat += E.norm(E.cruz(E.sub(b[(i + 1) % 5], b[i]), ev)); } x.push([H.EN ? 'lateral area' : 'área lateral', n(lat)], [H.EN ? 'right-section perimeter × edge' : 'perímetro sección recta × arista', n(pr * e)]); }
+      if (!x.length) x.push([H.EN ? 'base area' : 'área de la base', n(areaXY(b))]);
+      return H.lect(x);
+    }
+  };
+
+  /* ---------- 8.6.4 · Diagonales del paralelepípedo ---------- */
+  D['e8-6-4'] = {
+    vista: V3, H: 420, puntos: {},
+    deslizadores: [sl('a', 'a', 1, 3.4, 2.8), sl('b', 'b', 1, 2.6, 1.8), sl('c', 'c', 0.6, 2.4, 1.6), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), a = val(P, 'a', 2.8), b = val(P, 'b', 1.8), c = val(P, 'c', 1.6), x0 = -a / 2, y0 = -b / 2;
+      var A = [x0, y0, 0], B = [x0 + a, y0, 0], Cc = [x0 + a, y0 + b, 0], Dd = [x0, y0 + b, 0], up = [0, 0, c], Ee = E.add(A, up), F = E.add(B, up), Gg = E.add(Cc, up), Hh = E.add(Dd, up);
+      P3(L, E, [A, B, Cc, Dd], { f: C.teal, fo: 0.12, c: T, w: 1.8 }); P3(L, E, [Ee, F, Gg, Hh], { f: 'none', c: T, w: 1.8 });
+      [[A, Ee], [B, F], [Cc, Gg], [Dd, Hh]].forEach(function (z) { S3(L, E, z[0], z[1], T, 1.8); });
+      if (k >= 1) { P3(L, E, [A, Cc, Gg, Ee], { f: C.ambar, fo: 0.22, c: C.ambar, w: 1.2 }); S3(L, E, A, Gg, C.rojo, 2.6); S3(L, E, Cc, Ee, C.rojo, 2.6); }
+      if (k >= 2) { S3(L, E, B, Hh, C.morado, 2.2); S3(L, E, Dd, F, C.morado, 2.2); pt(L, E, [0, 0, c / 2], C.rojo, 6); }
+      if (k >= 3) S3(L, E, A, Cc, C.teal, 2.6);
+      [[A, 'A'], [B, 'B'], [Cc, 'C'], [Dd, 'D'], [Ee, 'E'], [F, 'F'], [Gg, 'G'], [Hh, 'H']].forEach(function (z) { t3(L, E, z[0], z[1], T, -12, z[0][2] ? -8 : 16); });
+      var d = Math.sqrt(a * a + b * b + c * c), x = [];
+      if (k >= 3) x.push(['AC²', n(a * a + b * b), C.teal]);
+      x.push(['AG', n(E.norm(E.sub(Gg, A))), C.rojo], ['√(a² + b² + c²)', n(d)]);
+      return H.lect(x);
+    }
+  };
+
+  /* ---------- 8.6.6 · Secciones de una pirámide ---------- */
+  D['e8-6-6'] = {
+    vista: V3, H: 420, puntos: {},
+    deslizadores: [sl('k', 'k', 0.2, 3, 1.6), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), h = 3.2, V = [0.3, 0.2, h], b = [[-1.8, -1.2, 0], [1.6, -1.4, 0], [2, 0.8, 0], [-0.6, 1.6, 0]], kk = val(P, 'k', 1.6), r = kk / h;
+      var sec = b.map(function (p) { return E.add(V, E.mul(E.sub(p, V), r)); });
+      P3(L, E, b, { f: C.teal, fo: 0.15, c: T, w: 2 }); b.forEach(function (p) { S3(L, E, p, V, T, 1.8); });
+      P3(L, E, sec, { f: C.ambar, fo: 0.35, c: C.ambar, w: 2.2 });
+      if (k >= 1) { S3(L, E, b[0], b[2], C.teal, 1.4, '4 4'); S3(L, E, sec[0], sec[2], C.ambar, 1.4, '4 4'); }
+      if (k >= 2) { S3(L, E, V, [V[0], V[1], 0], C.rojo, 1.6, '5 4'); pt(L, E, [V[0], V[1], h - kk], C.rojo); t3(L, E, [V[0], V[1], h - kk / 2], 'k', C.rojo, 10, 0); }
+      pt(L, E, V); t3(L, E, V, 'V');
+      var x = [['k / h', n(r, 3)]];
+      if (k >= 1) x.push([H.EN ? 'side ratio' : 'razón de lados', n(E.norm(E.sub(sec[1], sec[0])) / E.norm(E.sub(b[1], b[0])), 3), C.ambar]);
+      if (k >= 3) x.push([H.EN ? 'area ratio' : 'razón de áreas', n(areaXY(sec) / areaXY(b), 3)], ['(k/h)²', n(r * r, 3)]);
+      return H.lect(x);
+    }
+  };
+
+  /* ---------- 8.6.7 · Área lateral de la pirámide regular ---------- */
+  D['e8-6-7'] = {
+    vista: V3, H: 420, puntos: {},
+    deslizadores: [sl('n', H.EN ? 'sides' : 'lados', 3, 10, 6, 1), sl('h', H.EN ? 'height' : 'altura', 0.8, 3.2, 2.4), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), nb = val(P, 'n', 6), h = val(P, 'h', 2.4), R = 1.9, b = polig([0, 0], R, nb, 0, -PI / 2), V = [0, 0, h];
+      var M = E.mul(E.add(b[0], b[1]), 0.5), ap = E.norm(E.sub(V, M)), l = E.norm(E.sub(b[1], b[0]));
+      P3(L, E, b, { f: C.teal, fo: 0.12, c: T, w: 2 }); b.forEach(function (p) { S3(L, E, p, V, T, 1.6); });
+      P3(L, E, [b[0], b[1], V], { f: C.ambar, fo: 0.35, c: C.ambar, w: 1.6 });
+      if (k >= 1) { S3(L, E, V, M, C.rojo, 2.6); pt(L, E, M, C.rojo); t3(L, E, E.mul(E.add(V, M), 0.5), H.EN ? 'apothem' : 'apotema', C.rojo, 30, 4); }
+      var x = [[H.EN ? 'face area' : 'área de una cara', n(l * ap / 2), C.ambar]];
+      if (k >= 2) x.push([H.EN ? 'lateral area' : 'área lateral', n(nb * l * ap / 2)], ['½ · ' + (H.EN ? 'perimeter' : 'perímetro') + ' · ' + (H.EN ? 'apothem' : 'apotema'), n(nb * l * ap / 2), C.rojo]);
+      return H.lect(x);
+    }
+  };
+
+  /* ---------- 8.7.2 · Volumen del prisma ---------- */
+  D['e8-7-2'] = {
+    vista: [-5, 5, -1.6, 4], H: 400, puntos: {},
+    deslizadores: [sl('z', H.EN ? 'cutting plane' : 'plano de corte', 0, 2.4, 1.2), sl('s', H.EN ? 'slant' : 'inclinación', 0, 1.2, 0.7), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P, 18), hgt = 2.4, s = val(P, 's', 0.7), z = val(P, 'z', 1.2), ev = [s, 0, hgt], c1 = [-2.4, 0, 0];
+      var b = [[-1, -0.8, 0], [0.9, -0.6, 0], [0.4, 0.9, 0]].map(function (p) { return E.add(p, c1); }), B = areaXY(b);
+      var top = b.map(function (p) { return E.add(p, ev); }), sec = b.map(function (p) { return E.add(p, E.mul(ev, z / hgt)); });
+      P3(L, E, b, { f: C.teal, fo: 0.2, c: T, w: 1.8 }); P3(L, E, top, { f: 'none', c: T, w: 1.8 }); b.forEach(function (p, i) { S3(L, E, p, top[i], T, 1.6); });
+      var w = Math.sqrt(B), c2 = [1.4, -w / 2, 0], ob = [c2, E.add(c2, [w, 0, 0]), E.add(c2, [w, w, 0]), E.add(c2, [0, w, 0])], ot = ob.map(function (p) { return E.add(p, [0, 0, hgt]); }), os = ob.map(function (p) { return E.add(p, [0, 0, z]); });
+      P3(L, E, ob, { f: C.teal, fo: 0.2, c: T, w: 1.8 }); P3(L, E, ot, { f: 'none', c: T, w: 1.8 }); ob.forEach(function (p, i) { S3(L, E, p, ot[i], T, 1.6); });
+      if (k >= 1) { P3(L, E, sec, { f: C.ambar, fo: 0.45, c: C.ambar, w: 2 }); P3(L, E, os, { f: C.ambar, fo: 0.45, c: C.ambar, w: 2 }); P3(L, E, [[-4.6, -1.6, z], [4.2, -1.6, z], [4.2, 1.6, z], [-4.6, 1.6, z]], { f: C.gris, fo: 0.06, c: C.gris, w: 0.8 }); }
+      var x = [['B', n(B)], ['h', n(hgt)]];
+      if (k >= 1) x.push([H.EN ? 'sections' : 'secciones', n(areaXY(sec)) + ' = ' + n(w * w), C.ambar]);
+      if (k >= 2) x.push([H.EN ? 'volume' : 'volumen', n(B * hgt), C.rojo]);
+      return H.lect(x);
+    }
+  };
+
+  /* ---------- 8.7.3 · Volumen de la pirámide ---------- */
+  D['e8-7-3'] = {
+    vista: [-4.6, 4.6, -1.4, 4.2], H: 420, puntos: {},
+    deslizadores: [sl('x', H.EN ? 'separate' : 'separar', 0, 1.6, 0.9), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P, 22), A = [-1.4, -0.6, 0], B = [1.4, -0.8, 0], Cc = [0, 1.2, 0], up = [0.3, 0.1, 2.6], Dd = E.add(A, up), Ee = E.add(B, up), F = E.add(Cc, up);
+      var sep = k >= 2 ? val(P, 'x', 0.9) : 0;
+      var piezas = [[[A, B, Cc, Dd], C.teal, [-1.6, 0, 0]], [[B, Dd, Ee, F], C.ambar, [1.6, 0, 0]], [[B, Cc, Dd, F], C.morado, [0, 1.2, 0.6]]];
+      var vol = function (q) { return Math.abs(E.dot(E.sub(q[1], q[0]), E.cruz(E.sub(q[2], q[0]), E.sub(q[3], q[0])))) / 6; };
+      if (k === 0) { P3(L, E, [A, B, Cc], { f: C.teal, fo: 0.15, c: T, w: 1.8 }); P3(L, E, [Dd, Ee, F], { f: 'none', c: T, w: 1.8 }); [[A, Dd], [B, Ee], [Cc, F]].forEach(function (z) { S3(L, E, z[0], z[1], T, 1.8); }); }
+      else piezas.forEach(function (pz, i) {
+        if (k === 1 && i > 0) return;
+        var d = E.mul(pz[2], sep), q = pz[0].map(function (p) { return E.add(p, d); });
+        [[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]].forEach(function (f) { P3(L, E, f.map(function (j) { return q[j]; }), { f: pz[1], fo: 0.16, c: pz[1], w: 1.6 }); });
+      });
+      var Vp = vol([A, B, Cc, Dd]), x = [[H.EN ? 'prism' : 'prisma', n(areaXY([A, B, Cc]) * up[2])]];
+      if (k >= 1) x.push(['ABCD', n(Vp), C.teal]);
+      if (k >= 2) x.push(['BDEF', n(vol([B, Dd, Ee, F])), C.ambar], ['BCDF', n(vol([B, Cc, Dd, F])), C.morado]);
+      if (k >= 3) x.push(['⅓ B h', n(areaXY([A, B, Cc]) * up[2] / 3), C.rojo]);
+      return H.lect(x);
+    }
+  };
+
+  /* ---------- 8.7.4 · Cilindro y cono ---------- */
+  function circ3(c, r, z, nn) { var ps = []; for (var i = 0; i < (nn || 48); i++) { var t = 2 * PI * i / (nn || 48); ps.push([c[0] + r * Math.cos(t), c[1] + r * Math.sin(t), z]); } return ps; }
+  D['e8-7-4'] = {
+    vista: [-5, 5, -1.4, 4.2], H: 400, puntos: {},
+    deslizadores: [sl('z', H.EN ? 'cutting plane' : 'plano de corte', 0, 2.8, 1.2), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P, 20), r = 1.3, h = 2.8, z = val(P, 'z', 1.2), c1 = [-2.3, 0, 0], s = Math.sqrt(PI) * r, c2 = [2.3, 0, 0];
+      var base = circ3(c1, r, 0), V1 = E.add(c1, [0, 0, h]);
+      P3(L, E, base, { f: C.teal, fo: 0.15, c: T, w: 1.8 }); S3(L, E, E.add(c1, [-r, 0, 0]), V1, T, 1.6); S3(L, E, E.add(c1, [r, 0, 0]), V1, T, 1.6); S3(L, E, E.add(c1, [0, -r, 0]), V1, T, 1, '3 3'); S3(L, E, E.add(c1, [0, r, 0]), V1, T, 1, '3 3');
+      var q = [[-s / 2, -s / 2, 0], [s / 2, -s / 2, 0], [s / 2, s / 2, 0], [-s / 2, s / 2, 0]].map(function (p) { return E.add(p, c2); }), V2 = E.add(c2, [0, 0, h]);
+      P3(L, E, q, { f: C.teal, fo: 0.15, c: T, w: 1.8 }); q.forEach(function (p) { S3(L, E, p, V2, T, 1.6); });
+      var f = (h - z) / h;
+      if (k >= 1) { P3(L, E, circ3(c1, r * f, z), { f: C.ambar, fo: 0.45, c: C.ambar, w: 1.8 }); P3(L, E, q.map(function (p) { return E.add(V2, E.mul(E.sub(p, V2), f)); }), { f: C.ambar, fo: 0.45, c: C.ambar, w: 1.8 }); }
+      var x = [[H.EN ? 'base areas' : 'áreas de las bases', n(PI * r * r)]];
+      if (k >= 1) x.push([H.EN ? 'sections' : 'secciones', n(PI * r * r * f * f) + ' = ' + n(s * s * f * f), C.ambar]);
+      if (k >= 2) x.push([H.EN ? 'cone volume' : 'volumen del cono', n(PI * r * r * h / 3), C.rojo]);
+      if (k >= 3) { var g = Math.hypot(r, h); x.push(['g', n(g)], [H.EN ? 'lateral area πrg' : 'área lateral πrg', n(PI * r * g)]); }
+      return H.lect(x);
+    }
+  };
+
+  /* ---------- 8.8.2 · Volumen de la esfera ---------- */
+  D['e8-8-2'] = {
+    vista: [-5, 5, -1.2, 3.6], H: 380, puntos: {},
+    deslizadores: [sl('z', H.EN ? 'height k' : 'altura k', 0, 1.98, 0.9, 0.02, 2), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P, 18), r = 2, kz = val(P, 'z', 0.9), c1 = [-2.4, 0, 0], c2 = [2.4, 0, 0];
+      // semiesfera: meridianos
+      for (var i = 0; i < 6; i++) { var t = PI * i / 6, ps = []; for (var j = 0; j <= 20; j++) { var ph = PI / 2 * j / 20; ps.push(E.p(E.add(c1, [r * Math.cos(ph) * Math.cos(t), r * Math.cos(ph) * Math.sin(t), r * Math.sin(ph)]))); } L.put('<polyline points="' + ps.map(function (p) { return L.X(p).join(','); }).join(' ') + '" fill="none" stroke="#9aa59f" stroke-width="1"/>'); }
+      P3(L, E, circ3(c1, r, 0), { f: C.teal, fo: 0.15, c: T, w: 1.8 });
+      // cilindro menos cono
+      P3(L, E, circ3(c2, r, 0), { f: C.teal, fo: 0.15, c: T, w: 1.8 }); P3(L, E, circ3(c2, r, r), { f: 'none', c: T, w: 1.8 });
+      S3(L, E, E.add(c2, [-r, 0, 0]), E.add(c2, [-r, 0, r]), T, 1.6); S3(L, E, E.add(c2, [r, 0, 0]), E.add(c2, [r, 0, r]), T, 1.6);
+      S3(L, E, c2, E.add(c2, [-r, 0, r]), C.morado, 1.6); S3(L, E, c2, E.add(c2, [r, 0, r]), C.morado, 1.6);
+      if (k >= 1) { var rs = Math.sqrt(r * r - kz * kz); P3(L, E, circ3(c1, rs, kz), { f: C.ambar, fo: 0.5, c: C.ambar, w: 1.8 }); }
+      if (k >= 2) { P3(L, E, circ3(c2, r, kz), { f: C.ambar, fo: 0.45, c: C.ambar, w: 1.8 }); P3(L, E, circ3(c2, kz, kz), { f: '#ffffff', fo: 1, c: C.morado, w: 1.6 }); }
+      var x = [['k', n(kz)]];
+      if (k >= 1) x.push([H.EN ? 'disc π(r² − k²)' : 'círculo π(r² − k²)', n(PI * (r * r - kz * kz)), C.ambar]);
+      if (k >= 2) x.push([H.EN ? 'ring πr² − πk²' : 'corona πr² − πk²', n(PI * r * r - PI * kz * kz), C.ambar]);
+      if (k >= 3) x.push([H.EN ? 'half ball' : 'semiesfera', 'πr³ − ⅓πr³ = ⅔πr³ = ' + n(2 / 3 * PI * 8)]);
+      return H.lect(x) + '<span class="nota">r = 2</span>';
+    }
+  };
+
+  /* ---------- 8.8.3 · Área de la esfera ---------- */
+  D['e8-8-3'] = {
+    vista: [-3.4, 3.4, -2.6, 2.6], H: 360, puntos: {},
+    deslizadores: [sl('n', H.EN ? 'regions' : 'regiones', 6, 40, 12, 2), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P, 20), r = 2.2, nn = val(P, 'n', 12), O = [0, 0, 0];
+      L.circ([0, 0], r, { c: T, w: 1.8, f: C.teal, fo: 0.06 });
+      var lat = Math.max(2, Math.round(nn / 6)), lon = Math.round(nn / lat);
+      for (var i = 1; i < lat; i++) { var ph = -PI / 2 + PI * i / lat, ps = []; for (var j = 0; j <= 48; j++) { var t = 2 * PI * j / 48; ps.push(E.p([r * Math.cos(ph) * Math.cos(t), r * Math.cos(ph) * Math.sin(t), r * Math.sin(ph)])); } L.put('<polyline points="' + ps.map(function (p) { return L.X(p).join(','); }).join(' ') + '" fill="none" stroke="#9aa59f" stroke-width="1"/>'); }
+      for (i = 0; i < lon; i++) { var t2 = 2 * PI * i / lon, qs = []; for (j = 0; j <= 24; j++) { var ph2 = -PI / 2 + PI * j / 24; qs.push(E.p([r * Math.cos(ph2) * Math.cos(t2), r * Math.cos(ph2) * Math.sin(t2), r * Math.sin(ph2)])); } L.put('<polyline points="' + qs.map(function (p) { return L.X(p).join(','); }).join(' ') + '" fill="none" stroke="#9aa59f" stroke-width="1"/>'); }
+      if (k >= 1) { var ph0 = -PI / 2 + PI * Math.floor(lat / 2) / lat, ph1 = ph0 + PI / lat, ta = 0.3, tb = ta + 2 * PI / lon; var cor = [[ph0, ta], [ph0, tb], [ph1, tb], [ph1, ta]].map(function (z) { return [r * Math.cos(z[0]) * Math.cos(z[1]), r * Math.cos(z[0]) * Math.sin(z[1]), r * Math.sin(z[0])]; }); P3(L, E, cor, { f: C.ambar, fo: 0.5, c: C.ambar, w: 1.6 }); cor.forEach(function (p) { S3(L, E, O, p, C.rojo, 1.4); }); }
+      L.punto(E.p(O));
+      var x = [[H.EN ? 'regions' : 'regiones', lat * lon]];
+      if (k >= 2) x.push(['⅓ A r = ⁴⁄₃ π r³', 'A = 4πr²']);
+      return H.lect(x);
+    }
+  };
+})();
+
 /* Demostraciones interactivas · Capítulo 9 (geometría analítica del plano) */
 (function () {
   'use strict';
