@@ -782,3 +782,620 @@
     }
   };
 })();
+
+/* Demostraciones interactivas · Capítulo 4 (polígonos y cuadriláteros) */
+(function () {
+  'use strict';
+  if (!window.GBdemos) return;
+  var D = window.GBdemos.D, H = window.GBdemos.H, C = H.C, G = window.GBgeo.G;
+  var T = '#1d2420';
+  function an(L, A, V, B, c, txt, r) { L.angulo(A, V, B, { c: c, txt: txt, r: r || 24 }); }
+  function nom(L, X, t, cen, c) { H.nom(L, X, t, cen, c); }
+  function regular(n, O, r, rot) { var ps = []; for (var i = 0; i < n; i++) { var a = rot + 2 * Math.PI * i / n; ps.push([O[0] + r * Math.cos(a), O[1] + r * Math.sin(a)]); } return ps; }
+  function sub(i) { return '<tspan font-size="11" dy="4">' + i + '</tspan>'; }
+  function etqP(L, X, i, cen, c) { // P con subíndice
+    var a = L.X(X), b = L.X(cen), d = [a[0] - b[0], a[1] - b[1]], n = Math.hypot(d[0], d[1]) || 1;
+    L.texto([a[0] + d[0] / n * 20, a[1] + d[1] / n * 20], 'P' + sub(i), { px: true, c: c });
+  }
+  var nSlider = function (min, max, val) { return [{ nombre: 'n', etiqueta: H.EN ? 'sides n' : 'lados n', min: min, max: max, valor: val }]; };
+  var colsT = ['#006633', '#c47800', '#664896', '#006e78', '#1955a0', '#b22222', '#7a7a7a', '#006633', '#c47800', '#664896'];
+
+  /* ---------- 4.1.4 · Número de diagonales ---------- */
+  D['e4-1-4'] = {
+    vista: [-4.6, 4.6, -2.9, 2.9], H: 360,
+    puntos: {},
+    deslizadores: nSlider(4, 12, 7),
+    dibuja: function (L, P, G, k) {
+      var n = P._n || 7, ps = regular(n, [0, 0], 2.3, Math.PI / 2), O = [0, 0];
+      L.poli(ps, { f: C.verde, fo: 0.06, c: T, w: 2 });
+      if (k >= 3) for (var i = 0; i < n; i++) for (var j = i + 2; j < n; j++) { if (i === 0 && j === n - 1) continue; L.seg(ps[i], ps[j], { c: C.teal, w: 1.3, op: 0.7 }); }
+      if (k === 1 || k === 2) for (var j2 = 2; j2 < n - 1; j2++) L.seg(ps[0], ps[j2], { c: C.ambar, w: 2.4 });
+      if (k === 2) { L.seg(ps[2], ps[0], { c: C.rojo, w: 3.6 }); for (var j3 = 4; j3 <= n; j3++) L.seg(ps[2], ps[j3 % n], { c: C.morado, w: 1.6, dash: '5 4' }); }
+      if (k >= 1 && k <= 2) { L.punto(ps[0], { c: C.ambar, r: 6 }); L.punto(ps[1], { c: C.gris, r: 5 }); L.punto(ps[n - 1], { c: C.gris, r: 5 }); }
+      ps.forEach(function (p, i) { L.punto(p, { r: 3.5 }); etqP(L, p, i + 1, O); });
+      var x = [['n', n], [H.EN ? 'from each vertex' : 'desde cada vértice', n - 3, C.ambar]];
+      if (k >= 2) x.push(['n(n − 3)', n * (n - 3)]);
+      x.push([H.EN ? 'diagonals' : 'diagonales', k >= 3 ? '<b>' + n * (n - 3) / 2 + '</b>' : '?', C.teal]);
+      return H.lect(x);
+    }
+  };
+
+  /* polígono convexo: vértices en una circunferencia con ángulos desiguales */
+  function convexo(n, f) {
+    var as = [], s = 0; for (var i = 0; i < n; i++) { var w = 1 + f * Math.sin(2.3 * i + 0.7) * 0.6; as.push(w); s += w; }
+    var ps = [], a = Math.PI / 2; for (i = 0; i < n; i++) { ps.push([2.3 * Math.cos(a), 2.3 * Math.sin(a)]); a += 2 * Math.PI * as[i] / s; }
+    return ps;
+  }
+
+  /* ---------- 4.1.5 · Suma de los ángulos de un polígono convexo ---------- */
+  D['e4-1-5'] = {
+    vista: [-4.6, 4.6, -2.9, 2.9], H: 360,
+    puntos: {},
+    deslizadores: [{ nombre: 'n', etiqueta: H.EN ? 'sides n' : 'lados n', min: 3, max: 9, valor: 6 }, { nombre: 'f', etiqueta: H.EN ? 'shape' : 'forma', min: 0, max: 10, valor: 6 }],
+    dibuja: function (L, P, G, k) {
+      var n = P._n || 6, ps = convexo(n, (P._f === undefined ? 6 : P._f) / 10), O = H.bar(ps);
+      if (k >= 1 && k <= 3) for (var i = 1; i < n - 1; i++) L.poli([ps[0], ps[i], ps[i + 1]], { f: colsT[i - 1], fo: 0.18 });
+      L.poli(ps, { f: 'none', c: T, w: 2.2 });
+      if (k >= 1 && k <= 3) for (var j = 2; j < n - 1; j++) L.seg(ps[0], ps[j], { c: C.ambar, w: 1.8 });
+      if (k === 2) for (i = 1; i < n - 1; i++) { an(L, ps[i], ps[0], ps[i + 1], colsT[i - 1], '', 22 + 4 * i); an(L, ps[0], ps[i], ps[i + 1], colsT[i - 1], '', 18); an(L, ps[i], ps[i + 1], ps[0], colsT[i - 1], '', 18); }
+      var sInt = 0;
+      for (i = 0; i < n; i++) sInt += G.angEn(ps[(i + n - 1) % n], ps[i], ps[(i + 1) % n]);
+      if (k >= 4) for (i = 0; i < n; i++) {
+        var p = ps[i], q = ps[(i + 1) % n], r = ps[(i + n - 1) % n], X = G.add(p, G.mul(G.sub(p, r), 0.45));
+        L.seg(p, X, { c: C.gris, w: 1.4, dash: '5 4' }); an(L, X, p, q, C.rojo, '', 16);
+      }
+      ps.forEach(function (p, i) { L.punto(p, { r: 3.5 }); etqP(L, p, i + 1, O); });
+      var x = [['n', n]];
+      if (k >= 1) x.push([H.EN ? 'triangles' : 'triángulos', n - 2, C.ambar]);
+      x.push([H.EN ? 'sum of interior angles' : 'suma de interiores', H.v(sInt) + '°']);
+      if (k >= 3) x.push(['(n − 2)·180°', (n - 2) * 180 + '°']);
+      if (k >= 4) x.push([H.EN ? 'sum of exterior angles' : 'suma de exteriores', H.v(180 * n - sInt) + '°', C.rojo]);
+      return H.lect(x);
+    }
+  };
+
+  /* ---------- 4.1.6 · Ángulos del polígono regular ---------- */
+  D['e4-1-6'] = {
+    vista: [-4.4, 4.4, -2.7, 2.7], H: 360,
+    puntos: {},
+    deslizadores: nSlider(3, 12, 8),
+    dibuja: function (L, P, G, k) {
+      var n = P._n || 8, ps = regular(n, [0, 0], 2.3, -Math.PI / 2 - Math.PI / n);
+      L.poli(ps, { f: C.verde, fo: 0.08, c: T, w: 2.2 });
+      var p = ps[0], q = ps[1], r = ps[n - 1], X = G.add(p, G.mul(G.sub(p, r), 0.6));
+      if (k <= 1 || k === 0) an(L, r, p, q, C.ambar, '', 26);
+      if (k >= 2) { L.seg(p, X, { c: C.gris, w: 1.4, dash: '5 4' }); an(L, X, p, q, C.rojo, '', 28); }
+      if (k >= 1) for (var i = 1; i < n; i++) an(L, ps[i - 1], ps[i], ps[(i + 1) % n], C.ambar, '', 16);
+      ps.forEach(function (z) { L.punto(z, { r: 3 }); });
+      return H.lect([['n', n], [H.EN ? 'interior angle' : 'ángulo interior', H.v((n - 2) * 180 / n) + '°', C.ambar], [H.EN ? 'exterior angle' : 'ángulo exterior', H.v(360 / n) + '°', C.rojo]]);
+    }
+  };
+
+  /* ---------- paralelogramo: A, B, D arrastrables y C = B + D − A ---------- */
+  var vistaQ = [-0.8, 9.4, -0.6, 5.2];
+  function pgram(P, G) { return G.sub(G.add(P.B, P.D), P.A); }
+  function cuad(L, A, B, Cc, Dd, fo) { L.poli([A, B, Cc, Dd], { f: C.verde, fo: fo === undefined ? 0.07 : fo, c: T, w: 2.2 }); }
+  function letras(L, ps, ns) { var cen = H.bar(ps); ps.forEach(function (p, i) { nom(L, p, ns[i], cen); }); }
+  var valQ = function (P, G) { var Cc = pgram(P, G); return Math.abs(G.cross(G.sub(P.B, P.A), G.sub(P.D, P.A))) > 2 && Cc[0] < 9.2 && Cc[1] < 5 && Cc[0] > -0.6; };
+
+  /* ---------- 4.2.2 · Propiedades del paralelogramo ---------- */
+  D['e4-2-2'] = {
+    vista: vistaQ,
+    puntos: { A: [0.4, 0.4], B: [5.4, 0.4], D: [2.0, 3.8] },
+    valido: valQ,
+    dibuja: function (L, P, G, k) {
+      var A = P.A, B = P.B, Dd = P.D, Cc = pgram(P, G), O = G.mid(A, Cc);
+      cuad(L, A, B, Cc, Dd, 0.06);
+      if (k >= 1 && k <= 3) L.seg(A, Cc, { c: C.teal, w: 2.2 });
+      if (k === 3) { H.sombra(L, [A, B, Cc], C.teal, 0.2); H.sombra(L, [Cc, Dd, A], C.ambar, 0.2); }
+      if (k >= 1 && k <= 3) { an(L, B, A, Cc, C.ambar, '', 30); an(L, Dd, Cc, A, C.ambar, '', 30); }
+      if (k >= 2 && k <= 3) { an(L, Dd, A, Cc, C.morado, '', 40); an(L, B, Cc, A, C.morado, '', 40); }
+      if (k >= 4) { H.tic(L, A, B, 1, C.rojo); H.tic(L, Dd, Cc, 1, C.rojo); H.tic(L, B, Cc, 2, C.rojo); H.tic(L, A, Dd, 2, C.rojo); an(L, A, B, Cc, C.verde, '', 20); an(L, Cc, Dd, A, C.verde, '', 20); }
+      if (k >= 5) { an(L, B, A, Dd, C.teal, '', 20); an(L, Dd, Cc, B, C.teal, '', 20); }
+      if (k >= 6) { L.seg(A, Cc, { c: C.gris, w: 1.6 }); L.seg(B, Dd, { c: C.gris, w: 1.6 }); H.sombra(L, [A, O, B], C.teal, 0.2); H.sombra(L, [Cc, O, Dd], C.ambar, 0.2); L.punto(O, { r: 4.5 }); L.texto(O, 'O', { dy: -14 }); }
+      if (k >= 7) { H.tic(L, A, O, 3, C.rojo); H.tic(L, O, Cc, 3, C.rojo); H.tic(L, B, O, 4, C.rojo); H.tic(L, O, Dd, 4, C.rojo); }
+      letras(L, [A, B, Cc, Dd], ['A', 'B', 'C', 'D']);
+      return H.lect([['AB', H.v(G.dist(A, B), 2)], ['CD', H.v(G.dist(Cc, Dd), 2)], ['∠A + ∠B', H.v(G.angEn(B, A, Dd) + G.angEn(A, B, Cc)) + '°'], ['AO', H.v(G.dist(A, O), 2)], ['OC', H.v(G.dist(O, Cc), 2)]]);
+    }
+  };
+
+  /* ---------- 4.2.3 · Criterios para ser paralelogramo ---------- */
+  D['e4-2-3'] = {
+    vista: vistaQ,
+    puntos: { A: [0.6, 0.6], B: [5.6, 0.8], O: [4.0, 2.4] },
+    valido: function (P, G) { var Cc = G.sub(G.mul(P.O, 2), P.A), Dd = G.sub(G.mul(P.O, 2), P.B); return Math.abs(G.cross(G.sub(P.B, P.A), G.sub(P.O, P.A))) > 1 && [Cc, Dd].every(function (X) { return X[0] > -0.6 && X[0] < 9.2 && X[1] > -0.4 && X[1] < 5; }); },
+    dibuja: function (L, P, G, k) {
+      var A = P.A, B = P.B, Cc = G.sub(G.mul(P.O, 2), A), Dd = G.sub(G.mul(P.O, 2), B), O = P.O;
+      cuad(L, A, B, Cc, Dd, 0.06);
+      if (k === 1) { H.tic(L, A, B, 1, C.ambar); H.tic(L, Cc, Dd, 1, C.ambar); H.tic(L, B, Cc, 2, C.morado); H.tic(L, Dd, A, 2, C.morado); L.seg(A, Cc, { c: C.teal, w: 2 }); an(L, B, A, Cc, C.rojo, '', 30); an(L, Dd, Cc, A, C.rojo, '', 30); }
+      if (k === 2) { H.res(L, A, B, C.ambar, { w: 4 }); H.res(L, Dd, Cc, C.ambar, { w: 4 }); L.seg(A, Cc, { c: C.teal, w: 2 }); an(L, B, A, Cc, C.teal, '', 30); an(L, Dd, Cc, A, C.teal, '', 30); an(L, Dd, A, Cc, C.rojo, '', 42); an(L, B, Cc, A, C.rojo, '', 42); }
+      if (k === 3) { an(L, B, A, Dd, C.ambar, 'x'); an(L, Dd, Cc, B, C.ambar, 'x'); an(L, A, B, Cc, C.morado, 'y'); an(L, Cc, Dd, A, C.morado, 'y'); }
+      if (k >= 4) { L.seg(A, Cc, { c: C.teal, w: 2 }); L.seg(B, Dd, { c: C.teal, w: 2 }); H.tic(L, A, O, 1); H.tic(L, O, Cc, 1); H.tic(L, B, O, 2); H.tic(L, O, Dd, 2); H.sombra(L, [A, O, B], C.teal, 0.2); H.sombra(L, [Cc, O, Dd], C.ambar, 0.2); }
+      if (k === 0) { L.seg(A, Cc, { c: C.teal, w: 2, dash: '6 4' }); L.seg(B, Dd, { c: C.teal, w: 2, dash: '6 4' }); }
+      L.punto(O, { r: 4 }); L.texto(O, 'O', { dx: 14, dy: -6 });
+      letras(L, [A, B, Cc, Dd], ['A', 'B', 'C', 'D']);
+      var par = Math.abs(G.cross(G.sub(B, A), G.sub(Cc, Dd))) < 1e-6;
+      return H.lect([['AB', H.v(G.dist(A, B), 2)], ['CD', H.v(G.dist(Cc, Dd), 2)], ['BC', H.v(G.dist(B, Cc), 2)], ['DA', H.v(G.dist(Dd, A), 2)], ['AB ∥ CD', par ? (H.EN ? 'yes' : 'sí') : 'no']]) +
+        '<span class="nota">' + (H.EN ? 'Here C and D are built so that O is the midpoint of both diagonals: the figure is always a parallelogram.' : 'Aquí C y D se construyen para que O sea el punto medio de las dos diagonales: la figura siempre resulta un paralelogramo.') + '</span>';
+    }
+  };
+
+  /* ---------- 4.3.2 · Diagonales del rectángulo y del rombo ---------- */
+  D['e4-3-2'] = {
+    vista: [-0.8, 9.4, -0.6, 6.0], H: 400,
+    puntos: { A: [1.2, 0.6], B: [5.6, 0.6], D: [2.4, 3.6] },
+    valido: valQ,
+    dibuja: function (L, P, G, k) {
+      var A = P.A, B = P.B, u = G.sub(B, A), n = [-u[1], u[0]], Dd = P.D;
+      if (k === 1 || k === 2 || k === 5) { var t = G.dot(G.sub(P.D, A), n) / G.dot(n, n); Dd = G.add(A, G.mul(n, t)); }
+      if (k === 3 || k === 4) Dd = H.sobreRayo(A, P.D, G.dist(A, B));
+      if (k === 5) Dd = G.add(A, n);
+      P.D = Dd;
+      var Cc = G.sub(G.add(B, Dd), A), O = G.mid(A, Cc);
+      cuad(L, A, B, Cc, Dd, 0.06);
+      L.seg(A, Cc, { c: C.teal, w: 2.2 }); L.seg(B, Dd, { c: C.ambar, w: 2.2 });
+      if (k === 1 || k === 2) { H.sombra(L, [A, B, Cc], C.teal, 0.16); H.sombra(L, [B, A, Dd], C.ambar, 0.16); L.recto(B, A, Dd, { r: 11 }); L.recto(A, B, Cc, { r: 11 }); }
+      if (k === 1 || k === 2 || k === 5) { H.tic(L, A, Cc, 1, C.rojo); H.tic(L, B, Dd, 1, C.rojo); }
+      if (k >= 3) { L.recto(B, O, Cc, { r: 10, c: C.rojo }); H.tic(L, A, B, 2); H.tic(L, B, Cc, 2); }
+      if (k === 3 || k === 4) { H.sombra(L, [A, B, Cc], C.morado, 0.14); an(L, A, B, Dd, C.morado, '', 26); an(L, Dd, B, Cc, C.morado, '', 32); }
+      L.punto(O, { r: 4 }); L.texto(O, 'O', { dx: 14, dy: -4 });
+      letras(L, [A, B, Cc, Dd], ['A', 'B', 'C', 'D']);
+      var tipo = k === 0 ? (H.EN ? 'parallelogram' : 'paralelogramo') : (k <= 2 ? (H.EN ? 'rectangle' : 'rectángulo') : (k <= 4 ? (H.EN ? 'rhombus' : 'rombo') : (H.EN ? 'square' : 'cuadrado')));
+      return H.lect([[H.EN ? 'figure' : 'figura', '<b>' + tipo + '</b>'], ['AC', H.v(G.dist(A, Cc), 2), C.teal], ['BD', H.v(G.dist(B, Dd), 2), C.ambar], ['∠AOB', H.v(G.angEn(A, O, B)) + '°']]);
+    }
+  };
+
+  /* ---------- 4.3.3 · Mediana relativa a la hipotenusa ---------- */
+  D['e4-3-3'] = {
+    vista: [-0.6, 9.4, -3.6, 4.4], H: 440,
+    puntos: { A: [0.6, 0.4], B: [7.6, 0.4], C: [2.4, 3.0] },
+    valido: function (P, G) { return G.dist(P.A, P.B) > 2 && P.C[1] > 0.4; },
+    ajusta: function (k, p, P, G) { if (k === 'C') { var M = G.mid(P.A, P.B), r = G.dist(P.A, P.B) / 2; return H.sobreRayo(M, p, r); } if (k === 'A' || k === 'B') return [p[0], 0.4]; return p; },
+    dibuja: function (L, P, G, k) {
+      var M = G.mid(P.A, P.B), r = G.dist(P.A, P.B) / 2; P.C = H.sobreRayo(M, P.C, r);
+      var Dd = G.sub(G.mul(M, 2), P.C);
+      if (k >= 4) L.circ(M, r, { c: C.teal, w: 1.4, dash: '6 5' });
+      if (k >= 2) { L.poli([P.A, P.C, P.B, Dd], { f: C.ambar, fo: k >= 3 ? 0.14 : 0.06, c: C.ambar, w: 2 }); }
+      H.tri(L, P.A, P.B, P.C, C.verde, 0.08); L.recto(P.A, P.C, P.B, { r: 12 });
+      L.seg(P.C, M, { c: C.rojo, w: 2.8 });
+      if (k >= 1) { L.seg(M, Dd, { c: C.rojo, w: 2.2, dash: '6 4' }); H.tic(L, P.C, M, 1, C.rojo); H.tic(L, M, Dd, 1, C.rojo); L.punto(Dd, { c: C.ambar, r: 5 }); L.texto(Dd, 'D', { dy: 18, c: C.ambar }); }
+      if (k >= 2) { H.tic(L, P.A, M, 2); H.tic(L, M, P.B, 2); }
+      if (k >= 3) { L.recto(P.C, P.B, Dd, { r: 10, c: C.ambar }); L.recto(P.B, Dd, P.A, { r: 10, c: C.ambar }); L.recto(Dd, P.A, P.C, { r: 10, c: C.ambar }); }
+      L.punto(M, { r: 4.5 }); L.texto(M, 'M', { dx: 12, dy: 14 });
+      var cen = H.bar([P.A, P.B, P.C]); nom(L, P.A, 'A', cen); nom(L, P.B, 'B', cen); nom(L, P.C, 'C', cen);
+      return H.lect([['CM', H.v(G.dist(P.C, M), 2), C.rojo], ['AB / 2', H.v(r, 2)], ['∠C', H.v(G.angEn(P.A, P.C, P.B)) + '°']]);
+    }
+  };
+
+  /* ---------- 4.4.2 · Trapecio isósceles ---------- */
+  D['e4-4-2'] = {
+    vista: [-0.6, 9.4, -0.6, 5.0],
+    puntos: { A: [0.4, 0.5], B: [8.0, 0.5], D: [2.6, 3.6] },
+    valido: function (P, G) { var m = (P.A[0] + P.B[0]) / 2; return P.D[0] < m - 0.4 && P.D[1] > 1.2 && P.B[0] - P.A[0] > 2 && P.D[0] > P.A[0] - 1.5; },
+    ajusta: function (k, p) { if (k === 'A' || k === 'B') return [p[0], 0.5]; return p; },
+    dibuja: function (L, P, G, k) {
+      var A = P.A, B = P.B, Dd = P.D, m = (A[0] + B[0]) / 2, Cc = [2 * m - Dd[0], Dd[1]];
+      var E = [A[0] + (Cc[0] - Dd[0]), A[1]];
+      L.poli([A, B, Cc, Dd], { f: C.verde, fo: 0.07, c: T, w: 2.2 });
+      H.tic(L, A, Dd, 1); H.tic(L, B, Cc, 1);
+      if (k === 1 || k === 2) { L.seg(Cc, E, { c: C.teal, w: 2.4 }); L.punto(E, { c: C.teal, r: 5 }); L.texto(E, 'E', { dy: 18, c: C.teal }); H.sombra(L, [A, E, Cc, Dd], C.teal, 0.1); H.tic(L, E, Cc, 1, C.teal); }
+      if (k === 2) { H.sombra(L, [E, B, Cc], C.ambar, 0.2); an(L, Cc, E, B, C.rojo, '', 26); an(L, Cc, B, A, C.rojo, '', 26); an(L, B, A, Dd, C.rojo, '', 26); }
+      if (k === 3) { an(L, B, A, Dd, C.ambar, '', 26); an(L, Cc, B, A, C.ambar, '', 26); H.sombra(L, [Dd, A, B], C.teal, 0.14); H.sombra(L, [Cc, B, A], C.ambar, 0.14); L.seg(A, Cc, { c: C.rojo, w: 2.6 }); L.seg(B, Dd, { c: C.rojo, w: 2.6 }); }
+      if (k === 4) {
+        var Hh = [Dd[0], A[1]], K = [Cc[0], A[1]];
+        L.seg(Dd, Hh, { c: C.morado, w: 2.2 }); L.seg(Cc, K, { c: C.morado, w: 2.2 }); L.recto(Dd, Hh, B, { r: 10 }); L.recto(Cc, K, A, { r: 10 });
+        L.seg(A, Cc, { c: C.teal, w: 2.4 }); L.seg(B, Dd, { c: C.ambar, w: 2.4 }); H.sombra(L, [Dd, Hh, B], C.ambar, 0.18); H.sombra(L, [Cc, K, A], C.teal, 0.18);
+        L.texto(Hh, 'H', { dy: 18 }); L.texto(K, 'K', { dy: 18 });
+      }
+      letras(L, [A, B, Cc, Dd], ['A', 'B', 'C', 'D']);
+      return H.lect([['AD', H.v(G.dist(A, Dd), 2)], ['BC', H.v(G.dist(B, Cc), 2)], ['∠A', H.v(G.angEn(B, A, Dd)) + '°'], ['∠B', H.v(G.angEn(A, B, Cc)) + '°'], ['AC', H.v(G.dist(A, Cc), 2)], ['BD', H.v(G.dist(B, Dd), 2)]]);
+    }
+  };
+
+  /* ---------- 4.5.1 · Centro de un polígono regular ---------- */
+  D['e4-5-1'] = {
+    vista: [-4.4, 4.4, -2.7, 2.7], H: 360,
+    puntos: {},
+    deslizadores: nSlider(3, 10, 6),
+    dibuja: function (L, P, G, k) {
+      var n = P._n || 6, ps = regular(n, [0, 0], 2.35, -Math.PI / 2 - Math.PI / n), O = [0, 0];
+      if (k >= 4) for (var i = 0; i < n; i++) L.poli([O, ps[i], ps[(i + 1) % n]], { f: i % 2 ? C.teal : C.ambar, fo: 0.13 });
+      L.poli(ps, { f: k >= 4 ? 'none' : C.verde, fo: 0.06, c: T, w: 2.2 });
+      if (k >= 1) { L.recta(ps[0], O, { c: C.verde, w: 1.4, dash: '6 4' }); L.recta(ps[1], O, { c: C.verde, w: 1.4, dash: '6 4' }); an(L, ps[n - 1], ps[0], O, C.verde, '', 22); an(L, O, ps[0], ps[1], C.verde, '', 26); an(L, ps[0], ps[1], O, C.verde, '', 22); an(L, O, ps[1], ps[2], C.verde, '', 26); }
+      if (k >= 2 && k <= 3) { L.seg(O, ps[0], { c: C.rojo, w: 2.6 }); L.seg(O, ps[1], { c: C.rojo, w: 2.6 }); H.sombra(L, [O, ps[0], ps[1]], C.teal, 0.2); }
+      if (k === 3) { L.seg(O, ps[2], { c: C.rojo, w: 2.6 }); H.sombra(L, [O, ps[1], ps[2]], C.ambar, 0.2); an(L, ps[1], ps[2], O, C.morado, '', 24); }
+      if (k >= 4) for (i = 0; i < n; i++) L.seg(O, ps[i], { c: C.rojo, w: 1.8 });
+      if (k >= 5) for (i = 0; i < n; i++) { var M = G.mid(ps[i], ps[(i + 1) % n]); L.seg(O, M, { c: C.morado, w: 1.8 }); L.recto(O, M, ps[i], { r: 8 }); }
+      if (k >= 6) L.circ(O, 2.35 * Math.cos(Math.PI / n), { c: C.morado, w: 1.4, dash: '5 4' });
+      L.punto(O, { c: C.rojo, r: 5 }); L.texto(O, 'O', { dx: 12, dy: 12, c: C.rojo });
+      ps.forEach(function (p, i) { L.punto(p, { r: 3.5 }); etqP(L, p, i + 1, O); });
+      return H.lect([['n', n], [H.EN ? 'radius OP' : 'radio OPᵢ', H.v(2.35, 2), C.rojo], [H.EN ? 'apothem' : 'apotema', H.v(2.35 * Math.cos(Math.PI / n), 2), C.morado], [H.EN ? 'central angle' : 'ángulo central', H.v(360 / n) + '°']]);
+    }
+  };
+
+  /* ---------- 4.6.1 · Base media ---------- */
+  D['e4-6-1'] = {
+    vista: [-0.8, 10, -0.6, 5.4],
+    puntos: { A: [3.2, 4.6], B: [0.4, 0.4], C: [6.6, 0.4] },
+    valido: function (P, G) { var M = G.mid(P.A, P.B), N = G.mid(P.A, P.C), Dd = G.sub(G.mul(N, 2), M); return H.nd(P.A, P.B, P.C) && Dd[0] < 9.8 && Dd[0] > -0.6; },
+    dibuja: function (L, P, G, k) {
+      var A = P.A, B = P.B, Cc = P.C, M = G.mid(A, B), N = G.mid(A, Cc), Dd = G.sub(G.mul(N, 2), M);
+      H.tri(L, A, B, Cc, C.verde, 0.07);
+      if (k >= 5) L.poli([M, B, Cc, Dd], { f: C.ambar, fo: 0.15, c: C.ambar, w: 1.8 });
+      L.seg(M, N, { c: C.rojo, w: 3 });
+      H.tic(L, A, M, 1); H.tic(L, M, B, 1); H.tic(L, A, N, 2); H.tic(L, N, Cc, 2);
+      if (k >= 1) { L.seg(N, Dd, { c: C.rojo, w: 2.2, dash: '6 4' }); L.seg(Cc, Dd, { c: C.teal, w: 2.4 }); H.tic(L, M, N, 3, C.rojo); H.tic(L, N, Dd, 3, C.rojo); an(L, A, N, M, C.morado, '', 18); an(L, Cc, N, Dd, C.morado, '', 18); L.punto(Dd, { c: C.teal, r: 5 }); L.texto(Dd, 'D', { dx: 14, c: C.teal }); }
+      if (k === 2) { H.sombra(L, [A, N, M], C.teal, 0.22); H.sombra(L, [Cc, N, Dd], C.teal, 0.22); }
+      if (k === 3) { H.res(L, Cc, Dd, C.rojo, { w: 4 }); H.res(L, M, B, C.rojo, { w: 4 }); an(L, N, A, M, C.ambar, '', 30); an(L, N, Cc, Dd, C.ambar, '', 30); }
+      if (k === 4) { L.recta(Cc, Dd, { c: C.teal, w: 1.4, dash: '6 5' }); L.recta(A, B, { c: C.teal, w: 1.4, dash: '6 5' }); }
+      if (k >= 6) { H.res(L, M, Dd, C.rojo, { w: 3, op: 0.5 }); H.res(L, B, Cc, C.rojo, { w: 4 }); }
+      L.punto(M, { r: 4.5 }); L.punto(N, { r: 4.5 });
+      var cen = H.bar([A, B, Cc]); nom(L, A, 'A', cen); nom(L, B, 'B', cen); nom(L, Cc, 'C', cen); nom(L, M, 'M', cen); nom(L, N, 'N', cen);
+      return H.lect([['MN', H.v(G.dist(M, N), 2), C.rojo], ['BC', H.v(G.dist(B, Cc), 2)], ['MN / BC', H.v(G.dist(M, N) / G.dist(B, Cc), 3)]]);
+    }
+  };
+
+  /* ---------- 4.6.2 · La paralela media ---------- */
+  D['e4-6-2'] = {
+    vista: [-0.8, 9.4, -0.6, 5.2],
+    puntos: { A: [3.0, 4.6], B: [0.4, 0.4], C: [7.4, 0.6] },
+    valido: function (P, G) { return H.nd(P.A, P.B, P.C); },
+    dibuja: function (L, P, G, k) {
+      var A = P.A, B = P.B, Cc = P.C, M = G.mid(A, B), N = G.mid(A, Cc);
+      H.tri(L, A, B, Cc, C.verde, 0.07);
+      H.tic(L, A, M, 1); H.tic(L, M, B, 1);
+      L.recta(M, G.add(M, G.sub(Cc, B)), { c: C.ambar, w: 2.2, dash: k >= 3 ? null : '7 5' });
+      if (k >= 2) { L.seg(M, N, { c: C.teal, w: 3 }); H.tic(L, A, N, 2, C.teal); H.tic(L, N, Cc, 2, C.teal); L.punto(N, { c: C.teal, r: 5 }); }
+      if (k >= 3) L.circ(N, 0.22, { c: C.rojo, w: 2.4 });
+      L.punto(M, { r: 4.5 });
+      var cen = H.bar([A, B, Cc]); nom(L, A, 'A', cen); nom(L, B, 'B', cen); nom(L, Cc, 'C', cen); nom(L, M, 'M', cen); if (k >= 2) nom(L, N, 'N', cen, C.teal);
+      L.texto(G.add(M, G.mul(G.sub(Cc, B), -0.18)), 'r', { dy: -12, c: C.ambar });
+      return H.lect([['AN', H.v(G.dist(A, N), 2)], ['NC', H.v(G.dist(N, Cc), 2)]]);
+    }
+  };
+
+  /* ---------- 4.6.3 · Triángulo medial ---------- */
+  D['e4-6-3'] = {
+    vista: [-0.8, 9.4, -0.6, 5.2],
+    puntos: { A: [3.0, 4.6], B: [0.4, 0.4], C: [7.6, 0.6] },
+    valido: function (P, G) { return H.nd(P.A, P.B, P.C); },
+    dibuja: function (L, P, G, k) {
+      var A = P.A, B = P.B, Cc = P.C, Ma = G.mid(B, Cc), Mb = G.mid(A, Cc), Mc = G.mid(A, B);
+      var cols = [C.teal, C.ambar, C.morado, C.rojo];
+      [[A, Mc, Mb], [Mc, B, Ma], [Mb, Ma, Cc], [Ma, Mb, Mc]].forEach(function (t, i) { L.poli(t, { f: cols[i], fo: k >= 2 ? 0.22 : 0.08 }); });
+      H.tri(L, A, B, Cc, 'none', 0);
+      L.poli([Ma, Mb, Mc], { f: 'none', c: T, w: 2 });
+      if (k >= 1) { H.tic(L, Mc, Mb, 1); H.tic(L, B, Ma, 1); H.tic(L, Ma, Cc, 1); H.tic(L, Mb, Ma, 2); H.tic(L, A, Mc, 2); H.tic(L, Mc, B, 2); H.tic(L, Ma, Mc, 3); H.tic(L, A, Mb, 3); H.tic(L, Mb, Cc, 3); }
+      var cen = H.bar([A, B, Cc]); nom(L, A, 'A', cen); nom(L, B, 'B', cen); nom(L, Cc, 'C', cen);
+      return H.lect([['BC / 2', H.v(G.dist(B, Cc) / 2, 2)], ['CA / 2', H.v(G.dist(A, Cc) / 2, 2)], ['AB / 2', H.v(G.dist(A, B) / 2, 2)], [H.EN ? 'area of each' : 'área de cada uno', H.v(Math.abs(G.cross(G.sub(B, A), G.sub(Cc, A))) / 8, 2)]]);
+    }
+  };
+
+  /* ---------- 4.6.4 · Base media del trapecio ---------- */
+  D['e4-6-4'] = {
+    vista: [-0.6, 9.4, -0.6, 5.0],
+    puntos: { A: [0.4, 0.5], B: [8.2, 0.5], D: [2.0, 3.8], C: [5.6, 3.8] },
+    valido: function (P) { return P.C[0] > P.D[0] + 0.6 && P.D[1] > 1.2 && P.B[0] > P.A[0] + 1; },
+    ajusta: function (k, p, P) { if (k === 'A' || k === 'B') return [p[0], 0.5]; if (k === 'C') return [p[0], P.D[1]]; return p; },
+    dibuja: function (L, P, G, k) {
+      P.C = [P.C[0], P.D[1]];
+      var A = P.A, B = P.B, Cc = P.C, Dd = P.D, M = G.mid(A, Dd), N = G.mid(B, Cc), Pp = G.mid(A, Cc);
+      L.poli([A, B, Cc, Dd], { f: C.verde, fo: 0.07, c: T, w: 2.2 });
+      H.tic(L, A, M, 1); H.tic(L, M, Dd, 1); H.tic(L, B, N, 2); H.tic(L, N, Cc, 2);
+      if (k >= 1) { L.seg(A, Cc, { c: C.gris, w: 1.6, dash: '6 4' }); L.punto(Pp, { r: 4.5 }); L.texto(Pp, 'P', { dx: 12, dy: 12 }); }
+      if (k === 2) { H.sombra(L, [A, Cc, Dd], C.teal, 0.16); H.res(L, Dd, Cc, C.teal, { w: 4 }); }
+      if (k >= 2) L.seg(M, Pp, { c: C.teal, w: 3 });
+      if (k === 3) { H.sombra(L, [Cc, A, B], C.ambar, 0.16); H.res(L, A, B, C.ambar, { w: 4 }); }
+      if (k >= 3) L.seg(Pp, N, { c: C.ambar, w: 3 });
+      if (k >= 4) L.recta(M, N, { c: C.rojo, w: 1.3, dash: '6 5' });
+      if (k >= 5) H.res(L, M, N, C.rojo, { w: 4, op: 0.55 });
+      if (k === 0) L.seg(M, N, { c: C.rojo, w: 3 });
+      L.punto(M, { r: 4.5 }); L.punto(N, { r: 4.5 });
+      letras(L, [A, B, Cc, Dd], ['A', 'B', 'C', 'D']); L.texto(M, 'M', { dx: -14 }); L.texto(N, 'N', { dx: 14 });
+      return H.lect([['MN', H.v(G.dist(M, N), 2), C.rojo], ['(AB + CD) / 2', H.v((G.dist(A, B) + G.dist(Cc, Dd)) / 2, 2)], ['MP', H.v(G.dist(M, Pp), 2), C.teal], ['PN', H.v(G.dist(Pp, N), 2), C.ambar]]);
+    }
+  };
+
+  /* ---------- 4.6.5 · Varignon ---------- */
+  D['e4-6-5'] = {
+    vista: [-0.8, 9.4, -0.6, 5.4],
+    puntos: { A: [0.4, 1.4], B: [5.4, 0.2], C: [8.6, 4.0], D: [2.6, 4.8] },
+    dibuja: function (L, P, G, k) {
+      var A = P.A, B = P.B, Cc = P.C, Dd = P.D, M = G.mid(A, B), N = G.mid(B, Cc), Pp = G.mid(Cc, Dd), Q = G.mid(Dd, A);
+      L.poli([A, B, Cc, Dd], { f: C.verde, fo: 0.06, c: T, w: 2.2 });
+      if (k >= 2) L.seg(A, Cc, { c: C.gris, w: 1.6, dash: '6 4' });
+      if (k === 2) H.sombra(L, [A, B, Cc], C.teal, 0.14);
+      if (k === 3) H.sombra(L, [A, Cc, Dd], C.ambar, 0.14);
+      if (k >= 1) L.poli([M, N, Pp, Q], { f: C.ambar, fo: k >= 4 ? 0.25 : 0.08, c: C.ambar, w: 2 });
+      if (k >= 2) { L.seg(M, N, { c: C.teal, w: 3.4 }); }
+      if (k >= 3) { L.seg(Q, Pp, { c: C.teal, w: 3.4 }); }
+      if (k >= 4) { L.seg(N, Pp, { c: C.morado, w: 3 }); L.seg(Q, M, { c: C.morado, w: 3 }); }
+      [M, N, Pp, Q].forEach(function (X) { if (k >= 1) L.punto(X, { c: C.ambar, r: 4.5 }); });
+      var cen = H.bar([A, B, Cc, Dd]);
+      letras(L, [A, B, Cc, Dd], ['A', 'B', 'C', 'D']);
+      if (k >= 1) { nom(L, M, 'M', cen, C.ambar); nom(L, N, 'N', cen, C.ambar); nom(L, Pp, 'P', cen, C.ambar); nom(L, Q, 'Q', cen, C.ambar); }
+      return H.lect([['MN', H.v(G.dist(M, N), 2), C.teal], ['QP', H.v(G.dist(Q, Pp), 2), C.teal], ['AC / 2', H.v(G.dist(A, Cc) / 2, 2)]]) +
+        '<span class="nota">' + (H.EN ? 'Try a concave or even a crossed quadrilateral: the midpoints still form a parallelogram.' : 'Pruebe con un cuadrilátero cóncavo o incluso cruzado: los puntos medios siguen formando un paralelogramo.') + '</span>';
+    }
+  };
+
+  /* ---------- 4.7.1 · Baricentro ---------- */
+  D['e4-7-1'] = {
+    vista: [-0.6, 9.4, -0.6, 5.4],
+    puntos: { A: [3.4, 4.8], B: [0.4, 0.4], C: [8.0, 0.6] },
+    valido: function (P, G) { return H.nd(P.A, P.B, P.C); },
+    dibuja: function (L, P, G, k) {
+      var A = P.A, B = P.B, Cc = P.C, N = G.mid(A, Cc), Pm = G.mid(A, B), M = G.mid(B, Cc), Gg = H.bar([A, B, Cc]);
+      var X = G.mid(B, Gg), Y = G.mid(Cc, Gg);
+      H.tri(L, A, B, Cc, C.verde, 0.06);
+      L.seg(B, N, { c: C.teal, w: 2.4 }); L.seg(Cc, Pm, { c: C.ambar, w: 2.4 });
+      if (k >= 7) L.seg(A, M, { c: C.morado, w: 2.4 });
+      if (k >= 2) { L.punto(X, { r: 4.5 }); L.punto(Y, { r: 4.5 }); L.texto(X, 'X', { dx: -6, dy: 16 }); L.texto(Y, 'Y', { dx: 6, dy: 16 }); }
+      if (k >= 3) { L.seg(Pm, N, { c: C.rojo, w: 2.6 }); }
+      if (k >= 4) { L.seg(X, Y, { c: C.rojo, w: 2.6 }); }
+      if (k === 4) H.sombra(L, [Gg, B, Cc], C.ambar, 0.14);
+      if (k >= 5) { L.poli([Pm, N, Y, X], { f: C.rojo, fo: 0.12, c: C.rojo, w: 2 }); }
+      if (k >= 6) { H.tic(L, N, Gg, 1, C.teal); H.tic(L, Gg, X, 1, C.teal); H.tic(L, X, B, 1, C.teal); }
+      if (k >= 1) { L.punto(Gg, { c: C.rojo, r: 5.5 }); L.texto(Gg, 'G', { dx: 12, dy: -12, c: C.rojo }); }
+      var cen = Gg; nom(L, A, 'A', cen); nom(L, B, 'B', cen); nom(L, Cc, 'C', cen); nom(L, N, 'N', cen); nom(L, Pm, 'P', cen); if (k >= 7) nom(L, M, 'M', cen);
+      return H.lect([['BG / BN', H.v(G.dist(B, Gg) / G.dist(B, N), 3), C.teal], ['CG / CP', H.v(G.dist(Cc, Gg) / G.dist(Cc, Pm), 3), C.ambar], ['AG / AM', H.v(G.dist(A, Gg) / G.dist(A, M), 3), C.morado]]);
+    }
+  };
+})();
+
+/* Demostraciones interactivas · Capítulo 5 (áreas) */
+(function () {
+  'use strict';
+  if (!window.GBdemos) return;
+  var D = window.GBdemos.D, H = window.GBdemos.H, C = H.C, G = window.GBgeo.G;
+  var T = '#1d2420';
+  function an(L, A, V, B, c, txt, r) { L.angulo(A, V, B, { c: c, txt: txt, r: r || 22 }); }
+  function nom(L, X, t, cen, c) { H.nom(L, X, t, cen, c); }
+  function area(ps) { var s = 0; for (var i = 0; i < ps.length; i++) { var p = ps[i], q = ps[(i + 1) % ps.length]; s += p[0] * q[1] - p[1] * q[0]; } return Math.abs(s) / 2; }
+  function txtc(L, ps, t, c, size) { L.texto(H.bar(ps), t, { c: c || T, size: size || 15, it: false, bold: true }); }
+  var sl = function (nombre, etq, min, max, val, paso) { return { nombre: nombre, etiqueta: etq, min: min, max: max, valor: val, paso: paso || 0.1, formato: function (x) { return G.fmt(x, 1); } }; };
+
+  /* ---------- 5.2.1 · Área del rectángulo ---------- */
+  D['e5-2-1'] = {
+    vista: [-0.6, 7.4, -0.6, 6.2], H: 420,
+    puntos: {},
+    deslizadores: [sl('a', 'a', 1, 4, 3.4), sl('b', 'b', 0.6, 2.6, 1.8)],
+    dibuja: function (L, P, G, k) {
+      var a = P._a || 3.4, b = P._b || 1.8, O = [0.2, 0.2], s = a + b;
+      var X = function (x, y) { return [O[0] + x, O[1] + y]; };
+      L.poli([X(0, 0), X(s, 0), X(s, s), X(0, s)], { f: 'none', c: T, w: 2.4 });
+      if (k >= 1) {
+        L.poli([X(0, 0), X(a, 0), X(a, a), X(0, a)], { f: C.teal, fo: 0.18, c: C.teal, w: 1.8 });
+        L.poli([X(a, a), X(s, a), X(s, s), X(a, s)], { f: C.morado, fo: 0.18, c: C.morado, w: 1.8 });
+        L.poli([X(a, 0), X(s, 0), X(s, a), X(a, a)], { f: C.ambar, fo: k >= 2 ? 0.3 : 0.18, c: C.ambar, w: 1.8 });
+        L.poli([X(0, a), X(a, a), X(a, s), X(0, s)], { f: C.ambar, fo: k >= 2 ? 0.3 : 0.18, c: C.ambar, w: 1.8 });
+        txtc(L, [X(0, 0), X(a, a)], 'a²', C.teal); txtc(L, [X(a, a), X(s, s)], 'b²', C.morado);
+        txtc(L, [X(a, 0), X(s, a)], k >= 4 ? 'ab' : 'R', C.ambar); txtc(L, [X(0, a), X(a, s)], k >= 4 ? 'ab' : 'R', C.ambar);
+      }
+      if (k === 2) { L.seg(X(a, 0), X(s, a), { c: C.ambar, w: 1.6, dash: '5 4' }); L.seg(X(0, a), X(a, s), { c: C.ambar, w: 1.6, dash: '5 4' }); }
+      L.texto(X(a / 2, 0), 'a', { dy: 16 }); L.texto(X(a + b / 2, 0), 'b', { dy: 16 }); L.texto(X(0, a / 2), 'a', { dx: -14 }); L.texto(X(0, a + b / 2), 'b', { dx: -14 });
+      var x = [['a', G.fmt(a, 1)], ['b', G.fmt(b, 1)], ['(a + b)²', H.v(s * s, 2)]];
+      if (k >= 3) x.push(['a² + b² + 2R', H.v(a * a + b * b, 2) + ' + 2R']);
+      if (k >= 4) x.push(['R', '<b>' + H.v(a * b, 2) + '</b> = ab', C.ambar]);
+      return H.lect(x);
+    }
+  };
+
+  /* ---------- 5.2.2 · Triángulo rectángulo ---------- */
+  D['e5-2-2'] = {
+    vista: [-0.6, 9, -0.6, 5],
+    puntos: { B: [6.4, 0.4], A: [0.6, 3.8] },
+    ajusta: function (k, p) { if (k === 'B') return [Math.max(1.6, Math.min(8.4, p[0])), 0.4]; return [0.6, Math.max(1.2, Math.min(4.6, p[1]))]; },
+    dibuja: function (L, P, G, k) {
+      var Cc = [0.6, 0.4], Dd = [P.B[0], P.A[1]], a = P.B[0] - 0.6, b = P.A[1] - 0.4;
+      if (k >= 1) L.poli([Cc, P.B, Dd, P.A], { f: C.ambar, fo: 0.12, c: C.ambar, w: 2, dash: '7 5' });
+      H.tri(L, Cc, P.B, P.A, C.verde, k >= 2 ? 0.22 : 0.1);
+      if (k >= 2) { L.poli([P.B, Dd, P.A], { f: C.teal, fo: 0.22 }); H.tic(L, Cc, P.B, 1); H.tic(L, P.A, Dd, 1); H.tic(L, Cc, P.A, 2); H.tic(L, P.B, Dd, 2); L.recto(P.B, Dd, P.A, { r: 11 }); }
+      L.recto(P.A, Cc, P.B, { r: 12 });
+      if (k >= 1) { L.punto(Dd, { c: C.ambar, r: 5 }); L.texto(Dd, 'D', { dx: 12, dy: -10, c: C.ambar }); }
+      L.texto(G.mid(Cc, P.B), 'a', { dy: 16 }); L.texto(G.mid(Cc, P.A), 'b', { dx: -14 });
+      L.texto(Cc, 'C', { dx: -12, dy: 14 }); L.texto(P.B, 'B', { dx: 12, dy: 12 }); L.texto(P.A, 'A', { dx: -12, dy: -8 });
+      return H.lect([[H.EN ? 'rectangle' : 'rectángulo', 'ab = ' + H.v(a * b, 2)], [H.EN ? 'triangle' : 'triángulo', 'ab/2 = <b>' + H.v(a * b / 2, 2) + '</b>', C.verde]]);
+    }
+  };
+
+  /* ---------- 5.2.4 · Área del triángulo ---------- */
+  D['e5-2-4'] = {
+    vista: [-1, 10, -0.6, 5],
+    puntos: { B: [2.0, 0.4], Cc: [6.4, 0.4], A: [3.6, 3.8] },
+    valido: function (P) { return P.A[1] > 1 && P.Cc[0] > P.B[0] + 1; },
+    ajusta: function (k, p) { if (k === 'B' || k === 'Cc') return [p[0], 0.4]; return p; },
+    dibuja: function (L, P, G, k) {
+      var B = P.B, Cc = P.Cc, A = P.A, Hh = [A[0], 0.4], h = A[1] - 0.4, bc = Cc[0] - B[0];
+      var caso = Math.abs(Hh[0] - B[0]) < 0.08 || Math.abs(Hh[0] - Cc[0]) < 0.08 ? 0 : (Hh[0] > B[0] && Hh[0] < Cc[0] ? 1 : 2);
+      L.recta(B, Cc, { c: C.gris, w: 1.2, dash: '4 4' });
+      if (k >= 2 && caso === 1) { L.poli([A, B, Hh], { f: C.teal, fo: 0.22 }); L.poli([A, Hh, Cc], { f: C.ambar, fo: 0.22 }); }
+      if (k >= 2 && caso === 2) { var lej = Hh[0] > Cc[0] ? B : Cc, cer = Hh[0] > Cc[0] ? Cc : B; L.poli([A, lej, Hh], { f: C.teal, fo: 0.2 }); L.poli([A, cer, Hh], { f: C.rojo, fo: 0.25 }); }
+      H.tri(L, A, B, Cc, C.verde, 0.08);
+      if (k >= 1) { L.seg(A, Hh, { c: C.morado, w: 2.4, dash: '6 4' }); L.recto(A, Hh, Cc[0] > Hh[0] ? Cc : B, { r: 10 }); L.punto(Hh, { r: 4.5 }); L.texto(Hh, 'H', { dy: 18 }); L.texto(G.mid(A, Hh), 'h', { dx: -12, c: C.morado }); }
+      L.texto(A, 'A', { dy: -16 }); L.texto(B, 'B', { dx: -6, dy: 18 }); L.texto(Cc, 'C', { dx: 6, dy: 18 });
+      var nomc = [H.EN ? 'H at a vertex' : 'H en un vértice', H.EN ? 'H between B and C' : 'H entre B y C', H.EN ? 'H outside BC' : 'H fuera de BC'][caso];
+      return H.lect([[H.EN ? 'case' : 'caso', '<b>' + nomc + '</b>'], ['BC · h / 2', H.v(bc * h / 2, 2)], [H.EN ? 'area' : 'área', H.v(area([A, B, Cc]), 2), C.verde]]);
+    }
+  };
+
+  /* ---------- 5.2.5 · a·hₐ = b·h_b = c·h_c ---------- */
+  D['e5-2-5'] = {
+    vista: [-1, 9.4, -0.8, 5.2],
+    puntos: { A: [3.0, 4.4], B: [0.4, 0.4], C: [7.6, 0.8] },
+    valido: function (P) { return H.nd(P.A, P.B, P.C); },
+    dibuja: function (L, P, G, k) {
+      var A = P.A, B = P.B, Cc = P.C, Ha = H.pie(A, B, Cc), Hb = H.pie(B, A, Cc), Hc = H.pie(Cc, A, B);
+      [[B, Cc], [A, Cc], [A, B]].forEach(function (s) { L.recta(s[0], s[1], { c: '#cfd8d3', w: 1 }); });
+      H.tri(L, A, B, Cc, C.verde, 0.08);
+      L.seg(A, Ha, { c: C.teal, w: 2.2, dash: k >= 1 ? null : '5 4' }); L.seg(B, Hb, { c: C.ambar, w: 2.2, dash: k >= 2 ? null : '5 4' }); L.seg(Cc, Hc, { c: C.morado, w: 2.2, dash: k >= 2 ? null : '5 4' });
+      L.recto(A, Ha, Cc, { r: 9 }); L.recto(B, Hb, Cc, { r: 9 }); L.recto(Cc, Hc, B, { r: 9 });
+      var cen = H.bar([A, B, Cc]); nom(L, A, 'A', cen); nom(L, B, 'B', cen); nom(L, Cc, 'C', cen);
+      var a = G.dist(B, Cc), b = G.dist(A, Cc), c = G.dist(A, B), ha = G.dist(A, Ha), hb = G.dist(B, Hb), hc = G.dist(Cc, Hc);
+      return H.lect([['a · hₐ', H.v(a * ha, 2), C.teal], ['b · h_b', H.v(b * hb, 2), C.ambar], ['c · h_c', H.v(c * hc, 2), C.morado], ['2·' + (H.EN ? 'area' : 'área'), H.v(2 * area([A, B, Cc]), 2)]]);
+    }
+  };
+
+  /* ---------- 5.2.6 · Paralelogramo, rombo y trapecio ---------- */
+  D['e5-2-6'] = {
+    vista: [-0.3, 15.3, -0.6, 4.6], H: 330,
+    puntos: {},
+    deslizadores: [sl('h', 'h', 1, 3.6, 2.6), sl('t', H.EN ? 'slant' : 'inclinación', -1.5, 1.5, 0.8)],
+    dibuja: function (L, P, G, k) {
+      var h = P._h || 2.6, t = P._t === undefined ? 0.8 : P._t, y0 = 0.4;
+      // paralelogramo
+      var A = [0.3, y0], B = [3.9, y0], Dd = [0.3 + t + 0.6, y0 + h], Cc = G.add(B, G.sub(Dd, A));
+      var on1 = k === 0 || k === 1, on2 = k === 0 || k === 2 || k === 3, on3 = k === 0 || k === 4;
+      L.poli([A, B, Cc, Dd], { f: C.verde, fo: on1 ? 0.14 : 0.04, c: on1 ? T : C.gris, w: 2 });
+      if (k === 1) { L.seg(A, Cc, { c: C.teal, w: 2 }); L.poli([A, B, Cc], { f: C.teal, fo: 0.2 }); }
+      L.seg([Dd[0], y0], Dd, { c: C.morado, w: 1.6, dash: '5 4' });
+      // rombo (cuadrilátero con diagonales perpendiculares)
+      var O = [7.8, y0 + h / 2], R = [O[0] - 1.8, O[1]], S = [O[0] + 1.8, O[1]], U = [O[0] + t * 0.4, y0 + h], V = [O[0] + t * 0.4, y0];
+      var X = [O[0] + t * 0.4, O[1]];
+      L.poli([R, V, S, U], { f: C.ambar, fo: on2 ? 0.14 : 0.04, c: on2 ? T : C.gris, w: 2 });
+      if (k === 2 || k === 3) { L.seg(R, S, { c: C.teal, w: 2 }); L.seg(U, V, { c: C.ambar, w: 2 }); L.recto(S, X, U, { r: 8 }); }
+      if (k === 2) { L.poli([R, S, U], { f: C.teal, fo: 0.2 }); }
+      // trapecio
+      var y1 = y0 + h, P1 = [10.8, y0], P2 = [15.0, y0], P4 = [11.6 + t * 0.5, y1], P3 = [13.6 + t * 0.5, y1];
+      L.poli([P1, P2, P3, P4], { f: C.morado, fo: on3 ? 0.14 : 0.04, c: on3 ? T : C.gris, w: 2 });
+      if (k === 4) { L.seg(P1, P3, { c: C.teal, w: 2 }); L.poli([P1, P2, P3], { f: C.teal, fo: 0.2 }); L.seg([P4[0], y0], P4, { c: C.morado, w: 1.6, dash: '5 4' }); }
+      var a1 = 3.6 * h, a2 = 3.6 * h / 2, a3 = (4.2 + 2.0) * h / 2;
+      return H.lect([[H.EN ? 'parallelogram' : 'paralelogramo', 'b·h = ' + H.v(a1, 2) + ' (' + H.v(area([A, B, Cc, Dd]), 2) + ')'], [H.EN ? 'rhombus' : 'rombo', 'D·d/2 = ' + H.v(a2, 2) + ' (' + H.v(area([R, V, S, U]), 2) + ')'],
+        [H.EN ? 'trapezoid' : 'trapecio', '(B+b)h/2 = ' + H.v(a3, 2) + ' (' + H.v(area([P1, P2, P3, P4]), 2) + ')']]) + '<span class="nota">' + (H.EN ? 'In parentheses, the area measured directly on the figure.' : 'Entre paréntesis, el área medida directamente sobre la figura.') + '</span>';
+    }
+  };
+
+  /* ---------- 5.2.7 · Área de un polígono regular ---------- */
+  D['e5-2-7'] = {
+    vista: [-2.2, 11, -2.2, 2.2], H: 330,
+    puntos: {},
+    deslizadores: [{ nombre: 'n', etiqueta: H.EN ? 'sides n' : 'lados n', min: 3, max: 12, valor: 6 }],
+    dibuja: function (L, P, G, k) {
+      var n = P._n || 6, r = 1.8, O = [0, 0], ps = [];
+      for (var i = 0; i < n; i++) { var t = -Math.PI / 2 - Math.PI / n + 2 * Math.PI * i / n; ps.push([r * Math.cos(t), r * Math.sin(t)]); }
+      var l = G.dist(ps[0], ps[1]), ap = r * Math.cos(Math.PI / n);
+      if (k >= 1) for (i = 0; i < n; i++) L.poli([O, ps[i], ps[(i + 1) % n]], { f: i % 2 ? C.teal : C.ambar, fo: 0.22, c: '#fff', w: 1 });
+      L.poli(ps, { f: k >= 1 ? 'none' : C.verde, fo: 0.08, c: T, w: 2 });
+      if (k >= 2) { var M = G.mid(ps[0], ps[1]); L.seg(O, M, { c: C.morado, w: 2.4 }); L.recto(O, M, ps[1], { r: 8 }); L.texto(G.mid(O, M), 'a', { dx: 10, c: C.morado }); }
+      L.punto(O, { r: 4 });
+      if (k >= 3) { // los triángulos alineados: un paralelogramo de base p/2 y altura a
+        var x0 = 3.0, y0 = -ap / 2;
+        for (i = 0; i < n; i++) {
+          var arriba = i % 2 === 0, bx = x0 + (i >> 1) * l + (arriba ? 0 : l / 2);
+          var tri = arriba ? [[bx, y0], [bx + l, y0], [bx + l / 2, y0 + ap]] : [[bx, y0 + ap], [bx + l, y0 + ap], [bx + l / 2, y0]];
+          L.poli(tri, { f: i % 2 ? C.teal : C.ambar, fo: 0.35, c: '#fff', w: 1 });
+        }
+        var w = Math.ceil(n / 2) * l;
+        L.seg([x0, y0 - 0.25], [x0 + n * l / 2, y0 - 0.25], { c: C.rojo, w: 2 }); L.texto([x0 + n * l / 4, y0 - 0.25], 'p/2', { dy: 14, c: C.rojo, it: false });
+        L.seg([x0 - 0.2, y0], [x0 - 0.2, y0 + ap], { c: C.morado, w: 2 }); L.texto([x0 - 0.2, y0 + ap / 2], 'a', { dx: -10, c: C.morado });
+      }
+      return H.lect([['n', n], ['ℓ', H.v(l, 2)], ['a', H.v(ap, 2), C.morado], ['p·a/2', H.v(n * l * ap / 2, 2)], [H.EN ? 'area' : 'área', H.v(area(ps), 2)]]);
+    }
+  };
+
+  /* ---------- 5.3.1 · Triángulos con la misma altura ---------- */
+  D['e5-3-1'] = {
+    vista: [-0.5, 10.5, -0.6, 4.8],
+    puntos: { A: [4.6, 4.0], B: [0.4, 0.4], Cc: [3.0, 0.4], Dd: [4.4, 0.4], E: [9.4, 0.4] },
+    valido: function (P) { return P.A[1] > 1 && P.Cc[0] > P.B[0] + 0.4 && P.E[0] > P.Dd[0] + 0.4; },
+    ajusta: function (k, p) { if (k !== 'A') return [p[0], 0.4]; return p; },
+    dibuja: function (L, P, G, k) {
+      var A = P.A, h = A[1] - 0.4;
+      L.recta([0, 0.4], [1, 0.4], { c: C.gris, w: 1.2 });
+      L.poli([A, P.B, P.Cc], { f: C.teal, fo: 0.2, c: T, w: 2 }); L.poli([A, P.Dd, P.E], { f: C.ambar, fo: 0.2, c: T, w: 2 });
+      L.seg(A, [A[0], 0.4], { c: C.morado, w: 2, dash: '5 4' }); L.texto([A[0], 0.4 + h / 2], 'h', { dx: 10, c: C.morado });
+      H.res(L, P.B, P.Cc, C.teal, { w: 4 }); H.res(L, P.Dd, P.E, C.ambar, { w: 4 });
+      L.texto(G.mid(P.B, P.Cc), 'b₁', { dy: 16, c: C.teal }); L.texto(G.mid(P.Dd, P.E), 'b₂', { dy: 16, c: C.ambar });
+      var b1 = P.Cc[0] - P.B[0], b2 = P.E[0] - P.Dd[0];
+      return H.lect([[H.EN ? 'area₁' : 'área₁', H.v(b1 * h / 2, 2), C.teal], [H.EN ? 'area₂' : 'área₂', H.v(b2 * h / 2, 2), C.ambar], [H.EN ? 'area₁ / area₂' : 'área₁ / área₂', H.v(b1 / b2, 3)], ['b₁ / b₂', H.v(b1 / b2, 3)]]);
+    }
+  };
+
+  /* ---------- 5.3.2 · División de un lado ---------- */
+  D['e5-3-2'] = {
+    vista: [-0.6, 9.4, -0.6, 5],
+    puntos: { A: [3.4, 4.2], B: [0.4, 0.4], Cc: [8.4, 0.4], Dd: [5.6, 0.4] },
+    valido: function (P) { return P.A[1] > 1 && P.Dd[0] > P.B[0] + 0.2 && P.Dd[0] < P.Cc[0] - 0.2; },
+    ajusta: function (k, p) { if (k !== 'A') return [p[0], 0.4]; return p; },
+    dibuja: function (L, P, G, k) {
+      var A = P.A, Dd = P.Dd;
+      if (k === 3) { Dd = G.mid(P.B, P.Cc); P.Dd = Dd; }
+      L.poli([A, P.B, Dd], { f: C.teal, fo: 0.22, c: T, w: 2 }); L.poli([A, Dd, P.Cc], { f: C.ambar, fo: 0.22, c: T, w: 2 });
+      if (k >= 1) { L.seg(A, [A[0], 0.4], { c: C.morado, w: 2, dash: '5 4' }); L.recta(P.B, P.Cc, { c: C.gris, w: 1.2, dash: '4 4' }); }
+      if (k === 3) { H.tic(L, P.B, Dd, 1); H.tic(L, Dd, P.Cc, 1); }
+      L.texto(A, 'A', { dy: -16 }); L.texto(P.B, 'B', { dy: 18 }); L.texto(P.Cc, 'C', { dy: 18 }); L.texto(Dd, 'D', { dy: 18 });
+      var a1 = area([A, P.B, Dd]), a2 = area([A, Dd, P.Cc]);
+      return H.lect([[H.EN ? 'area ABD' : 'área ABD', H.v(a1, 2), C.teal], [H.EN ? 'area ADC' : 'área ADC', H.v(a2, 2), C.ambar], [H.EN ? 'ratio of areas' : 'razón de áreas', H.v(a1 / a2, 3)], ['BD / DC', H.v((Dd[0] - P.B[0]) / (P.Cc[0] - Dd[0]), 3)]]);
+    }
+  };
+
+  /* ---------- 5.3.3 · Misma base, vértice en una paralela ---------- */
+  D['e5-3-3'] = {
+    vista: [-0.6, 9.4, -0.6, 5],
+    puntos: { B: [2.2, 0.6], Cc: [6.6, 0.6], P: [1.0, 3.8], Q: [7.4, 3.8] },
+    ajusta: function (k, p, P) { if (k === 'B' || k === 'Cc') return [p[0], 0.6]; if (k === 'P') return [p[0], Math.max(1.2, Math.min(4.6, p[1]))]; if (k === 'Q') return [p[0], P.P[1]]; return p; },
+    dibuja: function (L, P, G, k) {
+      P.Q = [P.Q[0], P.P[1]];
+      L.recta(P.P, P.Q, { c: C.verde, w: 1.6, dash: '7 5' }); L.texto([9.0, P.P[1]], 'r', { dy: -12, c: C.verde });
+      L.recta(P.B, P.Cc, { c: C.gris, w: 1.2 });
+      L.poli([P.P, P.B, P.Cc], { f: C.teal, fo: 0.22, c: T, w: 2 }); L.poli([P.Q, P.B, P.Cc], { f: C.ambar, fo: 0.22, c: T, w: 2 });
+      if (k >= 1) { L.seg(P.P, [P.P[0], 0.6], { c: C.morado, w: 2, dash: '5 4' }); L.seg(P.Q, [P.Q[0], 0.6], { c: C.morado, w: 2, dash: '5 4' }); H.tic(L, P.P, [P.P[0], 0.6], 1, C.morado); H.tic(L, P.Q, [P.Q[0], 0.6], 1, C.morado); }
+      H.res(L, P.B, P.Cc, C.rojo, { w: 4 });
+      L.texto(P.B, 'B', { dy: 18 }); L.texto(P.Cc, 'C', { dy: 18 }); L.texto(P.P, 'P', { dy: -16 }); L.texto(P.Q, 'Q', { dy: -16 });
+      return H.lect([[H.EN ? 'area PBC' : 'área PBC', H.v(area([P.P, P.B, P.Cc]), 2), C.teal], [H.EN ? 'area QBC' : 'área QBC', H.v(area([P.Q, P.B, P.Cc]), 2), C.ambar]]);
+    }
+  };
+
+  /* ---------- 5.4.1 · Los seis triángulos ---------- */
+  D['e5-4-1'] = {
+    vista: [-0.6, 9.4, -0.6, 5.4],
+    puntos: { A: [3.4, 4.8], B: [0.4, 0.4], C: [8.2, 0.8] },
+    valido: function (P) { return H.nd(P.A, P.B, P.C); },
+    dibuja: function (L, P, G, k) {
+      var A = P.A, B = P.B, Cc = P.C, M = G.mid(B, Cc), N = G.mid(Cc, A), Pm = G.mid(A, B), Gg = H.bar([A, B, Cc]);
+      var T6 = [[Gg, B, M, 'x', C.teal], [Gg, M, Cc, 'x′', C.teal], [Gg, Cc, N, 'y', C.ambar], [Gg, N, A, 'y′', C.ambar], [Gg, A, Pm, 'z', C.morado], [Gg, Pm, B, 'z′', C.morado]];
+      T6.forEach(function (t, i) {
+        var col = k >= 4 ? (i % 2 ? C.teal : C.ambar) : t[4], fo = 0.2;
+        if (k === 2 && (i === 0 || i === 4 || i === 5)) fo = 0.42;
+        if (k === 3 && (i === 2 || i === 0 || i === 1)) fo = 0.42;
+        L.poli([t[0], t[1], t[2]], { f: col, fo: fo, c: '#fff', w: 1 });
+        L.texto(H.bar([t[0], t[1], t[2]]), t[3], { c: T, size: 14, it: true, bold: true });
+      });
+      H.tri(L, A, B, Cc, 'none', 0);
+      L.seg(A, M, { c: T, w: 1.6 }); L.seg(B, N, { c: T, w: 1.6 }); L.seg(Cc, Pm, { c: T, w: 1.6 });
+      if (k === 2) H.res(L, A, M, C.rojo, { w: 3.4 }); if (k === 3) H.res(L, B, N, C.rojo, { w: 3.4 });
+      L.punto(Gg, { c: C.rojo, r: 5 });
+      var cen = Gg; nom(L, A, 'A', cen); nom(L, B, 'B', cen); nom(L, Cc, 'C', cen);
+      var ar = T6.map(function (t) { return area([t[0], t[1], t[2]]); });
+      return H.lect([['x', H.v(ar[0], 2)], ['x′', H.v(ar[1], 2)], ['y', H.v(ar[2], 2)], ['y′', H.v(ar[3], 2)], ['z', H.v(ar[4], 2)], ['z′', H.v(ar[5], 2)]]);
+    }
+  };
+
+  /* ---------- 5.4.2 · Puntos de la mediana ---------- */
+  D['e5-4-2'] = {
+    vista: [-0.6, 9.4, -0.6, 5.4],
+    puntos: { A: [3.4, 4.8], B: [0.4, 0.4], C: [8.2, 0.6], P: [4.4, 2.4] },
+    valido: function (P) { return H.nd(P.A, P.B, P.C); },
+    dibuja: function (L, P, G, k) {
+      var A = P.A, B = P.B, Cc = P.C, M = G.mid(B, Cc), Pp = P.P;
+      if (k >= 1 && k <= 2) { var d = G.sub(M, A), t = Math.max(0.1, Math.min(0.92, G.dot(G.sub(P.P, A), d) / G.dot(d, d))); Pp = G.add(A, G.mul(d, t)); P.P = Pp; }
+      var Dd = H.corte(A, Pp, B, Cc) || M;
+      H.tri(L, A, B, Cc, C.verde, 0.05);
+      L.seg(A, M, { c: C.gris, w: 1.6, dash: '6 4' });
+      L.poli([Pp, A, B], { f: C.teal, fo: 0.24 }); L.poli([Pp, A, Cc], { f: C.ambar, fo: 0.24 });
+      if (k === 1 || k === 2) { L.poli([Pp, B, M], { f: C.teal, fo: 0.12 }); L.poli([Pp, M, Cc], { f: C.ambar, fo: 0.12 }); H.tic(L, B, M, 1); H.tic(L, M, Cc, 1); }
+      if (k >= 3) {
+        var E = H.pie(B, A, Dd), F = H.pie(Cc, A, Dd);
+        L.recta(A, Dd, { c: C.morado, w: 1.2, dash: '5 4' });
+        L.seg(B, E, { c: C.morado, w: 2.2 }); L.seg(Cc, F, { c: C.morado, w: 2.2 }); L.recto(B, E, A, { r: 8 }); L.recto(Cc, F, A, { r: 8 });
+        L.punto(E); L.punto(F); L.texto(E, 'E', { dx: 10, dy: -8 }); L.texto(F, 'F', { dx: -10, dy: 10 });
+        L.punto(Dd, { c: C.morado, r: 4.5 }); L.texto(Dd, 'D', { dy: 18, c: C.morado });
+        if (k >= 4) { H.sombra(L, [B, E, Dd], C.rojo, 0.15); H.sombra(L, [Cc, F, Dd], C.rojo, 0.15); }
+      }
+      L.punto(M); L.texto(M, 'M', { dy: 18 });
+      var cen = H.bar([A, B, Cc]); nom(L, A, 'A', cen); nom(L, B, 'B', cen); nom(L, Cc, 'C', cen); L.texto(Pp, 'P', { dx: 12, dy: -10 });
+      var a1 = area([Pp, A, B]), a2 = area([Pp, A, Cc]);
+      return H.lect([[H.EN ? 'area PAB' : 'área PAB', H.v(a1, 2), C.teal], [H.EN ? 'area PAC' : 'área PAC', H.v(a2, 2), C.ambar], [H.EN ? 'P on the median?' : '¿P en la mediana?', Math.abs(a1 - a2) < 0.02 ? '<b>' + (H.EN ? 'yes' : 'sí') + '</b>' : 'no']]);
+    }
+  };
+})();
