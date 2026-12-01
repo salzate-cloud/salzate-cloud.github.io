@@ -115,6 +115,238 @@
   window.addEventListener('load', inicia);
 })();
 
+/* Demostraciones interactivas · Capítulos 0 y 1 (lógica y demostraciones) */
+(function () {
+  'use strict';
+  if (!window.GBdemos) return;
+  var D = window.GBdemos.D, H = window.GBdemos.H, C = H.C, G = window.GBgeo.G;
+  var T = '#1d2420';
+  function sl(nm, et, mn, mx, va, pa, dec) { return { nombre: nm, etiqueta: et, min: mn, max: mx, valor: va, paso: pa || 1, formato: function (x) { return G.fmt(x, dec === undefined ? (pa && pa < 1 ? 1 : 0) : dec); } }; }
+  function val(P, k, d) { return P['_' + k] === undefined ? d : P['_' + k]; }
+  function tx(L, X, t, o) { o = o || {}; o.it = o.it === undefined ? false : o.it; L.texto(X, t, o); }
+  function caja(L, x0, y0, w, h, c, fo) { L.poli([[x0, y0], [x0 + w, y0], [x0 + w, y0 + h], [x0, y0 + h]], { f: c, fo: fo === undefined ? 0.25 : fo, c: c, w: 1 }); }
+  var V = H.EN ? 'T' : 'V', F = 'F';
+
+  /* ---------- 0.2.2 · Equivalencias fundamentales (tabla de verdad) ---------- */
+  D['e0-2-2'] = {
+    vista: [0, 16, -0.4, 5.6], H: 300, puntos: {},
+    deslizadores: [sl('p', 'p', 0, 1, 1), sl('q', 'q', 0, 1, 0)],
+    dibuja: function (L, P, G, k) {
+      var pv = val(P, 'p', 1), qv = val(P, 'q', 0), filas = [[1, 1], [1, 0], [0, 1], [0, 0]];
+      var cols = [['p', function (p) { return p; }, 0], ['q', function (p, q) { return q; }, 0], ['¬p', function (p) { return !p; }, 1], ['¬q', function (p, q) { return !q; }, 1],
+        ['p → q', function (p, q) { return !p || q; }, 2], ['¬q → ¬p', function (p, q) { return q || !p; }, 2], ['¬(p → q)', function (p, q) { return p && !q; }, 3], ['p ∧ ¬q', function (p, q) { return p && !q; }, 3]];
+      var cw = 2, x0 = 0;
+      cols.forEach(function (c, j) {
+        if (c[2] > k) return;
+        var x = x0 + j * cw, col = c[2] === 2 ? C.teal : (c[2] === 3 ? C.ambar : T);
+        tx(L, [x + cw / 2, 4.9], c[0], { c: col });
+        filas.forEach(function (f, i) {
+          var y = 3.8 - i, v = !!c[1](f[0], f[1]), act = f[0] === pv && f[1] === qv;
+          if (act) caja(L, x + 0.05, y - 0.4, cw - 0.1, 0.8, C.morado, 0.15);
+          tx(L, [x + cw / 2, y], v ? V : F, { c: v ? C.teal : C.rojo, size: 18 });
+        });
+      });
+      L.seg([0, 4.4], [16, 4.4], { c: T, w: 1.2 });
+      var x = [[H.EN ? 'row' : 'fila', 'p = ' + (pv ? V : F) + ', q = ' + (qv ? V : F)]];
+      if (k >= 2) x.push(['p → q ≡ ¬q → ¬p', H.EN ? 'same column' : 'misma columna', C.teal]);
+      if (k >= 3) x.push(['¬(p → q) ≡ p ∧ ¬q', H.EN ? 'same column' : 'misma columna', C.ambar]);
+      return H.lect(x);
+    }
+  };
+
+  /* ---------- 0.3.3 · Negación de cuantificadores ---------- */
+  D['e0-3-3'] = {
+    vista: [-0.5, 13.5, -1.6, 2.6], H: 220, puntos: {},
+    deslizadores: [sl('u', H.EN ? 'threshold: p(x) is “x < u”' : 'umbral: p(x) es «x < u»', 1, 13, 11)],
+    dibuja: function (L, P, G, k) {
+      var u = val(P, 'u', 11), xs = [1, 2, 3, 5, 6, 8, 9, 10, 12], todos = true, alguno = false, cont = null;
+      L.seg([0, 0], [12.5, 0], { c: C.gris, w: 1.2 }); L.seg([u, -0.6], [u, 1.2], { c: C.ambar, w: 2, dash: '5 4' }); tx(L, [u, 1.2], 'u', { dy: -10, c: C.ambar, it: true });
+      xs.forEach(function (x) { var ok = x < u; if (!ok) { todos = false; if (cont === null) cont = x; } else alguno = true; L.punto([x, 0], { c: ok ? C.teal : C.rojo, r: 7 }); tx(L, [x, 0], String(x), { dy: 20, c: C.gris }); });
+      if (k >= 1 && cont !== null) { L.circ([cont, 0], 0.42, { c: C.rojo, w: 2 }); tx(L, [cont, 0], H.EN ? 'counterexample' : 'contraejemplo', { dx: -34, dy: -24, c: C.rojo }); }
+      var x = [['∀x, p(x)', todos ? V : F], ['∃x, ¬p(x)', todos ? F : V, C.rojo]];
+      if (k >= 2) x.push(['∃x, p(x)', alguno ? V : F], ['∀x, ¬p(x)', alguno ? F : V, C.teal]);
+      return H.lect(x) + '<span class="nota">' + (H.EN ? 'Teal: p(x) true; red: p(x) false.' : 'Verde: p(x) verdadera; rojo: p(x) falsa.') + '</span>';
+    }
+  };
+
+  /* ---------- 0.4.3 · De Morgan para conjuntos ---------- */
+  D['e0-4-3'] = {
+    vista: [-5.2, 5.2, -3, 3], H: 320, puntos: { A: [-1.1, 0.2], B: [1.1, -0.1], X: [3.8, 2] },
+    dibuja: function (L, P, G, k) {
+      var r = 1.8, A = P.A, B = P.B, x = P.X, inA = G.dist(x, A) <= r, inB = G.dist(x, B) <= r, s = function (p) { return L.X(p); }, px = L.X([1, 0])[0] - L.X([0, 0])[0], id = 'vm' + Math.floor(Math.random() * 1e6);
+      var a = s(A), b = s(B);
+      L.put('<defs><mask id="' + id + '"><rect x="0" y="0" width="2000" height="2000" fill="white"/><circle cx="' + a[0] + '" cy="' + a[1] + '" r="' + r * px + '" fill="black"/><circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + r * px + '" fill="black"/></mask></defs>');
+      var U = [[-5, -2.8], [5, -2.8], [5, 2.8], [-5, 2.8]];
+      if (k >= 1) { L.put('<g mask="url(#' + id + ')">'); L.poli(U, { f: C.ambar, fo: 0.35 }); L.put('</g>'); }
+      L.poli(U, { f: 'none', c: T, w: 1.6 }); tx(L, [-4.6, 2.4], '𝒰', { c: T });
+      L.circ(A, r, { c: C.teal, w: 2.2 }); L.circ(B, r, { c: C.morado, w: 2.2 });
+      tx(L, G.add(A, [-1.2, 1.5]), 'A', { c: C.teal, it: true }); tx(L, G.add(B, [1.2, 1.5]), 'B', { c: C.morado, it: true });
+      L.punto(x, { c: C.rojo, r: 5 }); tx(L, x, 'x', { dx: 12, dy: -10, c: C.rojo, it: true });
+      var si = H.EN ? 'yes' : 'sí', no = 'no';
+      var r2 = [['x ∈ A', inA ? si : no, C.teal], ['x ∈ B', inB ? si : no, C.morado]];
+      if (k >= 1) r2.push(['x ∈ (A ∪ B)ᶜ', !(inA || inB) ? si : no, C.ambar]);
+      if (k >= 2) r2.push(['x ∈ Aᶜ ∩ Bᶜ', (!inA && !inB) ? si : no, C.ambar]);
+      return H.lect(r2) + '<span class="nota">' + (H.EN ? 'Drag the circles and the point x.' : 'Arrastre los círculos y el punto x.') + '</span>';
+    }
+  };
+
+  /* ---------- 1.2.1 · n impar ⇒ n² impar ---------- */
+  function cuadradoImpar(L, kk, kpaso) {
+    var n = 2 * kk + 1, s = 4 / Math.max(n, 3), x0 = -n * s / 2, y0 = -n * s / 2;
+    if (kpaso >= 1) { caja(L, x0, y0, 2 * kk * s, 2 * kk * s, C.teal, 0.3); caja(L, x0 + 2 * kk * s, y0, s, 2 * kk * s, C.ambar, 0.35); caja(L, x0, y0 + 2 * kk * s, 2 * kk * s, s, C.ambar, 0.35); caja(L, x0 + 2 * kk * s, y0 + 2 * kk * s, s, s, C.rojo, 0.55); }
+    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) L.poli([[x0 + i * s, y0 + j * s], [x0 + (i + 1) * s, y0 + j * s], [x0 + (i + 1) * s, y0 + (j + 1) * s], [x0 + i * s, y0 + (j + 1) * s]], { f: 'none', c: '#9aa59f', w: 0.8 });
+    L.poli([[x0, y0], [-x0, y0], [-x0, -y0], [x0, -y0]], { f: 'none', c: T, w: 2 });
+    return n;
+  }
+  D['e1-2-1'] = {
+    vista: [-4, 4, -2.6, 2.6], H: 320, puntos: {},
+    deslizadores: [sl('k', 'k', 0, 5, 2)],
+    dibuja: function (L, P, G, k) {
+      var kk = val(P, 'k', 2), n = cuadradoImpar(L, kk, k);
+      var x = [['n = 2k + 1', n], ['n²', n * n]];
+      if (k >= 1) x.push(['4k² + 4k + 1', 4 * kk * kk + ' + ' + 4 * kk + ' + 1']);
+      if (k >= 2) x.push(['2(2k² + 2k) + 1', '2·' + (2 * kk * kk + 2 * kk) + ' + 1', C.rojo]);
+      return H.lect(x) + (k >= 1 ? '<span class="nota">' + (H.EN ? 'Teal 4k², amber 4k (two strips), red: the extra 1.' : 'Verde 4k², ámbar 4k (dos franjas), rojo: el 1 que sobra.') + '</span>' : '');
+    }
+  };
+
+  /* ---------- 1.2.2 · Transitividad de la divisibilidad ---------- */
+  D['e1-2-2'] = {
+    vista: [-0.4, 16.4, -0.6, 4.6], H: 260, puntos: {},
+    deslizadores: [sl('a', 'a', 1, 4, 2), sl('k', 'k', 1, 4, 2), sl('l', 'l', 1, 4, 3)],
+    dibuja: function (L, P, G, k) {
+      var a = val(P, 'a', 2), kk = val(P, 'k', 2), l = val(P, 'l', 3), b = a * kk, c = b * l, s = Math.min(1.2, 15.6 / c);
+      for (var i = 0; i < c; i++) { var y = 3.2, x = i * s; caja(L, x, y, s * 0.92, 0.6, Math.floor(i / a) % 2 ? C.teal : C.ambar, 0.5); }
+      tx(L, [0, 3.9], 'c = ' + c, { dx: 20, c: T });
+      if (k >= 1) for (i = 0; i < l; i++) { caja(L, i * b * s, 1.8, b * s * 0.97, 0.6, i % 2 ? C.morado : C.rojo, 0.35); tx(L, [(i + 0.5) * b * s, 2.1], 'b', { c: T, it: true }); }
+      if (k >= 2) for (i = 0; i < kk * l; i++) { caja(L, i * a * s, 0.4, a * s * 0.95, 0.6, i % 2 ? C.teal : C.ambar, 0.35); if (a * s > 0.4) tx(L, [(i + 0.5) * a * s, 0.7], 'a', { c: T, it: true, size: 13 }); }
+      var x2 = [['b = ak', b + ' = ' + a + '·' + kk], ['c = bl', c + ' = ' + b + '·' + l]];
+      if (k >= 2) x2.push(['c = a(kl)', c + ' = ' + a + '·' + (kk * l), C.rojo]);
+      return H.lect(x2);
+    }
+  };
+
+  /* ---------- 1.3.1 · n² par ⇒ n par (contrarrecíproco) ---------- */
+  D['e1-3-1'] = {
+    vista: [-4, 4, -2.6, 2.6], H: 320, puntos: {},
+    deslizadores: [sl('n', 'n', 1, 10, 5)],
+    dibuja: function (L, P, G, k) {
+      var nn = val(P, 'n', 5), s = 4 / Math.max(nn, 3), x0 = -nn * s / 2, y0 = -nn * s / 2, par = nn % 2 === 0;
+      for (var i = 0; i < nn; i++) for (var j = 0; j < nn; j++) { var idx = j * nn + i; L.poli([[x0 + i * s, y0 + j * s], [x0 + (i + 1) * s, y0 + j * s], [x0 + (i + 1) * s, y0 + (j + 1) * s], [x0 + i * s, y0 + (j + 1) * s]], { f: (k >= 1 && idx === nn * nn - 1 && !par) ? C.rojo : (Math.floor(idx / 2) % 2 ? C.teal : C.ambar), fo: 0.35, c: '#fff', w: 1 }); }
+      var x = [['n', nn + (par ? (H.EN ? ' (even)' : ' (par)') : (H.EN ? ' (odd)' : ' (impar)'))], ['n²', nn * nn + (nn * nn % 2 ? (H.EN ? ' (odd)' : ' (impar)') : (H.EN ? ' (even)' : ' (par)')), nn * nn % 2 ? C.rojo : C.teal]];
+      return H.lect(x) + '<span class="nota">' + (H.EN ? 'The n² squares paired two by two; if n is odd one is left over.' : 'Los n² cuadritos emparejados de dos en dos; si n es impar sobra uno.') + '</span>';
+    }
+  };
+
+  /* ---------- 1.3.2 · x + y > 10 ⇒ x > 5 o y > 5 ---------- */
+  D['e1-3-2'] = {
+    vista: [-1, 11, -1, 8], H: 340, puntos: { X: [7, 5] },
+    ajusta: function (kk, p) { return [Math.round(p[0] * 2) / 2, Math.round(p[1] * 2) / 2]; },
+    dibuja: function (L, P, G, k) {
+      L.ejes({ num: true });
+      var x = P.X[0], y = P.X[1];
+      if (k >= 1) L.poli([[-1, -1], [5, -1], [5, 5], [-1, 5]], { f: C.teal, fo: 0.18, c: C.teal, w: 1.6 });
+      L.poli([[11, -1], [11, 8], [2, 8], [11, -1]], { f: C.ambar, fo: 0.15 });
+      L.recta([0, 10], [10, 0], { c: C.ambar, w: 2.2 }); tx(L, [8.2, 1.8], 'x + y = 10', { c: C.ambar });
+      L.punto(P.X, { c: C.rojo, r: 5 });
+      var si = H.EN ? 'yes' : 'sí', no = 'no';
+      var r = [['x + y > 10', x + y > 10 ? si : no, C.ambar], ['x > 5 ' + (H.EN ? 'or' : 'o') + ' y > 5', x > 5 || y > 5 ? si : no]];
+      if (k >= 2) r.push(['x ≤ 5 ' + (H.EN ? 'and' : 'y') + ' y ≤ 5 ⇒ x + y ≤ 10', si, C.teal]);
+      return H.lect(r) + '<span class="nota">' + (H.EN ? 'Teal square: x ≤ 5 and y ≤ 5. It never reaches the amber region.' : 'Cuadrado verde: x ≤ 5 y y ≤ 5. Nunca llega a la región ámbar.') + '</span>';
+    }
+  };
+
+  /* ---------- 1.4.1 · √2 es irracional (cuadrados de Tennenbaum) ---------- */
+  D['e1-4-1'] = {
+    vista: [-0.6, 10.6, -0.6, 7.6], H: 360, puntos: {},
+    deslizadores: [sl('a', 'a', 3, 24, 17), sl('b', 'b', 2, 17, 12)],
+    dibuja: function (L, P, G, k) {
+      var a = val(P, 'a', 17), b = val(P, 'b', 12), s = 7 / a;
+      caja(L, 0, 0, a * s, a * s, C.gris, 0.12);
+      caja(L, 0, 0, b * s, b * s, C.teal, 0.3); caja(L, (a - b) * s, (a - b) * s, b * s, b * s, C.ambar, 0.3);
+      if (k >= 2 && 2 * b > a && b < a) { caja(L, (a - b) * s, (a - b) * s, (2 * b - a) * s, (2 * b - a) * s, C.rojo, 0.45); caja(L, b * s, 0, (a - b) * s, (a - b) * s, C.morado, 0.4); caja(L, 0, b * s, (a - b) * s, (a - b) * s, C.morado, 0.4); }
+      tx(L, [a * s / 2, a * s], 'a', { dy: -12, it: true });
+      var x = [['a² − 2b²', '<b>' + (a * a - 2 * b * b) + '</b>', a * a === 2 * b * b ? C.rojo : null], ['a / b', H.v(a / b, 5)], ['√2', '1,41421']];
+      if (k >= 2) { var a2 = 2 * b - a, b2 = a - b; x.push(["a′ = 2b − a, b′ = a − b", a2 + ', ' + b2], ["a′² − 2b′²", a2 * a2 - 2 * b2 * b2, C.rojo]); }
+      return H.lect(x) + '<span class="nota">' + (H.EN ? 'If a² = 2b², the red overlap would equal the two purple corners: a smaller solution, which is impossible.' : 'Si a² = 2b², el traslape rojo igualaría a las dos esquinas moradas: una solución más pequeña, lo cual es imposible.') + '</span>';
+    }
+  };
+
+  /* ---------- 1.4.2 · Euclides: infinitos primos ---------- */
+  function primos(m) { var p = [], x = 2; while (p.length < m) { var ok = true; for (var i = 0; i < p.length && p[i] * p[i] <= x; i++) if (x % p[i] === 0) { ok = false; break; } if (ok) p.push(x); x++; } return p; }
+  function factores(N) { var f = [], d = 2; while (d * d <= N) { while (N % d === 0) { f.push(d); N /= d; } d++; } if (N > 1) f.push(N); return f; }
+  D['e1-4-2'] = {
+    vista: [0, 16, -0.4, 4.4], H: 230, puntos: {},
+    deslizadores: [sl('n', H.EN ? 'primes on the list' : 'primos en la lista', 1, 8, 6)],
+    dibuja: function (L, P, G, k) {
+      var m = val(P, 'n', 6), ps = primos(m), N = ps.reduce(function (s, x) { return s * x; }, 1) + 1, fs = factores(N);
+      ps.forEach(function (p, i) { caja(L, 0.3 + i * 1.9, 2.8, 1.6, 1, C.teal, 0.3); tx(L, [1.1 + i * 1.9, 3.3], String(p), { c: T, size: 18 }); });
+      if (k >= 1) tx(L, [8, 1.9], 'N = ' + ps.join('·') + ' + 1 = ' + N, { c: C.ambar, size: 17 });
+      if (k >= 2) { tx(L, [8, 0.8], 'N = ' + fs.join(' · '), { c: C.rojo, size: 17 }); }
+      var x = [['N mod p', ps.map(function (p) { return N % p; }).join(', ')]];
+      if (k >= 2) x.push([H.EN ? 'new prime(s)' : 'primo(s) nuevo(s)', fs.filter(function (f) { return ps.indexOf(f) < 0; }).join(', '), C.rojo]);
+      return H.lect(x);
+    }
+  };
+
+  /* ---------- 1.5.1 · n² + n es par ---------- */
+  D['e1-5-1'] = {
+    vista: [-0.5, 11.5, -0.5, 6.5], H: 300, puntos: {},
+    deslizadores: [sl('n', 'n', 1, 10, 5)],
+    dibuja: function (L, P, G, k) {
+      var nn = val(P, 'n', 5), s = Math.min(1, 5.6 / nn);
+      for (var i = 0; i < nn + 1; i++) for (var j = 0; j < nn; j++) {
+        var c = C.gris;
+        if (k >= 1) c = nn % 2 ? (Math.floor(i / 2) % 2 ? C.teal : C.ambar) : (Math.floor(j / 2) % 2 ? C.teal : C.ambar);
+        L.poli([[i * s, j * s], [(i + 1) * s, j * s], [(i + 1) * s, (j + 1) * s], [i * s, (j + 1) * s]], { f: c, fo: 0.35, c: '#fff', w: 1 });
+      }
+      tx(L, [(nn + 1) * s / 2, nn * s], 'n + 1', { dy: -12, it: true }); tx(L, [0, nn * s / 2], 'n', { dx: -12, it: true });
+      var x = [['n² + n = n(n + 1)', nn * nn + nn], [H.EN ? 'case' : 'caso', nn % 2 ? (H.EN ? 'n odd: n + 1 even' : 'n impar: n + 1 par') : (H.EN ? 'n even' : 'n par')]];
+      return H.lect(x) + (k >= 1 ? '<span class="nota">' + (H.EN ? 'The even side lets the rectangle split into 2-wide strips.' : 'El lado par permite partir el rectángulo en franjas de ancho 2.') + '</span>' : '');
+    }
+  };
+
+  /* ---------- 1.5.2 · Desigualdad triangular del valor absoluto ---------- */
+  D['e1-5-2'] = {
+    vista: [-8.5, 8.5, -1.4, 2.6], H: 230, puntos: {},
+    deslizadores: [sl('x', 'x', -6, 6, 4, 0.5, 1), sl('y', 'y', -6, 6, -2.5, 0.5, 1)],
+    dibuja: function (L, P, G, k) {
+      var x = val(P, 'x', 4), y = val(P, 'y', -2.5);
+      L.flecha([-8.4, 0], [8.4, 0], { c: T, w: 1.4 }); for (var i = -8; i <= 8; i++) { L.seg([i, -0.1], [i, 0.1], { c: T, w: 1 }); if (i % 2 === 0) tx(L, [i, 0], String(i), { dy: 16, c: C.gris, size: 12 }); }
+      L.flecha([0, 0.6], [x, 0.6], { c: C.teal, w: 2.6 }); L.flecha([x, 1.1], [x + y, 1.1], { c: C.ambar, w: 2.6 }); L.flecha([0, 1.7], [x + y, 1.7], { c: C.rojo, w: 3 });
+      var r = [['|x + y|', H.v(Math.abs(x + y), 1), C.rojo], ['|x| + |y|', H.v(Math.abs(x) + Math.abs(y), 1)]];
+      if (k >= 1) r.push([H.EN ? 'case' : 'caso', x + y >= 0 ? 'x + y ≥ 0' : 'x + y < 0']);
+      return H.lect(r);
+    }
+  };
+
+  /* ---------- 1.6.1 · ax + b = 0 ---------- */
+  D['e1-6-1'] = {
+    vista: [-6.5, 6.5, -4.2, 4.2], H: 320, puntos: {},
+    deslizadores: [sl('a', 'a', -3, 3, 1.5, 0.5, 1), sl('b', 'b', -4, 4, -2, 0.5, 1)],
+    dibuja: function (L, P, G, k) {
+      L.ejes({ num: true });
+      var a = val(P, 'a', 1.5), b = val(P, 'b', -2);
+      L.recta([0, b], [1, a + b], { c: C.teal, w: 2.6 });
+      var r = [['a', H.v(a, 1)]];
+      if (a !== 0) { var x0 = -b / a; L.punto([x0, 0], { c: C.rojo, r: 6 }); tx(L, [x0, 0], 'x₀', { dy: 18, c: C.rojo }); r.push(['x₀ = −b/a', H.v(x0, 3), C.rojo]); }
+      else r.push([H.EN ? 'solutions' : 'soluciones', b === 0 ? (H.EN ? 'all x' : 'todos los x') : (H.EN ? 'none' : 'ninguna')]);
+      return H.lect(r) + (a === 0 ? '<span class="nota">' + (H.EN ? 'With a = 0 the hypothesis fails.' : 'Con a = 0 falla la hipótesis.') + '</span>' : '');
+    }
+  };
+
+  /* ---------- 1.8.1 · n par ⇔ n² par ---------- */
+  D['e1-8-1'] = {
+    vista: [-4, 4, -2.6, 2.6], H: 320, puntos: {},
+    deslizadores: [sl('n', 'n', 1, 10, 6)],
+    dibuja: function (L, P, G, k) {
+      var nn = val(P, 'n', 6), s = 4 / Math.max(nn, 3), x0 = -nn * s / 2, y0 = -nn * s / 2;
+      for (var i = 0; i < nn; i++) for (var j = 0; j < nn; j++) { var c = nn % 2 ? (i === nn - 1 && j === nn - 1 ? C.rojo : (Math.floor((j * nn + i) / 2) % 2 ? C.teal : C.ambar)) : (Math.floor(i / 2) % 2 ? C.teal : C.ambar); L.poli([[x0 + i * s, y0 + j * s], [x0 + (i + 1) * s, y0 + j * s], [x0 + (i + 1) * s, y0 + (j + 1) * s], [x0 + i * s, y0 + (j + 1) * s]], { f: c, fo: 0.35, c: '#fff', w: 1 }); }
+      return H.lect([['n', nn], ['n²', nn * nn], ['n² = 2(2k²)', nn % 2 ? '—' : nn * nn + ' = 2·' + (nn * nn / 2)]]);
+    }
+  };
+})();
+
 /* Demostraciones interactivas · Capítulo 2 (nociones básicas) */
 (function () {
   'use strict';
