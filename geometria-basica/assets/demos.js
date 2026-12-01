@@ -3179,3 +3179,213 @@
     }
   };
 })();
+
+/* Demostraciones interactivas · Capítulo 12 (productos) */
+(function () {
+  'use strict';
+  if (!window.GBdemos) return;
+  var D = window.GBdemos.D, H = window.GBdemos.H, C = H.C, G = window.GBgeo.G;
+  var T = '#1d2420';
+  function n(x, d) { var r = Math.round(x * 100) / 100; return G.fmt(Math.abs(r) < 1e-9 ? 0 : r, d === undefined ? 2 : d); }
+  function par(X) { return '(' + X.map(function (z) { return n(z); }).join('; ') + ')'; }
+  var snap = function (k, p) { return [Math.round(p[0]), Math.round(p[1])]; };
+  function nom(L, X, t, c, dx, dy) { L.texto(X, t, { dx: dx === undefined ? 14 : dx, dy: dy === undefined ? -14 : dy, c: c }); }
+  function vec(L, A, B, c, w, dash) { L.flecha(A, B, { c: c, w: w || 2.8, dash: dash }); }
+  function dot2(U, V) { return U[0] * V[0] + U[1] * V[1]; }
+  var VS = [-6.5, 6.5, -4.2, 4.2];
+  function sl(nm, et, mn, mx, va) { return { nombre: nm, etiqueta: et, min: mn, max: mx, valor: va, paso: 0.1, formato: function (x) { return G.fmt(x, 1); } }; }
+  function val(P, k, d) { return P['_' + k] === undefined ? d : P['_' + k]; }
+  var giro = { nombre: 'az', etiqueta: H.EN ? 'turn' : 'giro', min: -80, max: 80, valor: 30, formato: function (x) { return x + '°'; } };
+  function esp(P) { return H.esp(val(P, 'az', 30), 20); }
+
+  /* ---------- 12.1.3 · Producto interno en coordenadas ---------- */
+  D['e12-1-3'] = {
+    vista: VS, H: 380, puntos: { U: [5, 1], V: [2, 3] }, ajusta: snap,
+    valido: function (P) { return (P.U[0] || P.U[1]) && (P.V[0] || P.V[1]); },
+    dibuja: function (L, P, G, k) {
+      L.ejes({ num: true });
+      var O = [0, 0], U = P.U, V = P.V, nu = G.norm(U), nv = G.norm(V), th = G.angEn(U, O, V);
+      if (k >= 1) { L.poli([O, U, V], { f: C.morado, fo: 0.1 }); vec(L, U, V, C.morado, 2.2); L.texto(G.mid(U, V), 'v − u', { dx: 22, dy: -6, c: C.morado, it: false }); }
+      vec(L, O, U, C.teal); vec(L, O, V, C.ambar); L.angulo(U, O, V, { c: C.rojo, r: 28, txt: 'θ' });
+      nom(L, U, 'u', C.teal, 14, 10); nom(L, V, 'v', C.ambar, -14, -8);
+      var r = [['‖u‖‖v‖ cos θ', n(nu * nv * Math.cos(th * Math.PI / 180)), C.rojo]];
+      if (k >= 1) r.push(['‖v − u‖²', n(Math.pow(G.dist(U, V), 2)), C.morado]);
+      if (k >= 2) r.push(['u₁v₁ + u₂v₂', n(dot2(U, V))]);
+      return H.lect(r);
+    }
+  };
+
+  /* ---------- 12.1.4 · Propiedades del producto interno ---------- */
+  D['e12-1-4'] = {
+    vista: VS, H: 380, puntos: { U: [5, 0], V: [2, 2], W: [-1, 1] }, ajusta: snap,
+    valido: function (P) { return P.U[0] || P.U[1]; },
+    dibuja: function (L, P, G, k) {
+      L.ejes({ num: true });
+      var O = [0, 0], U = P.U, V = P.V, W = P.W, S = G.add(V, W), uu = dot2(U, U);
+      function pr(X) { return G.mul(U, dot2(X, U) / uu); }
+      L.recta(O, U, { c: C.teal, w: 1.2, dash: '5 4' });
+      vec(L, O, U, C.teal);
+      if (k >= 1) { vec(L, O, W, C.morado, 1.6, '4 3'); nom(L, W, 'w', C.morado, -12, -8); vec(L, O, V, C.ambar); vec(L, V, S, C.morado, 2.2); vec(L, O, S, T, 2.6); [V, S].forEach(function (X) { L.seg(X, pr(X), { c: C.gris, w: 1.2, dash: '3 4' }); }); L.seg([pr(V)[0], pr(V)[1]], pr(S), { c: C.morado, w: 4, op: 0.5 }); L.seg(O, pr(V), { c: C.ambar, w: 4, op: 0.5 }); }
+      if (k >= 2) { var nv = G.norm(V), nu = Math.sqrt(uu); L.circ(O, nv, { c: C.ambar, w: 1, dash: '4 4' }); }
+      nom(L, U, 'u', C.teal, 12, 14); if (k >= 1) { nom(L, V, 'v', C.ambar, -14, -8); nom(L, S, 'v + w', T, 14, -10); }
+      this.ocultos = k >= 1 ? [] : ['V', 'W'];
+      var r = [];
+      if (k >= 1) r.push(['u·(v + w)', n(dot2(U, S))], ['u·v + u·w', n(dot2(U, V) + dot2(U, W))]);
+      if (k >= 2) r.push(['|u·v|', n(Math.abs(dot2(U, V)))], ['‖u‖‖v‖', n(Math.sqrt(uu) * G.norm(V))]);
+      if (k >= 3) r.push(['u·v = 0 ?', dot2(U, V) === 0 ? (H.EN ? 'yes: u ⊥ v' : 'sí: u ⊥ v') : 'no']);
+      if (!r.length) r.push(['u·u = ‖u‖²', n(uu)]);
+      return H.lect(r);
+    }
+  };
+
+  /* ---------- 12.2.1 · Proyección ortogonal ---------- */
+  D['e12-2-1'] = {
+    vista: VS, H: 380, puntos: { U: [5, 1], V: [2, 3] }, ajusta: snap,
+    valido: function (P) { return P.U[0] || P.U[1]; },
+    dibuja: function (L, P, G, k) {
+      L.ejes({ num: true });
+      var O = [0, 0], U = P.U, V = P.V, lam = dot2(V, U) / dot2(U, U), Pp = G.mul(U, lam), Q = G.sub(V, Pp);
+      L.recta(O, U, { c: C.teal, w: 1.2, dash: '5 4' });
+      if (k >= 1) { vec(L, O, Pp, C.rojo, 3.4); vec(L, Pp, V, C.morado, 2.4); if (G.norm(Q) > 1e-6 && Math.abs(lam) > 1e-6) L.recto(O, Pp, V, { r: 10 }); }
+      vec(L, O, U, C.teal); vec(L, O, V, C.ambar);
+      nom(L, U, 'u', C.teal, 12, 14); nom(L, V, 'v', C.ambar, -14, -8);
+      if (k >= 1) { nom(L, Pp, 'p', C.rojo, 0, 18); L.texto(G.mid(Pp, V), 'q', { dx: 12, c: C.morado }); }
+      var r = [['λ = (v·u)/(u·u)', k >= 1 ? n(lam, 3) : '?']];
+      if (k >= 1) r.push(['p = λu', par(Pp), C.rojo], ['q·u', n(dot2(Q, U)), C.morado]);
+      if (k >= 2) r.push(['‖v‖ cos θ', n(dot2(V, U) / G.norm(U), 3)]);
+      return H.lect(r);
+    }
+  };
+
+  /* ---------- helpers 3D ---------- */
+  function cara(L, E, O, a, b, c, fo) { L.poli([O, E.add(O, a), E.add(E.add(O, a), b), E.add(O, b)].map(E.p), { f: c, fo: fo === undefined ? 0.15 : fo, c: c, w: 1 }); }
+  function v3(L, E, A, B, c, w, dash) { vec(L, E.p(A), E.p(B), c, w, dash); }
+  function t3(L, E, X, t, c, dx, dy) { L.texto(E.p(X), t, { dx: dx === undefined ? 12 : dx, dy: dy === undefined ? -10 : dy, c: c }); }
+  var O3 = [0, 0, 0];
+
+  /* ---------- 12.3.2 · Propiedades del producto vectorial ---------- */
+  D['e12-3-2'] = {
+    vista: [-4.2, 4.2, -2.6, 3.8], H: 390, puntos: {},
+    deslizadores: [sl('th', 'θ (u, v)', 0, 180, 70), sl('l', 'λ', -1.5, 1.5, 1), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), th = val(P, 'th', 70) * Math.PI / 180, lam = val(P, 'l', 1);
+      var u = [3, 0, 0], v = [2.4 * Math.cos(th), 2.4 * Math.sin(th), 0];
+      if (k >= 2) u = E.mul(u, lam);
+      var c = E.mul(E.cruz(u, v), 0.3), c2 = E.mul(c, -1);
+      E.ejes(L, 3.4);
+      cara(L, E, O3, u, v, C.ambar, 0.2);
+      v3(L, E, O3, u, C.teal); v3(L, E, O3, v, C.ambar);
+      v3(L, E, O3, c, C.rojo, 3.2);
+      if (k >= 1) v3(L, E, O3, c2, C.morado, 2.6, '6 4');
+      t3(L, E, u, k >= 2 ? 'λu' : 'u', C.teal, 10, 14); t3(L, E, v, 'v', C.ambar); t3(L, E, c, 'u × v', C.rojo);
+      if (k >= 1) t3(L, E, c2, 'v × u', C.morado, 12, 14);
+      var A = E.norm(E.cruz(u, v));
+      var r = [['‖u × v‖', n(A), C.rojo], [H.EN ? 'area' : 'área', n(E.norm(u) * E.norm(v) * Math.sin(th))]];
+      if (k >= 3) r.push([H.EN ? 'collinear?' : '¿colineales?', A < 0.01 ? (H.EN ? 'yes: u × v = 0' : 'sí: u × v = 0') : 'no']);
+      return H.lect(r) + '<span class="nota">' + (H.EN ? 'Products are drawn at 0.3 of their length.' : 'Los productos se dibujan a 0,3 de su longitud.') + '</span>';
+    }
+  };
+
+  /* ---------- 12.3.3 · Producto vectorial en coordenadas ---------- */
+  D['e12-3-3'] = {
+    vista: [-4.2, 4.2, -2.6, 3.8], H: 390, puntos: {},
+    deslizadores: [sl('u2', 'u₂', -2, 2, 0.4), sl('v1', 'v₁', -2, 2, 0.6), sl('v3', 'v₃', -2, 2, 0.8), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), u = [2.8, val(P, 'u2', 0.4), 0.3], v = [val(P, 'v1', 0.6), 2.4, val(P, 'v3', 0.8)], c = E.cruz(u, v), cs = E.mul(c, 0.3);
+      E.ejes(L, 3.4);
+      if (k >= 1) { v3(L, E, O3, [1, 0, 0], C.gris, 2); v3(L, E, O3, [0, 1, 0], C.gris, 2); v3(L, E, O3, [0, 0, 1], C.gris, 2); t3(L, E, [1, 0, 0], 'i', T, 2, 16); t3(L, E, [0, 1, 0], 'j', T, -6, 14); t3(L, E, [0, 0, 1], 'k', T, -12, 0); }
+      cara(L, E, O3, u, v, C.ambar, 0.18);
+      v3(L, E, O3, u, C.teal); v3(L, E, O3, v, C.ambar);
+      if (k >= 3) v3(L, E, O3, cs, C.rojo, 3.2);
+      t3(L, E, u, 'u', C.teal, 10, 14); t3(L, E, v, 'v', C.ambar); if (k >= 3) t3(L, E, cs, 'u × v', C.rojo);
+      var r = [['u', par(u), C.teal], ['v', par(v), C.ambar]];
+      if (k >= 3) r.push(['u × v', par(c), C.rojo], ['(u × v)·u', n(E.dot(c, u))], ['(u × v)·v', n(E.dot(c, v))]);
+      return H.lect(r);
+    }
+  };
+
+  /* ---------- 12.4.2 · Producto mixto ---------- */
+  D['e12-4-2'] = {
+    vista: [-3.6, 4.6, -1.8, 4.0], H: 400, puntos: {},
+    deslizadores: [sl('h', H.EN ? 'height of u' : 'altura de u', -1.8, 2.2, 1.6), sl('s', H.EN ? 'slant of u' : 'inclinación de u', -1.5, 1.5, 0.6), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), v = [2.4, 0, 0], w = [0.6, 2.0, 0], u = [val(P, 's', 0.6), 0.5, val(P, 'h', 1.6)];
+      var nn = E.cruz(v, w), mx = E.dot(u, nn), A = E.norm(nn), h = mx / A;
+      E.ejes(L, 3.2);
+      cara(L, E, O3, v, w, C.ambar, 0.25);
+      if (k >= 2) { cara(L, E, u, v, w, C.ambar, 0.08); cara(L, E, O3, v, u, C.teal, 0.08); cara(L, E, w, v, u, C.teal, 0.05); cara(L, E, O3, w, u, C.morado, 0.06); }
+      if (k >= 1) { var nh = E.mul(nn, 1 / A); v3(L, E, O3, E.mul(nh, 1.4), C.rojo, 2.6); t3(L, E, E.mul(nh, 1.4), 'v × w', C.rojo, -26, -8); L.seg(E.p(u), E.p([u[0], u[1], 0]), { c: C.gris, w: 1.4, dash: '4 4' }); L.seg(E.p([0, 0, 0]), E.p([0, 0, h]), { c: C.rojo, w: 5, op: 0.35 }); }
+      v3(L, E, O3, v, C.teal); v3(L, E, O3, w, C.morado); v3(L, E, O3, u, T, 3.2);
+      t3(L, E, v, 'v', C.teal, 10, 14); t3(L, E, w, 'w', C.morado); t3(L, E, u, 'u', T);
+      var r = [['u·(v × w)', '<b>' + n(mx) + '</b>']];
+      if (k >= 1) r.push([H.EN ? 'base' : 'base', n(A)], ['h', n(Math.abs(h))]);
+      if (k >= 2) r.push([H.EN ? 'volume' : 'volumen', n(A * Math.abs(h))]);
+      if (k >= 3) r.push(['v·(w × u)', n(E.dot(v, E.cruz(w, u)))], [H.EN ? 'right-handed?' : '¿terna derecha?', mx > 0.005 ? (H.EN ? 'yes' : 'sí') : (mx < -0.005 ? 'no' : '—')]);
+      return H.lect(r);
+    }
+  };
+
+  /* ---------- 12.4.4 · Triple producto vectorial ---------- */
+  D['e12-4-4'] = {
+    vista: [-4.2, 4.2, -2.6, 3.8], H: 390, puntos: {},
+    deslizadores: [sl('a', 'u₁', -2, 2, 0.4), sl('b', 'u₃', -2, 2, 1.4), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), v = [2.8, 0, 0], w = [0.8, 2.4, 0], u = [val(P, 'a', 0.4), 1.2, val(P, 'b', 1.4)];
+      var vw = E.cruz(v, w), lhs = E.cruz(u, vw), rhs = E.sub(E.mul(v, E.dot(u, w)), E.mul(w, E.dot(u, v))), s = 0.16;
+      E.ejes(L, 3.4);
+      cara(L, E, O3, v, w, C.ambar, 0.18);
+      v3(L, E, O3, v, C.teal); v3(L, E, O3, w, C.morado); v3(L, E, O3, u, T, 2.6);
+      if (k >= 1) v3(L, E, O3, E.mul(vw, s), C.gris, 2.2, '6 4');
+      if (k >= 1) v3(L, E, O3, E.mul(lhs, s), C.rojo, 3.4);
+      if (k >= 2) { var a1 = E.mul(v, E.dot(u, w) * s); v3(L, E, O3, a1, C.teal, 1.8, '4 3'); v3(L, E, a1, E.mul(rhs, s), C.morado, 1.8, '4 3'); }
+      t3(L, E, v, 'v', C.teal, 10, 14); t3(L, E, w, 'w', C.morado); t3(L, E, u, 'u', T); if (k >= 1) t3(L, E, E.mul(lhs, s), 'u × (v × w)', C.rojo, 10, 14);
+      var r = [];
+      if (k >= 1) r.push(['u × (v × w)', par(lhs), C.rojo]);
+      if (k >= 2) r.push(['(u·w)v − (u·v)w', par(rhs)]);
+      if (!r.length) r.push(['u', par(u)]);
+      return H.lect(r) + (k >= 1 ? '<span class="nota">' + (H.EN ? 'u × (v × w) lies in the plane of v and w.' : 'u × (v × w) está en el plano de v y w.') + '</span>' : '');
+    }
+  };
+
+  /* ---------- 12.5.1 · Ecuación vectorial del plano ---------- */
+  D['e12-5-1'] = {
+    vista: [-3.6, 4.8, -1.8, 4.2], H: 400, puntos: {},
+    deslizadores: [sl('s', 's', -1, 1.6, 0.8), sl('t', 't', -1, 1.6, 0.6), sl('z', H.EN ? 'P off the plane' : 'P fuera del plano', -1, 1, 0), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), P0 = [0.4, 0.3, 0.8], u = [1.8, 0.2, 0.2], v = [0.2, 1.6, 0.5], nn = E.cruz(u, v), nh = E.mul(nn, 1 / E.norm(nn));
+      var s = val(P, 's', 0.8), t = val(P, 't', 0.6), z = val(P, 'z', 0), X = E.add(E.add(E.add(P0, E.mul(u, s)), E.mul(v, t)), E.mul(nh, z));
+      E.ejes(L, 3);
+      L.poli([E.add(E.add(P0, E.mul(u, -1)), E.mul(v, -1)), E.add(E.add(P0, E.mul(u, 1.8)), E.mul(v, -1)), E.add(E.add(P0, E.mul(u, 1.8)), E.mul(v, 1.8)), E.add(E.add(P0, E.mul(u, -1)), E.mul(v, 1.8))].map(E.p), { f: C.teal, fo: 0.12, c: C.teal, w: 1 });
+      v3(L, E, P0, E.add(P0, u), C.teal); v3(L, E, P0, E.add(P0, v), C.ambar);
+      if (k >= 1) { var A1 = E.add(P0, E.mul(u, s)); v3(L, E, P0, A1, C.teal, 1.8, '4 3'); v3(L, E, A1, E.add(A1, E.mul(v, t)), C.ambar, 1.8, '4 3'); }
+      v3(L, E, P0, X, T, 2.4);
+      if (k >= 2) { v3(L, E, P0, E.add(P0, E.mul(nh, 1.4)), C.rojo, 3); t3(L, E, E.add(P0, E.mul(nh, 1.4)), 'n = u × v', C.rojo, -30, -8); }
+      L.punto(E.p(P0)); t3(L, E, P0, 'P₀', T, -16, 14); L.punto(E.p(X), { c: Math.abs(z) < 0.05 ? C.rojo : T, r: 5 }); t3(L, E, X, 'P', T);
+      t3(L, E, E.add(P0, u), 'u', C.teal, 8, 14); t3(L, E, E.add(P0, v), 'v', C.ambar);
+      var r = [['P₀P', par(E.sub(X, P0))]];
+      if (k >= 2) r.push(['n·P₀P', '<b>' + n(E.dot(nn, E.sub(X, P0))) + '</b>', C.rojo]);
+      return H.lect(r) + '<span class="nota">' + (H.EN ? 'Move P off the plane: n·P₀P stops being 0.' : 'Saque P del plano: n·P₀P deja de ser 0.') + '</span>';
+    }
+  };
+
+  /* ---------- 12.5.2 · Distancias con vectores ---------- */
+  D['e12-5-2'] = {
+    vista: [-3.6, 4.8, -1.8, 4.2], H: 400, puntos: {},
+    deslizadores: [sl('h', H.EN ? 'height of P' : 'altura de P', 0.2, 2.6, 1.6), sl('t', H.EN ? 'P along the line' : 'P a lo largo', -1, 2, 0.8), giro],
+    dibuja: function (L, P, G, k) {
+      var E = esp(P), P0 = [-0.4, 0.2, 0.2], u = [1.6, 0.6, 0], X = [-0.4 + val(P, 't', 0.8) * 1.4, 1.6, val(P, 'h', 1.6)];
+      var w = E.sub(X, P0), cr = E.cruz(w, u), d = E.norm(cr) / E.norm(u), Hh = E.add(P0, E.mul(u, E.dot(w, u) / E.dot(u, u)));
+      E.ejes(L, 3);
+      L.seg(E.p(E.add(P0, E.mul(u, -1.2))), E.p(E.add(P0, E.mul(u, 2.6))), { c: T, w: 2 });
+      if (k >= 1) cara(L, E, P0, u, w, C.ambar, 0.18);
+      v3(L, E, P0, E.add(P0, u), C.teal); v3(L, E, P0, X, C.morado, 2.4);
+      if (k >= 2) { L.seg(E.p(X), E.p(Hh), { c: C.rojo, w: 3 }); L.punto(E.p(Hh), { c: C.rojo }); t3(L, E, Hh, 'H', C.rojo, 4, 18); }
+      L.punto(E.p(P0)); t3(L, E, P0, 'P₀', T, -16, 14); L.punto(E.p(X), { r: 5 }); t3(L, E, X, 'P', T); t3(L, E, E.add(P0, u), 'u', C.teal, 8, 16);
+      var r = [];
+      if (k >= 1) r.push(['‖P₀P × u‖', n(E.norm(cr)), C.ambar], ['‖u‖', n(E.norm(u))]);
+      r.push(['‖P₀P × u‖ / ‖u‖', n(d), C.rojo]);
+      if (k >= 2) r.push(['PH', n(E.norm(E.sub(X, Hh))), C.rojo]);
+      return H.lect(r);
+    }
+  };
+})();
