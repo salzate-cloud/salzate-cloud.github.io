@@ -1865,3 +1865,475 @@
     }
   };
 })();
+
+/* Demostraciones interactivas · Capítulo 7 (la circunferencia) */
+(function () {
+  'use strict';
+  if (!window.GBdemos) return;
+  var D = window.GBdemos.D, H = window.GBdemos.H, C = H.C, G = window.GBgeo.G;
+  var T = '#1d2420', deg = Math.PI / 180;
+  function an(L, A, V, B, c, txt, r) { L.angulo(A, V, B, { c: c, txt: txt, r: r || 22 }); }
+  function v(x, d) { return H.v(x, d === undefined ? 2 : d); }
+  function area(ps) { var s = 0; for (var i = 0; i < ps.length; i++) { var p = ps[i], q = ps[(i + 1) % ps.length]; s += p[0] * q[1] - p[1] * q[0]; } return Math.abs(s) / 2; }
+  var O = [0, 0], R = 2.2, VC = [-4.6, 4.6, -2.8, 2.8];
+  function circ(L, o) { L.circ(O, R, { c: T, w: 2, f: C.verde, fo: (o && o.fo) || 0.04 }); L.punto(O, { r: 3.5 }); L.texto(O, 'O', { dx: (o && o.dx) || 10, dy: (o && o.dy) || 12 }); }
+  function enC(p) { return H.sobreRayo(O, p, R); }
+  var ajC = function (k, p) { return enC(p); };
+  function etq(L, X, t, c) { var d = G.mul(X, 1 / (G.norm(X) || 1)); L.texto(G.add(X, G.mul(d, 0.32)), t, { c: c }); }
+  // arco de O, de ángulo a1 a a2 (grados, sentido antihorario), resaltado
+  function arco(L, a1, a2, c, w, r) {
+    r = r || R; var ps = [], n = 40, d = a2 - a1; while (d < 0) d += 360;
+    for (var i = 0; i <= n; i++) { var t = (a1 + d * i / n) * deg; ps.push(L.X([r * Math.cos(t), r * Math.sin(t)]).join(',')); }
+    L.put('<polyline points="' + ps.join(' ') + '" fill="none" stroke="' + c + '" stroke-width="' + (w || 5) + '" stroke-linecap="round" opacity="0.85"/>');
+  }
+  function ang(X) { var a = Math.atan2(X[1], X[0]) / deg; return a < 0 ? a + 360 : a; }
+  // medida del arco de X a Y que no contiene a Z
+  function arcoSin(X, Y, Z) { var a = ang(X), b = ang(Y), z = ang(Z), d = (b - a + 360) % 360, dz = (z - a + 360) % 360; return dz < d ? [b, a, 360 - d] : [a, b, d]; }
+
+  /* ---------- 7.2.1 · Una recta y una circunferencia ---------- */
+  D['e7-2-1'] = {
+    vista: VC, H: 360,
+    puntos: { P: [-3.6, -1.2], Q: [3.8, 0.9] },
+    dibuja: function (L, P, G, k) {
+      circ(L);
+      var Hh = H.pie(O, P.P, P.Q), d = G.norm(Hh), u = G.mul(G.sub(P.Q, P.P), 1 / G.dist(P.P, P.Q));
+      L.recta(P.P, P.Q, { c: C.teal, w: 2.2 });
+      var pts = d < R ? [G.add(Hh, G.mul(u, -Math.sqrt(R * R - d * d))), G.add(Hh, G.mul(u, Math.sqrt(R * R - d * d)))] : (Math.abs(d - R) < 1e-6 ? [Hh] : []);
+      pts.forEach(function (X, i) { L.punto(X, { c: C.teal, r: 5 }); L.texto(X, ['A', 'B'][i], { dx: 12, dy: -10, c: C.teal }); });
+      if (k >= 1 && pts.length === 2) { // un supuesto tercer punto C
+        var X3 = G.add(pts[1], G.mul(u, 1.2)); L.punto(X3, { c: C.rojo, r: 5 }); L.texto(X3, 'C?', { dx: 12, dy: -10, c: C.rojo });
+        var M1 = G.mid(pts[0], pts[1]), M2 = G.mid(pts[1], X3), n = [-u[1], u[0]];
+        L.recta(M1, G.add(M1, n), { c: C.ambar, w: 1.6, dash: '6 4' });
+        if (k >= 2) L.recta(M2, G.add(M2, n), { c: C.rojo, w: 1.6, dash: '6 4' });
+      }
+      return H.lect([[H.EN ? 'common points' : 'puntos comunes', '<b>' + pts.length + '</b>'], ['d(O, ℓ)', v(d)], ['r', v(R)]]);
+    }
+  };
+
+  /* ---------- 7.2.2 · Posición de una recta ---------- */
+  D['e7-2-2'] = {
+    H: 380,
+    puntos: { P: [-3.6, 1.0], Q: [3.8, 1.6] }, vista: [-4.9, 4.9, -3.3, 3.3],
+    dibuja: function (L, P, G, k) {
+      circ(L);
+      var Hh = H.pie(O, P.P, P.Q), d = G.norm(Hh), u = G.mul(G.sub(P.Q, P.P), 1 / G.dist(P.P, P.Q));
+      var caso = Math.abs(d - R) < 0.05 ? 1 : (d < R ? 2 : 0);
+      if (P._kk !== k) { P._kk = k; var meta = [null, R + 0.5, R, R - 0.9][k]; if (meta !== null && meta !== undefined) { var n = d > 1e-6 ? G.mul(Hh, 1 / d) : [0, 1]; var sh = G.mul(n, meta - d); P.P = G.add(P.P, sh); P.Q = G.add(P.Q, sh); Hh = G.add(Hh, sh); d = meta; caso = Math.abs(d - R) < 0.05 ? 1 : (d < R ? 2 : 0); } }
+      L.recta(P.P, P.Q, { c: [C.gris, C.ambar, C.teal][caso], w: 2.4 });
+      L.seg(O, Hh, { c: C.morado, w: 2.2, dash: '6 4' }); L.recto(O, Hh, P.Q, { r: 9 }); L.punto(Hh, { c: C.morado }); L.texto(Hh, 'H', { dx: 12, dy: -10, c: C.morado });
+      if (caso === 2) { var s = Math.sqrt(R * R - d * d); [-1, 1].forEach(function (g) { var X = G.add(Hh, G.mul(u, g * s)); L.punto(X, { c: C.teal, r: 5 }); L.seg(O, X, { c: C.teal, w: 1.4 }); }); }
+      if (caso === 1) L.punto(Hh, { c: C.ambar, r: 6 });
+      var nomc = [H.EN ? 'exterior (d > r)' : 'exterior (d > r)', H.EN ? 'tangent (d = r)' : 'tangente (d = r)', H.EN ? 'secant (d < r)' : 'secante (d < r)'][caso];
+      return H.lect([['d', v(d)], ['r', v(R)], [H.EN ? 'position' : 'posición', '<b>' + nomc + '</b>']]) + (k >= 1 ? '<span class="nota">' + (H.EN ? 'Each step places the line in its case; then you can drag it.' : 'Cada paso coloca la recta en su caso; luego puede arrastrarla.') + '</span>' : '');
+    }
+  };
+
+  /* ---------- 7.2.3 · Recta tangente ---------- */
+  D['e7-2-3'] = {
+    vista: VC, H: 360,
+    puntos: { T: [1.2, 1.84], X: [3.8, -0.4] },
+    ajusta: function (k, p) { if (k === 'T') return enC(p); return p; },
+    dibuja: function (L, P, G, k) {
+      P.T = enC(P.T); circ(L);
+      var T0 = P.T, X = P.X, perp = [-T0[1], T0[0]];
+      if (P._kk !== k) { P._kk = k; if (k === 1) { X = G.add(T0, G.mul(perp, 1.4)); P.X = X; } else if (k === 2) { X = H.rot(G.add(T0, G.mul(perp, 1.4)), T0, -0.45); P.X = X; } }
+      var Hh = H.pie(O, T0, X), d = G.norm(Hh);
+      L.seg(O, T0, { c: C.morado, w: 2.4 });
+      var tang = d > R - 0.03;
+      L.recta(T0, X, { c: tang ? C.ambar : C.teal, w: 2.4 });
+      if (tang) L.recto(O, T0, X, { r: 10 }); else { L.seg(O, Hh, { c: C.gris, w: 1.6, dash: '5 4' }); L.recto(O, Hh, X, { r: 8 }); L.punto(Hh); L.texto(Hh, 'H', { dx: 10, dy: -8 }); }
+      L.punto(T0, { r: 5 }); etq(L, T0, 'T');
+      return H.lect([['∠(OT, ℓ)', v(G.angEn(O, T0, Math.abs(G.cross(G.sub(X, T0), G.sub(O, T0))) > 1e-9 ? X : G.add(T0, perp)), 1) + '°'], ['d(O, ℓ)', v(d)], [H.EN ? 'line' : 'recta', '<b>' + (tang ? (H.EN ? 'tangent' : 'tangente') : (H.EN ? 'secant' : 'secante')) + '</b>']]);
+    }
+  };
+
+  /* ---------- 7.2.4 · Segmentos tangentes ---------- */
+  D['e7-2-4'] = {
+    vista: [-3.2, 6.8, -3.0, 3.0], H: 360,
+    puntos: { P: [5.2, 0.8] },
+    valido: function (P, G) { return G.norm(P.P) > R + 0.4; },
+    dibuja: function (L, P, G, k) {
+      circ(L);
+      var p = P.P, dd = G.norm(p), t = Math.sqrt(dd * dd - R * R), a = Math.acos(R / dd), b = Math.atan2(p[1], p[0]);
+      var T1 = [R * Math.cos(b + a), R * Math.sin(b + a)], T2 = [R * Math.cos(b - a), R * Math.sin(b - a)];
+      if (k >= 2) { L.poli([O, T1, p], { f: C.teal, fo: 0.2 }); L.poli([O, T2, p], { f: C.ambar, fo: 0.2 }); }
+      L.seg(p, T1, { c: C.teal, w: 2.6 }); L.seg(p, T2, { c: C.ambar, w: 2.6 });
+      if (k >= 1) { L.seg(O, T1, { c: C.morado, w: 2 }); L.seg(O, T2, { c: C.morado, w: 2 }); L.recto(O, T1, p, { r: 9 }); L.recto(O, T2, p, { r: 9 }); }
+      if (k >= 2) L.seg(O, p, { c: C.gris, w: 1.6, dash: '6 4' });
+      if (k >= 3) { H.tic(L, p, T1, 1, C.rojo); H.tic(L, p, T2, 1, C.rojo); an(L, T1, p, O, C.rojo, '', 30); an(L, O, p, T2, C.rojo, '', 36); }
+      L.punto(T1); L.punto(T2); etq(L, T1, 'T₁'); etq(L, T2, 'T₂'); L.texto(p, 'P', { dx: 12 });
+      return H.lect([['PT₁', v(t), C.teal], ['PT₂', v(t), C.ambar], ['√(OP² − r²)', v(t)]]);
+    }
+  };
+
+  /* ---------- 7.3.1 · Tres puntos determinan una circunferencia ---------- */
+  function circun(a, b, c) {
+    var d = 2 * (a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1]));
+    var ux = ((a[0] * a[0] + a[1] * a[1]) * (b[1] - c[1]) + (b[0] * b[0] + b[1] * b[1]) * (c[1] - a[1]) + (c[0] * c[0] + c[1] * c[1]) * (a[1] - b[1])) / d;
+    var uy = ((a[0] * a[0] + a[1] * a[1]) * (c[0] - b[0]) + (b[0] * b[0] + b[1] * b[1]) * (a[0] - c[0]) + (c[0] * c[0] + c[1] * c[1]) * (b[0] - a[0])) / d;
+    return [ux, uy];
+  }
+  D['e7-3-1'] = {
+    vista: [-1.4, 9.8, -3.2, 6.0], H: 440,
+    puntos: { A: [1.2, 0.6], B: [7.0, 0.8], C: [3.0, 4.2] },
+    valido: function (P) { return H.nd(P.A, P.B, P.C); },
+    dibuja: function (L, P, G, k) {
+      var A = P.A, B = P.B, Cc = P.C, Oc = circun(A, B, Cc), Rr = G.dist(Oc, A);
+      function med(X, Y, c) { var M = G.mid(X, Y), d = G.sub(Y, X); L.recta(M, G.add(M, [-d[1], d[0]]), { c: c, w: 1.6, dash: '6 4' }); L.recto(Y, M, G.add(M, [-d[1], d[0]]), { r: 8 }); H.tic(L, X, M, 1, c); H.tic(L, M, Y, 1, c); }
+      if (k >= 4) L.circ(Oc, Rr, { c: C.teal, w: 2, f: C.teal, fo: 0.05 });
+      H.tri(L, A, B, Cc, C.verde, 0.07);
+      if (k >= 1) med(A, B, C.ambar);
+      if (k >= 1) med(B, Cc, C.morado);
+      if (k >= 3) med(A, Cc, C.rojo);
+      if (k >= 2) { L.punto(Oc, { c: C.rojo, r: 5 }); L.texto(Oc, 'O', { dx: 12, dy: -10, c: C.rojo }); L.seg(Oc, A, { c: C.teal, w: 1.6 }); L.seg(Oc, B, { c: C.teal, w: 1.6 }); L.seg(Oc, Cc, { c: C.teal, w: 1.6 }); }
+      var cen = H.bar([A, B, Cc]); H.nom(L, A, 'A', cen); H.nom(L, B, 'B', cen); H.nom(L, Cc, 'C', cen);
+      return H.lect([['OA', v(G.dist(Oc, A))], ['OB', v(G.dist(Oc, B))], ['OC', v(G.dist(Oc, Cc))]]);
+    }
+  };
+
+  /* ---------- 7.3.3 · Incentro ---------- */
+  function incentro(A, B, Cc) { var a = G.dist(B, Cc), b = G.dist(A, Cc), c = G.dist(A, B), s = a + b + c; return [(a * A[0] + b * B[0] + c * Cc[0]) / s, (a * A[1] + b * B[1] + c * Cc[1]) / s]; }
+  function bis(L, X, Y, Z, c) { var u = G.mul(G.sub(Y, X), 1 / G.dist(X, Y)), w = G.mul(G.sub(Z, X), 1 / G.dist(X, Z)); L.recta(X, G.add(X, G.add(u, w)), { c: c, w: 1.5, dash: '6 4' }); }
+  D['e7-3-3'] = {
+    vista: [-0.6, 9.4, -0.6, 5.4],
+    puntos: { A: [3.0, 4.8], B: [0.4, 0.4], C: [8.4, 0.6] },
+    valido: function (P) { return H.nd(P.A, P.B, P.C); },
+    dibuja: function (L, P, G, k) {
+      var A = P.A, B = P.B, Cc = P.C, I = incentro(A, B, Cc);
+      var F = [H.pie(I, B, Cc), H.pie(I, A, Cc), H.pie(I, A, B)], r = G.dist(I, F[0]);
+      if (k >= 4) L.circ(I, r, { c: C.teal, w: 2, f: C.teal, fo: 0.08 });
+      H.tri(L, A, B, Cc, C.verde, 0.06);
+      if (k >= 1) { bis(L, A, B, Cc, C.ambar); bis(L, B, A, Cc, C.morado); }
+      if (k >= 3) bis(L, Cc, A, B, C.rojo);
+      if (k >= 2) { F.forEach(function (X) { L.seg(I, X, { c: C.teal, w: 2 }); L.punto(X, { r: 3.5 }); }); L.recto(I, F[0], Cc, { r: 8 }); L.recto(I, F[1], Cc, { r: 8 }); L.recto(I, F[2], B, { r: 8 }); }
+      if (k >= 1) { L.punto(I, { c: C.rojo, r: 5 }); L.texto(I, 'I', { dx: 12, dy: -8, c: C.rojo }); }
+      var cen = H.bar([A, B, Cc]); H.nom(L, A, 'A', cen); H.nom(L, B, 'B', cen); H.nom(L, Cc, 'C', cen);
+      return H.lect([['d(I, BC)', v(G.dist(I, F[0]))], ['d(I, CA)', v(G.dist(I, F[1]))], ['d(I, AB)', v(G.dist(I, F[2]))]]);
+    }
+  };
+
+  /* ---------- 7.3.4 · Área = r·s ---------- */
+  D['e7-3-4'] = {
+    vista: [-0.6, 9.4, -0.6, 5.4],
+    puntos: { A: [3.0, 4.8], B: [0.4, 0.4], C: [8.4, 0.6] },
+    valido: function (P) { return H.nd(P.A, P.B, P.C); },
+    dibuja: function (L, P, G, k) {
+      var A = P.A, B = P.B, Cc = P.C, I = incentro(A, B, Cc), r = G.dist(I, H.pie(I, B, Cc));
+      [[B, Cc, C.teal], [Cc, A, C.ambar], [A, B, C.morado]].forEach(function (t) { L.poli([I, t[0], t[1]], { f: t[2], fo: k >= 1 ? 0.25 : 0.08, c: '#fff', w: 1 }); var F = H.pie(I, t[0], t[1]); if (k >= 1) { L.seg(I, F, { c: t[2], w: 2 }); L.recto(I, F, t[1], { r: 7 }); } });
+      L.circ(I, r, { c: C.gris, w: 1.2, dash: '5 4' });
+      H.tri(L, A, B, Cc, 'none', 0); L.punto(I, { c: C.rojo, r: 4.5 }); L.texto(I, 'I', { dx: 10, dy: -8, c: C.rojo });
+      var cen = H.bar([A, B, Cc]); H.nom(L, A, 'A', cen); H.nom(L, B, 'B', cen); H.nom(L, Cc, 'C', cen);
+      var a = G.dist(B, Cc), b = G.dist(A, Cc), c = G.dist(A, B), s = (a + b + c) / 2;
+      return H.lect([['r', v(r)], ['s', v(s)], ['r·s', v(r * s)], [H.EN ? 'area' : 'área', v(area([A, B, Cc]))]]);
+    }
+  };
+
+  /* ---------- 7.4.3 · Arcos, cuerdas y ángulos centrales ---------- */
+  D['e7-4-3'] = {
+    vista: VC, H: 360,
+    puntos: { A: [2.2 * Math.cos(200 * deg), 2.2 * Math.sin(200 * deg)], B: [2.2 * Math.cos(260 * deg), 2.2 * Math.sin(260 * deg)], C: [2.2 * Math.cos(20 * deg), 2.2 * Math.sin(20 * deg)] },
+    ajusta: ajC,
+    dibuja: function (L, P, G, k) {
+      var A = enC(P.A), B = enC(P.B), Cc = enC(P.C); P.A = A; P.B = B; P.C = Cc;
+      var t = ang(B) - ang(A); while (t < 0) t += 360; if (t > 180) t = 180;
+      var Dd = [R * Math.cos((ang(Cc) + t) * deg), R * Math.sin((ang(Cc) + t) * deg)];
+      circ(L);
+      if (k >= 1) { arco(L, ang(A), ang(B), C.teal); arco(L, ang(Cc), ang(Cc) + t, C.teal); }
+      if (k >= 2) { L.poli([O, A, B], { f: C.ambar, fo: 0.2 }); L.poli([O, Cc, Dd], { f: C.ambar, fo: 0.2 }); }
+      L.seg(O, A, { c: C.morado, w: 1.8 }); L.seg(O, B, { c: C.morado, w: 1.8 }); L.seg(O, Cc, { c: C.morado, w: 1.8 }); L.seg(O, Dd, { c: C.morado, w: 1.8 });
+      an(L, A, O, B, C.verde, '', 26); an(L, Cc, O, Dd, C.verde, '', 26);
+      L.seg(A, B, { c: C.rojo, w: 2.6 }); L.seg(Cc, Dd, { c: C.rojo, w: 2.6 });
+      if (k >= 2) { H.tic(L, A, B, 1, C.rojo); H.tic(L, Cc, Dd, 1, C.rojo); }
+      L.punto(Dd); [[A, 'A'], [B, 'B'], [Cc, 'C'], [Dd, 'D']].forEach(function (z) { etq(L, z[0], z[1]); });
+      return H.lect([['∠AOB = ∠COD', v(t, 1) + '°'], ['AB', v(G.dist(A, B))], ['CD', v(G.dist(Cc, Dd))]]) + '<span class="nota">' + (H.EN ? 'D is placed so that ∠COD = ∠AOB.' : 'D se coloca de modo que ∠COD = ∠AOB.') + '</span>';
+    }
+  };
+
+  /* ---------- 7.4.4 · Radio perpendicular a una cuerda ---------- */
+  D['e7-4-4'] = {
+    vista: VC, H: 360,
+    puntos: { A: [2.2 * Math.cos(200 * deg), 2.2 * Math.sin(200 * deg)], B: [2.2 * Math.cos(320 * deg), 2.2 * Math.sin(320 * deg)] },
+    ajusta: ajC,
+    dibuja: function (L, P, G, k) {
+      var A = enC(P.A), B = enC(P.B); P.A = A; P.B = B;
+      var M = G.mid(A, B), Cc = G.norm(M) > 1e-6 ? enC(M) : enC([-(B[1] - A[1]), B[0] - A[0]]);
+      var up = G.mul(Cc, -1 / R); circ(L, { dx: up[0] * 14 || 10, dy: -up[1] * 14 || -12 });
+      if (k >= 1) L.poli([O, A, B], { f: C.ambar, fo: 0.18 });
+      L.seg(A, B, { c: C.teal, w: 2.6 }); L.seg(O, Cc, { c: C.morado, w: 2.4 }); L.recto(O, M, B, { r: 9 });
+      L.seg(O, A, { c: C.gris, w: 1.4 }); L.seg(O, B, { c: C.gris, w: 1.4 });
+      if (k >= 2) { H.tic(L, A, M, 1, C.rojo); H.tic(L, M, B, 1, C.rojo); an(L, A, O, Cc, C.rojo, '', 24); an(L, Cc, O, B, C.rojo, '', 30); }
+      if (k >= 3) { arco(L, ang(A), ang(Cc), C.teal, 4); arco(L, ang(Cc), ang(B), C.ambar, 4); }
+      L.punto(M); L.texto(M, 'M', { dx: 10, dy: 12 }); [[A, 'A'], [B, 'B'], [Cc, 'C']].forEach(function (z) { L.punto(z[0]); etq(L, z[0], z[1]); });
+      return H.lect([['AM', v(G.dist(A, M))], ['MB', v(G.dist(M, B))], ['∠AOC', v(G.angEn(A, O, Cc), 1) + '°'], ['∠COB', v(G.angEn(Cc, O, B), 1) + '°']]);
+    }
+  };
+
+  /* ---------- 7.4.5 · Cuerdas y distancia al centro ---------- */
+  D['e7-4-5'] = {
+    vista: VC, H: 360,
+    puntos: { M: [0.6, -1.0], N: [-1.4, 0.9] },
+    valido: function (P, G) { return G.norm(P.M) < R - 0.1 && G.norm(P.N) < R - 0.1 && G.norm(P.M) > 0.05 && G.norm(P.N) > 0.05; },
+    dibuja: function (L, P, G, k) {
+      circ(L);
+      [[P.M, C.teal], [P.N, C.ambar]].forEach(function (z) {
+        var M = z[0], d = G.norm(M), u = [-M[1] / d, M[0] / d], h = Math.sqrt(R * R - d * d);
+        var A = G.add(M, G.mul(u, h)), B = G.add(M, G.mul(u, -h));
+        L.seg(A, B, { c: z[1], w: 3 }); L.seg(O, M, { c: z[1], w: 1.8, dash: '5 4' }); L.recto(O, M, A, { r: 8 });
+        if (k >= 1) { L.seg(O, A, { c: C.gris, w: 1.4 }); L.poli([O, M, A], { f: z[1], fo: 0.18 }); }
+      });
+      var d1 = G.norm(P.M), d2 = G.norm(P.N);
+      return H.lect([[H.EN ? 'teal chord' : 'cuerda verde', v(2 * Math.sqrt(R * R - d1 * d1)), C.teal], ['d₁', v(d1), C.teal], [H.EN ? 'amber chord' : 'cuerda ámbar', v(2 * Math.sqrt(R * R - d2 * d2)), C.ambar], ['d₂', v(d2), C.ambar]]) +
+        '<span class="nota">' + (H.EN ? 'Drag the midpoints of the chords.' : 'Arrastre los puntos medios de las cuerdas.') + '</span>';
+    }
+  };
+
+  /* ---------- 7.5.2 · Ángulo inscrito ---------- */
+  D['e7-5-2'] = {
+    vista: VC, H: 380,
+    puntos: { A: [2.2 * Math.cos(200 * deg), 2.2 * Math.sin(200 * deg)], C: [2.2 * Math.cos(330 * deg), 2.2 * Math.sin(330 * deg)], B: [2.2 * Math.cos(95 * deg), 2.2 * Math.sin(95 * deg)] },
+    ajusta: ajC,
+    dibuja: function (L, P, G, k) {
+      var A = enC(P.A), B = enC(P.B), Cc = enC(P.C); P.A = A; P.B = B; P.C = Cc;
+      var arc = arcoSin(A, Cc, B);
+      circ(L);
+      arco(L, arc[0], arc[1], C.teal, 5);
+      L.seg(B, A, { c: T, w: 2.4 }); L.seg(B, Cc, { c: T, w: 2.4 });
+      an(L, A, B, Cc, C.ambar, '', 28);
+      L.seg(O, A, { c: C.morado, w: 1.6 }); L.seg(O, Cc, { c: C.morado, w: 1.6 }); an(L, A, O, Cc, C.morado, '', 22);
+      var Dd = G.mul(B, -1);
+      var cx = G.cross(G.sub(A, B), G.sub(O, B)), cy = G.cross(G.sub(O, B), G.sub(Cc, B)), s1 = G.cross(G.sub(A, B), G.sub(Cc, B));
+      var dentro = cx * s1 > 0 && cy * s1 > 0, enLado = Math.abs(cx) < 0.05 || Math.abs(cy) < 0.05;
+      if (k >= 1) { L.seg(B, Dd, { c: C.gris, w: 1.6, dash: '6 4' }); L.punto(Dd); etq(L, Dd, 'D'); }
+      if (k === 1) { L.poli([O, A, B], { f: C.ambar, fo: 0.18 }); }
+      if (k >= 2) { var a1 = arcoSin(A, Dd, B), a2 = arcoSin(Dd, Cc, B); arco(L, a1[0], a1[1], C.ambar, 3, R - 0.16); arco(L, a2[0], a2[1], C.morado, 3, R - 0.28); L.seg(B, Dd, { c: C.gris, w: 1.6, dash: '6 4' }); }
+      [[A, 'A'], [B, 'B'], [Cc, 'C']].forEach(function (z) { etq(L, z[0], z[1]); });
+      var caso = enLado ? 1 : (dentro ? 2 : 3);
+      return H.lect([['∠ABC', v(G.angEn(A, B, Cc), 1) + '°', C.ambar], ['arco AC', v(arc[2], 1) + '°', C.teal], ['arco / 2', v(arc[2] / 2, 1) + '°'], [H.EN ? 'case' : 'caso', '<b>' + caso + '</b>']]);
+    }
+  };
+
+  /* ---------- 7.5.3 · Corolarios del ángulo inscrito ---------- */
+  D['e7-5-3'] = {
+    vista: VC, H: 380,
+    puntos: { A: [-2.2, 0], C: [2.2, 0], B: [2.2 * Math.cos(110 * deg), 2.2 * Math.sin(110 * deg)], B2: [2.2 * Math.cos(55 * deg), 2.2 * Math.sin(55 * deg)] },
+    ajusta: ajC,
+    dibuja: function (L, P, G, k) {
+      var A = enC(P.A), Cc = enC(P.C), B = enC(P.B), B2 = enC(P.B2); P.A = A; P.C = Cc; P.B = B; P.B2 = B2;
+      if (k >= 2) { Cc = G.mul(A, -1); P.C = Cc; }
+      this.ocultos = k >= 2 ? ['C', 'B2'] : [];
+      circ(L);
+      var arc = arcoSin(A, Cc, B); arco(L, arc[0], arc[1], C.teal, 5);
+      L.seg(B, A, { c: T, w: 2.2 }); L.seg(B, Cc, { c: T, w: 2.2 }); an(L, A, B, Cc, C.ambar, '', 26);
+      if (k === 1 || k === 0) { L.seg(B2, A, { c: C.ambar, w: 2.2 }); L.seg(B2, Cc, { c: C.ambar, w: 2.2 }); an(L, A, B2, Cc, C.ambar, '', 26); etq(L, B2, 'B′'); }
+      if (k >= 2) { L.seg(A, Cc, { c: C.morado, w: 2 }); L.recto(A, B, Cc, { r: 11, c: C.rojo }); }
+      if (k >= 3) { L.seg(O, B, { c: C.rojo, w: 2, dash: '5 4' }); H.tic(L, O, A, 1, C.rojo); H.tic(L, O, Cc, 1, C.rojo); H.tic(L, O, B, 1, C.rojo); }
+      [[A, 'A'], [B, 'B'], [Cc, 'C']].forEach(function (z) { etq(L, z[0], z[1]); });
+      return H.lect([['∠ABC', v(G.angEn(A, B, Cc), 1) + '°'], ["∠AB′C", v(G.angEn(A, B2, Cc), 1) + '°'], ['arco AC', v(arc[2], 1) + '°', C.teal]]);
+    }
+  };
+
+  /* ---------- 7.5.5 · Ángulo semi-inscrito ---------- */
+  D['e7-5-5'] = {
+    vista: VC, H: 380,
+    puntos: { A: [2.2 * Math.cos(10 * deg), 2.2 * Math.sin(10 * deg)] },
+    ajusta: ajC,
+    dibuja: function (L, P, G, k) {
+      var Tt = [0, -R], A = enC(P.A); P.A = A; var X = [3.6, -R], Dd = [0, R];
+      circ(L);
+      L.recta(Tt, X, { c: C.ambar, w: 2.2 }); L.seg(Tt, A, { c: T, w: 2.4 });
+      var a1 = 270, a2 = ang(A); arco(L, a1, a2, C.teal, 5);
+      an(L, X, Tt, A, C.ambar, '', 30);
+      if (k >= 1) { L.seg(Tt, Dd, { c: C.gris, w: 1.6, dash: '6 4' }); L.recto(O, Tt, X, { r: 10 }); L.punto(Dd); etq(L, Dd, 'D'); }
+      if (k >= 2) { L.seg(Dd, A, { c: C.morado, w: 1.4, dash: '4 4' }); an(L, A, Tt, Dd, C.morado, '', 44); }
+      L.punto(Tt); L.texto(Tt, 'T', { dy: 18 }); L.texto(X, 'X', { dy: -12 }); etq(L, A, 'A');
+      var m = (a2 - a1 + 360) % 360;
+      return H.lect([['∠XTA', v(G.angEn(X, Tt, A), 1) + '°', C.ambar], ['arco TA', v(m, 1) + '°', C.teal], ['arco / 2', v(m / 2, 1) + '°']]);
+    }
+  };
+
+  /* ---------- 7.5.6 · Ángulos interiores y exteriores ---------- */
+  D['e7-5-6'] = {
+    vista: [-3.0, 7.2, -3.0, 3.0], H: 360,
+    puntos: { A: [2.2 * Math.cos(150 * deg), 2.2 * Math.sin(150 * deg)], B: [2.2 * Math.cos(220 * deg), 2.2 * Math.sin(220 * deg)], C: [2.2 * Math.cos(295 * deg), 2.2 * Math.sin(295 * deg)], D: [2.2 * Math.cos(15 * deg), 2.2 * Math.sin(10 * deg)] },
+    ajusta: ajC,
+    dibuja: function (L, P, G, k) {
+      ['A', 'B', 'C', 'D'].forEach(function (q) { P[q] = enC(P[q]); });
+      var A = P.A, B = P.B, Cc = P.C, Dd = P.D;
+      this.ocultos = k >= 2 ? ['C', 'D'] : [];
+      circ(L);
+      if (k <= 1) { // cuerdas AC y BD que se cortan dentro
+        var Pp = H.corte(A, Cc, B, Dd);
+        L.seg(A, Cc, { c: T, w: 2.2 }); L.seg(B, Dd, { c: T, w: 2.2 });
+        arco(L, ang(A), ang(B), C.teal, 5); arco(L, ang(Cc), ang(Dd), C.ambar, 5);
+        if (Pp) { an(L, A, Pp, B, C.rojo, '', 22); L.punto(Pp); L.texto(Pp, 'P', { dx: 12, dy: -6 }); }
+        if (k === 1) { L.seg(B, Cc, { c: C.morado, w: 1.8, dash: '5 4' }); if (Pp) L.poli([B, Pp, Cc], { f: C.morado, fo: 0.15 }); }
+        [[A, 'A'], [B, 'B'], [Cc, 'C'], [Dd, 'D']].forEach(function (z) { etq(L, z[0], z[1]); });
+        var mAB = (ang(B) - ang(A) + 360) % 360, mCD = (ang(Dd) - ang(Cc) + 360) % 360;
+        return H.lect([['∠APB', Pp ? v(G.angEn(A, Pp, B), 1) + '°' : '—', C.rojo], ['(AB + CD)/2', v((mAB + mCD) / 2, 1) + '°']]);
+      }
+      // punto exterior
+      var Pe = [5.6, 0.4], s1 = A, s2 = B; // secantes desde Pe por A y por B
+      var otro = function (X) { var d = G.sub(X, Pe), u = G.mul(d, 1 / G.norm(d)), b = G.dot(G.sub(Pe, O), u), c = G.dot(G.sub(Pe, O), G.sub(Pe, O)) - R * R, disc = b * b - c; if (disc < 0) return null; var t1 = -b - Math.sqrt(disc); return G.add(Pe, G.mul(u, t1)); };
+      var Cn = otro(A), Dn = otro(B);
+      L.seg(Pe, A, { c: T, w: 2.2 }); L.seg(Pe, B, { c: T, w: 2.2 });
+      arco(L, ang(A), ang(B), C.teal, 5); if (Cn && Dn) arco(L, ang(Dn), ang(Cn), C.ambar, 5);
+      an(L, A, Pe, B, C.rojo, '', 30);
+      if (k >= 3 && Dn) { L.seg(A, Dn, { c: C.morado, w: 1.8, dash: '5 4' }); L.poli([Pe, A, Dn], { f: C.morado, fo: 0.12 }); }
+      L.punto(Pe); L.texto(Pe, 'P', { dx: 12 }); etq(L, A, 'A'); etq(L, B, 'B'); if (Cn) { L.punto(Cn); etq(L, Cn, 'C'); } if (Dn) { L.punto(Dn); etq(L, Dn, 'D'); }
+      var mAB2 = Math.abs((ang(B) - ang(A) + 360) % 360), mCD2 = Cn && Dn ? (ang(Cn) - ang(Dn) + 360) % 360 : 0;
+      return H.lect([['∠P', v(G.angEn(A, Pe, B), 1) + '°', C.rojo], ['(AB − CD)/2', v((mAB2 - mCD2) / 2, 1) + '°']]) + '<span class="nota">' + (H.EN ? 'Move A and B on the far arc.' : 'Mueva A y B sobre el arco lejano.') + '</span>';
+    }
+  };
+
+  /* ---------- 7.6.2 · Cuadrilátero cíclico ---------- */
+  D['e7-6-2'] = {
+    vista: VC, H: 380,
+    puntos: { A: [2.2 * Math.cos(150 * deg), 2.2 * Math.sin(150 * deg)], B: [2.2 * Math.cos(220 * deg), 2.2 * Math.sin(220 * deg)], C: [2.2 * Math.cos(320 * deg), 2.2 * Math.sin(320 * deg)], D: [2.2 * Math.cos(60 * deg), 2.2 * Math.sin(60 * deg)] },
+    ajusta: function (k, p, P, G) { if (k === 'C') return p; return enC(p); },
+    dibuja: function (L, P, G, k) {
+      ['A', 'B', 'D'].forEach(function (q) { P[q] = enC(P[q]); });
+      if (k <= 1) { P.C = enC(P.C); P._fuera = 0; } else if (!P._fuera) { P._fuera = 1; P.C = G.mul(enC(P.C), 0.7); }
+      var A = P.A, B = P.B, Cc = P.C, Dd = P.D;
+      circ(L);
+      L.poli([A, B, Cc, Dd], { f: C.ambar, fo: 0.1, c: T, w: 2.2 });
+      if (k === 1) { arco(L, ang(B), ang(Dd), C.teal, 5); arco(L, ang(Dd), ang(B), C.morado, 5); }
+      an(L, B, A, Dd, C.teal, '', 26); an(L, B, Cc, Dd, C.morado, '', 26);
+      if (k >= 3) { var Cp = enC(Cc); var Cpp = (function () { var d = G.sub(Cc, B), u = G.mul(d, 1 / G.norm(d)), b = G.dot(G.sub(B, O), u), c = G.dot(G.sub(B, O), G.sub(B, O)) - R * R, disc = b * b - c; return G.add(B, G.mul(u, -b + Math.sqrt(Math.max(0, disc)))); })(); L.seg(B, Cpp, { c: C.rojo, w: 1.6, dash: '5 4' }); L.punto(Cpp, { c: C.rojo }); L.texto(Cpp, 'C′', { dx: 12, dy: -6, c: C.rojo }); L.seg(Cpp, Dd, { c: C.rojo, w: 1.6, dash: '5 4' }); }
+      [[A, 'A'], [B, 'B'], [Dd, 'D']].forEach(function (z) { etq(L, z[0], z[1]); }); L.texto(Cc, 'C', { dx: 12, dy: 10 });
+      var sA = G.angEn(B, A, Dd), sC = G.angEn(B, Cc, Dd);
+      return H.lect([['∠A', v(sA, 1) + '°', C.teal], ['∠C', v(sC, 1) + '°', C.morado], ['∠A + ∠C', v(sA + sC, 1) + '°'], [H.EN ? 'C on the circle?' : '¿C en la circunferencia?', Math.abs(G.norm(Cc) - R) < 0.03 ? (H.EN ? 'yes' : 'sí') : 'no']]) +
+        (k >= 2 ? '<span class="nota">' + (H.EN ? 'From step 2 on, C can be dragged off the circle.' : 'Desde el paso 2, C se puede sacar de la circunferencia.') + '</span>' : '');
+    }
+  };
+
+  /* ---------- 7.6.3 · Paralelogramos y trapecios cíclicos ---------- */
+  D['e7-6-3'] = {
+    vista: VC, H: 380,
+    puntos: { A: [2.2 * Math.cos(150 * deg), 2.2 * Math.sin(150 * deg)], D: [2.2 * Math.cos(110 * deg), 2.2 * Math.sin(110 * deg)] },
+    ajusta: ajC,
+    dibuja: function (L, P, G, k) {
+      var A = enC(P.A), Dd = enC(P.D); P.A = A; P.D = Dd;
+      var B = [A[0], -A[1]], Cc = [Dd[0] * (k === 1 ? 1 : -1), -Dd[1]];
+      if (k === 1) { B = G.mul(Dd, -1); Cc = G.mul(A, -1); } else { B = [-A[0], A[1]]; Cc = [-Dd[0], Dd[1]]; }
+      circ(L);
+      L.poli([A, B, Cc, Dd], { f: C.ambar, fo: 0.15, c: T, w: 2.2 });
+      if (k === 1) { L.seg(A, Cc, { c: C.gris, w: 1.4, dash: '5 4' }); L.seg(B, Dd, { c: C.gris, w: 1.4, dash: '5 4' }); L.recto(Dd, A, B, { r: 10 }); L.recto(A, B, Cc, { r: 10 }); L.recto(B, Cc, Dd, { r: 10 }); L.recto(Cc, Dd, A, { r: 10 }); }
+      if (k !== 1) { H.tic(L, A, Dd, 1); H.tic(L, B, Cc, 1); }
+      if (k === 2) { an(L, B, A, Dd, C.teal, '', 22); an(L, Cc, B, A, C.teal, '', 22); }
+      [[A, 'A'], [B, 'B'], [Cc, 'C'], [Dd, 'D']].forEach(function (z) { etq(L, z[0], z[1]); });
+      return H.lect([[k === 1 ? (H.EN ? 'rectangle' : 'rectángulo') : (H.EN ? 'isosceles trapezoid' : 'trapecio isósceles'), '']]);
+    }
+  };
+
+  /* ---------- 7.6.4 · Ptolomeo ---------- */
+  D['e7-6-4'] = {
+    vista: VC, H: 380,
+    puntos: { A: [2.2 * Math.cos(150 * deg), 2.2 * Math.sin(150 * deg)], B: [2.2 * Math.cos(215 * deg), 2.2 * Math.sin(215 * deg)], C: [2.2 * Math.cos(320 * deg), 2.2 * Math.sin(320 * deg)], D: [2.2 * Math.cos(55 * deg), 2.2 * Math.sin(55 * deg)] },
+    ajusta: ajC,
+    dibuja: function (L, P, G, k) {
+      ['A', 'B', 'C', 'D'].forEach(function (q) { P[q] = enC(P[q]); });
+      var A = P.A, B = P.B, Cc = P.C, Dd = P.D;
+      // E en AC con ∠ABE = ∠DBC
+      var th = G.angEn(Dd, B, Cc), uBA = G.sub(A, B), dir = H.rot(G.add(B, uBA), B, (G.cross(G.sub(A, B), G.sub(Cc, B)) > 0 ? 1 : -1) * th * deg);
+      var E = H.corte(B, dir, A, Cc) || G.mid(A, Cc);
+      circ(L);
+      L.poli([A, B, Cc, Dd], { f: C.verde, fo: 0.06, c: T, w: 2.2 });
+      L.seg(A, Cc, { c: C.gris, w: 1.8 }); L.seg(B, Dd, { c: C.gris, w: 1.8 });
+      if (k >= 1) { L.seg(B, E, { c: C.rojo, w: 2.2 }); L.punto(E, { c: C.rojo }); L.texto(E, 'E', { dx: 12, dy: -6, c: C.rojo }); an(L, A, B, E, C.rojo, '', 30); an(L, Dd, B, Cc, C.rojo, '', 36); }
+      if (k === 2) { L.poli([A, B, E], { f: C.teal, fo: 0.25 }); L.poli([Dd, B, Cc], { f: C.teal, fo: 0.18 }); }
+      if (k === 3) { L.poli([A, B, Dd], { f: C.ambar, fo: 0.2 }); L.poli([E, B, Cc], { f: C.ambar, fo: 0.25 }); }
+      [[A, 'A'], [B, 'B'], [Cc, 'C'], [Dd, 'D']].forEach(function (z) { etq(L, z[0], z[1]); });
+      var lhs = G.dist(A, Cc) * G.dist(B, Dd), rhs = G.dist(A, B) * G.dist(Cc, Dd) + G.dist(A, Dd) * G.dist(B, Cc);
+      return H.lect([['AC·BD', v(lhs)], ['AB·CD + AD·BC', v(rhs)]]);
+    }
+  };
+
+  /* ---------- 7.7.1 · Dos circunferencias ---------- */
+  D['e7-7-1'] = {
+    vista: [-5.0, 7.0, -3.2, 3.2], H: 360,
+    puntos: { O2: [3.0, 0.4] },
+    deslizadores: [{ nombre: 'r2', etiqueta: 'r₂', min: 0.4, max: 2.4, valor: 1.4, paso: 0.05, formato: function (x) { return G.fmt(x, 2); } }],
+    dibuja: function (L, P, G, k) {
+      var O1 = [0, 0], r1 = 2.4, r2 = P._r2 || 1.4, O2 = P.O2, d = G.norm(O2);
+      L.circ(O1, r1, { c: C.teal, w: 2, f: C.teal, fo: 0.06 }); L.circ(O2, r2, { c: C.ambar, w: 2, f: C.ambar, fo: 0.08 });
+      L.recta(O1, d > 1e-6 ? O2 : [1, 0], { c: C.gris, w: 1.2, dash: '5 4' });
+      var caso;
+      if (d < 1e-3) caso = H.EN ? 'concentric' : 'concéntricas';
+      else if (d > r1 + r2 + 0.04) caso = H.EN ? 'exterior' : 'exteriores';
+      else if (Math.abs(d - r1 - r2) <= 0.04) caso = H.EN ? 'externally tangent' : 'tangentes exteriores';
+      else if (d > Math.abs(r1 - r2) + 0.04) caso = H.EN ? 'secant' : 'secantes';
+      else if (Math.abs(d - Math.abs(r1 - r2)) <= 0.04) caso = H.EN ? 'internally tangent' : 'tangentes interiores';
+      else caso = H.EN ? 'one inside the other' : 'una interior a la otra';
+      if (d > Math.abs(r1 - r2) - 0.04 && d < r1 + r2 + 0.04 && d > 1e-3) {
+        var a = (r1 * r1 - r2 * r2 + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, r1 * r1 - a * a)), u = G.mul(O2, 1 / d), M = G.mul(u, a), n = [-u[1], u[0]];
+        var P1 = G.add(M, G.mul(n, hh)), P2 = G.add(M, G.mul(n, -hh));
+        if (k >= 1 || true) { L.seg(P1, P2, { c: C.rojo, w: 2.4 }); }
+        if (k >= 2) { L.poli([O1, O2, P1], { f: C.morado, fo: 0.15, c: C.morado, w: 1.6 }); }
+        L.punto(P1, { c: C.rojo, r: 5 }); if (hh > 0.02) L.punto(P2, { c: C.rojo, r: 5 });
+      }
+      L.punto(O1); L.texto(O1, 'O₁', { dx: -12, dy: 14 }); L.punto(O2); L.texto(O2, 'O₂', { dx: 14, dy: 14 });
+      return H.lect([['d', v(d)], ['r₁ + r₂', v(r1 + r2)], ['r₁ − r₂', v(Math.abs(r1 - r2))], [H.EN ? 'position' : 'posición', '<b>' + caso + '</b>']]);
+    }
+  };
+
+  /* ---------- 7.8.1 · El número π ---------- */
+  D['e7-8-1'] = {
+    vista: [-6.2, 6.2, -2.6, 2.6], H: 300,
+    puntos: {},
+    deslizadores: [{ nombre: 'n', etiqueta: H.EN ? 'sides n' : 'lados n', min: 3, max: 48, valor: 6 }, { nombre: 'r', etiqueta: H.EN ? "second radius r'" : "segundo radio r′", min: 0.6, max: 2.2, valor: 1.4, paso: 0.05, formato: function (x) { return G.fmt(x, 2); } }],
+    dibuja: function (L, P, G, k) {
+      var n = P._n || 6, r2 = P._r || 1.4, r1 = 2.2, c1 = [-3.0, 0], c2 = [3.4, 0];
+      function pol(c, r, f) { var ps = []; for (var i = 0; i < n; i++) { var t = Math.PI / 2 + 2 * Math.PI * i / n; ps.push([c[0] + f * r * Math.cos(t), c[1] + f * r * Math.sin(t)]); } return ps; }
+      var fc = 1 / Math.cos(Math.PI / n);
+      [[c1, r1], [c2, r2]].forEach(function (z) {
+        L.circ(z[0], z[1], { c: T, w: 1.8 });
+        L.poli(pol(z[0], z[1], 1), { f: C.teal, fo: 0.15, c: C.teal, w: 1.6 });
+        if (k >= 1) L.poli(pol(z[0], z[1], fc), { f: 'none', c: C.ambar, w: 1.6 });
+      });
+      var pn = 2 * n * Math.sin(Math.PI / n), Pn = 2 * n * Math.tan(Math.PI / n);
+      return H.lect([['n', n], ['pₙ/(2r)', H.v(pn / 2, 4), C.teal], ['Pₙ/(2r)', H.v(Pn / 2, 4), C.ambar], ['π', '3,1416']]) + '<span class="nota">' + (H.EN ? 'The ratios do not depend on the radius: they are the same for both circles.' : 'Las razones no dependen del radio: son las mismas para las dos circunferencias.') + '</span>';
+    }
+  };
+
+  /* ---------- 7.8.2 · Área del círculo ---------- */
+  D['e7-8-2'] = {
+    vista: [-2.6, 10.4, -2.6, 2.6], H: 300,
+    puntos: {},
+    deslizadores: [{ nombre: 'n', etiqueta: H.EN ? 'slices' : 'porciones', min: 4, max: 60, valor: 12, paso: 2 }],
+    dibuja: function (L, P, G, k) {
+      var n = P._n || 12, r = 2.0, c = [0, 0];
+      for (var i = 0; i < n; i++) { var t1 = 2 * Math.PI * i / n, t2 = 2 * Math.PI * (i + 1) / n; L.poli([c, [r * Math.cos(t1), r * Math.sin(t1)], [r * Math.cos(t2), r * Math.sin(t2)]], { f: i % 2 ? C.teal : C.ambar, fo: 0.3, c: '#fff', w: 0.8 }); }
+      L.circ(c, r, { c: T, w: 1.8 });
+      if (k >= 1) { // porciones alineadas: casi un rectángulo de base πr y altura r
+        var l = 2 * r * Math.sin(Math.PI / n), ap = r * Math.cos(Math.PI / n), x0 = 3.0, y0 = -r / 2;
+        for (i = 0; i < n; i++) { var up = i % 2 === 0, bx = x0 + (i >> 1) * l + (up ? 0 : l / 2); L.poli(up ? [[bx, y0], [bx + l, y0], [bx + l / 2, y0 + ap]] : [[bx, y0 + ap], [bx + l, y0 + ap], [bx + l / 2, y0]], { f: i % 2 ? C.teal : C.ambar, fo: 0.35, c: '#fff', w: 0.6 }); }
+        L.seg([x0, y0 - 0.25], [x0 + n * l / 2, y0 - 0.25], { c: C.rojo, w: 2 }); L.texto([x0 + n * l / 4, y0 - 0.25], '≈ πr', { dy: 14, c: C.rojo, it: false });
+        L.seg([x0 - 0.2, y0], [x0 - 0.2, y0 + ap], { c: C.morado, w: 2 }); L.texto([x0 - 0.2, y0 + ap / 2], 'r', { dx: -10, c: C.morado });
+      }
+      var aIns = n * r * r * Math.sin(2 * Math.PI / n) / 2, aCir = n * r * r * Math.tan(Math.PI / n);
+      return H.lect([[H.EN ? 'inscribed / r²' : 'inscrito / r²', H.v(aIns / (r * r), 4), C.teal], [H.EN ? 'circumscribed / r²' : 'circunscrito / r²', H.v(aCir / (r * r), 4), C.ambar], ['π', '3,1416']]);
+    }
+  };
+
+  /* ---------- 7.8.4 · Arcos, sectores y segmentos ---------- */
+  D['e7-8-4'] = {
+    vista: VC, H: 380,
+    puntos: { B: [2.2 * Math.cos(110 * deg), 2.2 * Math.sin(110 * deg)] },
+    ajusta: ajC,
+    dibuja: function (L, P, G, k) {
+      var B = enC(P.B); P.B = B; var A = [R, 0], th = ang(B), al = th * deg;
+      var ps = [O]; for (var i = 0; i <= 40; i++) ps.push([R * Math.cos(al * i / 40), R * Math.sin(al * i / 40)]);
+      circ(L);
+      if (k === 2 || k === 0) L.poli(ps, { f: C.ambar, fo: 0.3 });
+      if (k === 3) { L.poli(ps.slice(1), { f: C.morado, fo: 0.35 }); L.poli([O, A, B], { f: C.teal, fo: 0.15, c: C.teal, w: 1.4 }); var Hh = H.pie(B, O, A); L.seg(B, Hh, { c: C.teal, w: 1.6, dash: '5 4' }); }
+      arco(L, 0, th, C.rojo, k === 1 ? 6 : 4);
+      L.seg(O, A, { c: T, w: 1.8 }); L.seg(O, B, { c: T, w: 1.8 }); an(L, A, O, B, C.verde, 'α', 22);
+      etq(L, A, 'A'); etq(L, B, 'B');
+      var x = [['θ', v(th, 1) + '°'], ['α', v(al, 3) + ' rad']];
+      if (k <= 1) x.push([H.EN ? 'arc length' : 'longitud del arco', v(al * R, 3), C.rojo]);
+      if (k === 2) x.push([H.EN ? 'sector' : 'sector', v(al * R * R / 2, 3), C.ambar]);
+      if (k === 3) x.push([H.EN ? 'segment' : 'segmento', v(R * R / 2 * (al - Math.sin(al)), 3), C.morado]);
+      return H.lect(x) + '<span class="nota">r = ' + G.fmt(R, 1) + '</span>';
+    }
+  };
+})();
