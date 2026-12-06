@@ -333,4 +333,34 @@ html[lang|=en] .demo .dpasos li .rz::before{content:"Reason: "}
 @media (max-width:560px){.demo .dctl button{padding:8px 11px;font-size:13px}.demo .dpasos ol{max-height:260px}}
 @media (prefers-reduced-motion:reduce){.demo .dpasos ol{scroll-behavior:auto}.demo .dpasos li{transition:none}}
 .applet .ahead .tag{white-space:nowrap;flex:none}
+/* demostración guiada: la prueba completa, con la figura al lado */
+.demo.guiada{margin:6px 0 4px}
+.demo.guiada .ahead .tag{background:#7a4a00}
+.demo.guiada .gwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start}
+.demo.guiada .gfig{position:sticky;top:62px;border-right:1px solid #e3ede7;background:#fff;padding-bottom:10px;z-index:2}
+.demo.guiada .gfig .dctl{padding:0 12px}
+.demo.guiada .dpasos{border-top:none;padding:8px 10px 14px}
+.demo.guiada .dpasos ol{max-height:none;overflow:visible}
+.demo.guiada .dpasos li{padding:9px 10px;line-height:1.55}
+.demo.guiada .dpasos li.futuro{opacity:.62}
+.demo.guiada .dpasos li.futuro .af,.demo.guiada .dpasos li.futuro .rz{filter:none;user-select:auto}
+.demo.guiada .dpasos li.caso{margin-top:12px;background:#f3eee4;border-left-color:#c47800;cursor:pointer}
+.demo.guiada .dpasos li.caso .af{font-family:var(--sans);font-weight:700;color:#5a3a00}
+.demo.guiada .dpasos li.caso .dn{background:#c47800;color:#fff}
+.demo.guiada .dpasos li.hip .ts{display:block;margin-top:4px}
+.demo.guiada .dpasos li.hip .ts::before{content:"Tesis: ";font-family:var(--sans);font-size:.85em;font-weight:700;color:#8a958f}
+html[lang|=en] .demo.guiada .dpasos li.hip .ts::before{content:"To prove: "}
+.demo.guiada .dpasos li.hip .af::before{content:"Hipótesis: ";font-family:var(--sans);font-size:.85em;font-weight:700;color:#8a958f}
+html[lang|=en] .demo.guiada .dpasos li.hip .af::before{content:"Hypothesis: "}
+@media (max-width:860px){
+  .demo.guiada .gwrap{display:block}
+  .demo.guiada .gfig{top:52px;border-right:none;border-bottom:1px solid #e3ede7;box-shadow:0 6px 12px -10px rgba(0,0,0,.25)}
+  .demo.guiada .gfig .acuerpo svg{max-height:34vh}
+  .demo.guiada .gfig .afoot .instr{display:none}
+}
+@media print{.demo.guiada .gfig{position:static}.demo.guiada .dpasos li.futuro{opacity:1}}
+.applet .katex svg{height:inherit;background:none;touch-action:auto}
+.applet.demo.guiada{overflow:visible}
+.demo.guiada .ahead{border-radius:14px 14px 0 0}
+.demo.guiada .gwrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 /*/demos*/

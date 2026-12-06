@@ -73,7 +73,7 @@
   /* ---------- motor ---------- */
   function Demo(el, def) {
     var filas = [].slice.call(el.querySelectorAll('.dpasos li'));
-    var n = filas.length - 1, k = 0;
+    var n = filas.length - 1, k = 0, guiada = el.classList.contains('guiada');
     var prog = el.querySelector('.dprog'), bAnt = el.querySelector('[data-d=ant]'), bSig = el.querySelector('[data-d=sig]');
     var d2 = Object.create(def);
     var ap;
@@ -84,13 +84,16 @@
       filas.forEach(function (f, i) {
         f.classList.toggle('visto', i < k); f.classList.toggle('actual', i === k); f.classList.toggle('futuro', i > k);
       });
-      if (prog) prog.textContent = k === 0 ? (EN ? 'Hypothesis' : 'Hipótesis') : (EN ? 'Step ' : 'Paso ') + k + (EN ? ' of ' : ' de ') + n;
+      if (prog) prog.textContent = k === 0 ? (EN ? 'Hypothesis' : 'Hipótesis') : (k === n ? (EN ? 'End of proof' : 'Fin de la prueba') : (EN ? 'Step ' : 'Paso ') + k + (EN ? ' of ' : ' de ') + n);
       if (bAnt) bAnt.disabled = k === 0;
       if (bSig) { bSig.disabled = k === n; }
       el.classList.toggle('fin', k === n);
       ap.dibuja();
       var f = filas[k];
-      if (f && el._usado && f.scrollIntoView) {
+      if (guiada) {
+        if (f && el._usado) { var rb = f.getBoundingClientRect(), fig = el.querySelector('.gfig').getBoundingClientRect(), techo = (getComputedStyle(el.querySelector('.gfig')).position === 'sticky' && fig.width > el.getBoundingClientRect().width * 0.8) ? fig.bottom : 70;
+          if (rb.top < techo || rb.bottom > window.innerHeight - 10) window.scrollBy({ top: rb.top - techo - 12, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+      } else if (f && el._usado && f.scrollIntoView) {
         var ol = f.parentNode, top = f.offsetTop - ol.offsetTop;
         if (top < ol.scrollTop || top + f.offsetHeight > ol.scrollTop + ol.clientHeight) ol.scrollTop = top - 8;
       }
@@ -101,6 +104,8 @@
     el.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { pon(k + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { pon(k - 1); e.preventDefault(); }
     });
+    var det = el.closest('details');
+    if (det) det.addEventListener('toggle', function () { if (det.open) ap.dibuja(); });
     pon(0);
   }
 
@@ -817,30 +822,45 @@
 
   /* ---------- 3.3.1 · Ángulo exterior ---------- */
   D['e3-3-1'] = {
-    vista: [-0.8, 9.6, -0.9, 5.4], H: 400,
+    vista: [-1.4, 10.4, -2.6, 5.6], H: 440,
     puntos: { A: [0.2, 0.2], C: [4.6, 0.2], B: [1.6, 2.9] },
-    valido: function (P, G) { return H.nd(P.A, P.B, P.C) && P.C[0] > P.A[0] + 1 && P.C[0] < 7.6; },
+    valido: function (P, G) { return H.nd(P.A, P.B, P.C) && P.C[0] > P.A[0] + 1 && P.C[0] < 7.4 && P.B[1] > 0.9; },
     ajusta: function (k, p, P) { if (k === 'A' || k === 'C') return [p[0], 0.2]; return p; },
     dibuja: function (L, P, G, k) {
-      var Dd = [P.C[0] + 2, P.C[1]], M = G.mid(P.B, P.C), E = G.sub(G.mul(M, 2), P.A);
-      L.seg(P.C, Dd, { c: T, w: 2.2 }); L.punto(Dd); L.texto(Dd, 'D', { dy: 18 });
-      H.tri(L, P.A, P.B, P.C, C.verde, 0.07);
-      if (k >= 3) { H.sombra(L, [P.B, M, P.A], C.teal, 0.22); H.sombra(L, [P.C, M, E], C.ambar, 0.22); }
-      if (k >= 1) {
-        L.seg(P.A, E, { c: C.verde, w: 2.2 }); L.seg(P.C, E, { c: C.verde, w: 2.2 });
-        H.tic(L, P.B, M, 1); H.tic(L, M, P.C, 1); H.tic(L, P.A, M, 2); H.tic(L, M, E, 2);
-        L.punto(M, { r: 4.5 }); L.texto(M, 'M', { dx: -14, dy: -8 }); L.punto(E, { r: 4.5 }); L.texto(E, 'E', { dx: 12, dy: -10 });
+      var A = P.A, B = P.B, Cc = P.C, Dd = [Cc[0] + 2.4, Cc[1]], M = G.mid(B, Cc), E = G.sub(G.mul(M, 2), A);
+      var u = G.mul(G.sub(Cc, B), 1 / G.dist(B, Cc)), F = G.add(Cc, G.mul(u, 2.2)), N = G.mid(A, Cc), E2 = G.sub(G.mul(N, 2), B);
+      function semi(P0, P1, Q, c) { var d = G.mul(G.sub(P1, P0), 1 / G.dist(P0, P1)), nn = [-d[1], d[0]]; if (G.cross(G.sub(P1, P0), G.sub(Q, P0)) < 0) nn = G.mul(nn, -1); var R = 40; L.poli([G.add(P0, G.mul(d, -R)), G.add(P0, G.mul(d, R)), G.add(G.add(P0, G.mul(d, R)), G.mul(nn, R)), G.add(G.add(P0, G.mul(d, -R)), G.mul(nn, R))], { f: c, fo: 0.1 }); }
+      var p2 = k >= 14, p = k - 1;
+      if (!p2) {
+        if (p >= 6 && p <= 8) { semi(B, Cc, A, C.gris); semi(B, Cc, E, C.ambar); L.recta(B, Cc, { c: C.ambar, w: 1.4, dash: '6 4' }); }
+        if (p === 9) { semi(A, Cc, B, C.teal); L.recta(A, Cc, { c: C.teal, w: 1.4, dash: '6 4' }); }
+        if (p === 10) { semi(B, Cc, E, C.ambar); semi(A, Cc, B, C.teal); }
       }
-      if (k === 2) { an(L, P.B, M, P.A, C.morado, '', 20); an(L, P.C, M, E, C.morado, '', 20); }
-      var cb = k >= 4 ? C.rojo : C.ambar;
-      an(L, M, P.B, P.A, cb, 'β');
-      if (k >= 4) an(L, M, P.C, E, C.rojo, 'β', 30);
-      if (k >= 5) an(L, P.B, P.C, Dd, C.teal, '', 46);
-      if (k >= 6) an(L, E, P.C, Dd, C.morado, '', 58);
-      if (k < 5) an(L, P.B, P.C, Dd, C.teal, 'δ', 42);
+      L.seg(A, Dd, { c: T, w: 2.2 }); L.punto(Dd); L.texto(Dd, 'D', { dy: 18 });
+      H.tri(L, A, B, Cc, C.verde, 0.06);
+      if (!p2) {
+        if (p === 4) { H.sombra(L, [B, M, A], C.teal, 0.22); H.sombra(L, [Cc, M, E], C.ambar, 0.22); }
+        if (p >= 2) { L.seg(A, E, { c: C.verde, w: 2 }); L.seg(Cc, E, { c: C.verde, w: 2 }); H.tic(L, A, M, 2); H.tic(L, M, E, 2); L.punto(E, { r: 4.5 }); L.texto(E, 'E', { dx: 12, dy: -10 }); }
+        if (p >= 1) { H.tic(L, B, M, 1); H.tic(L, M, Cc, 1); L.punto(M, { r: 4.5 }); L.texto(M, 'M', { dx: -14, dy: -8 }); }
+        if (p === 3) { an(L, B, M, A, C.morado, '', 18); an(L, Cc, M, E, C.morado, '', 18); }
+        if (p === 7) L.seg(A, Dd, { c: C.rojo, w: 3.4, op: 0.55 });
+        if (p === 6) L.seg(A, E, { c: C.rojo, w: 3.4, op: 0.55 });
+        if (p === 9) L.seg(B, M, { c: C.rojo, w: 3.4, op: 0.55 });
+        if (p >= 5) { an(L, M, B, A, C.rojo, '', 24); an(L, M, Cc, E, C.rojo, '', 24); } else an(L, Cc, B, A, C.ambar, 'β', 26);
+        if (p >= 11) an(L, E, Cc, Dd, C.morado, '', 44);
+        an(L, B, Cc, Dd, C.teal, p >= 5 ? '' : 'δ', p >= 11 ? 56 : 40);
+      } else {
+        L.seg(Cc, F, { c: T, w: 2.2 }); L.punto(F); L.texto(F, 'F', { dx: 10, dy: -8 });
+        an(L, A, Cc, F, C.morado, '', 40); an(L, B, Cc, Dd, C.teal, '', 40);
+        an(L, Cc, A, B, C.morado, 'α', 26);
+        if (k >= 16) { L.seg(B, E2, { c: C.verde, w: 1.8, dash: '6 4' }); L.seg(Cc, E2, { c: C.verde, w: 1.8, dash: '6 4' }); L.punto(N, { r: 4 }); L.texto(N, 'N', { dx: -6, dy: 18 }); L.punto(E2, { r: 4 }); L.texto(E2, 'E′', { dx: 12, dy: 10 }); H.tic(L, A, N, 1); H.tic(L, N, Cc, 1); H.tic(L, B, N, 2); H.tic(L, N, E2, 2); an(L, N, Cc, E2, C.morado, '', 26); }
+      }
       labs(L, P, ['A', 'B', 'C']);
-      var b = G.angEn(P.A, P.B, P.C), d = G.angEn(P.B, P.C, Dd);
-      return H.lect([['δ = ∠BCD', H.v(d) + '°', C.teal], ['β = ∠B', H.v(b) + '°', C.ambar], ['∠BCE', H.v(G.angEn(P.B, P.C, E)) + '°'], ['δ − β', H.v(d - b) + '° > 0']]);
+      var b = G.angEn(A, B, Cc), a = G.angEn(B, A, Cc), d = G.angEn(B, Cc, Dd);
+      var x = [['∠BCD', H.v(d) + '°', C.teal]];
+      if (!p2) { x.push(['∠B', H.v(b) + '°', C.ambar]); if (p >= 5) x.push(['∠BCE', H.v(G.angEn(B, Cc, E)) + '°', C.rojo]); if (p >= 11) x.push(['∠ECD', H.v(G.angEn(E, Cc, Dd)) + '°', C.morado]); }
+      else x.push(['∠ACF', H.v(G.angEn(A, Cc, F)) + '°', C.morado], ['∠A', H.v(a) + '°', C.morado]);
+      return H.lect(x);
     }
   };
 
@@ -2647,26 +2667,43 @@
 
   /* ---------- 7.5.2 · Ángulo inscrito ---------- */
   D['e7-5-2'] = {
-    vista: VC, H: 380,
+    vista: [-4.4, 4.4, -2.75, 2.75], H: 400,
     puntos: { A: [2.2 * Math.cos(200 * deg), 2.2 * Math.sin(200 * deg)], C: [2.2 * Math.cos(330 * deg), 2.2 * Math.sin(330 * deg)], B: [2.2 * Math.cos(95 * deg), 2.2 * Math.sin(95 * deg)] },
     ajusta: ajC,
     dibuja: function (L, P, G, k) {
-      var A = enC(P.A), B = enC(P.B), Cc = enC(P.C); P.A = A; P.B = B; P.C = Cc;
-      var arc = arcoSin(A, Cc, B);
-      circ(L);
-      arco(L, arc[0], arc[1], C.teal, 5);
-      L.seg(B, A, { c: T, w: 2.4 }); L.seg(B, Cc, { c: T, w: 2.4 });
-      an(L, A, B, Cc, C.ambar, '', 28);
-      L.seg(O, A, { c: C.morado, w: 1.6 }); L.seg(O, Cc, { c: C.morado, w: 1.6 }); an(L, A, O, Cc, C.morado, '', 22);
-      var Dd = G.mul(B, -1);
+      var caso = k >= 15 ? 3 : (k >= 8 ? 2 : (k >= 1 ? 1 : 0)), pos = { 1: [120, 210, 30], 2: [200, 95, 330], 3: [0, 150, 80] };
+      if (P._caso !== caso || (caso && k === [0, 1, 8, 15][caso])) { P._caso = caso; if (caso) { var q = pos[caso]; P.A = enC([Math.cos(q[0] * deg), Math.sin(q[0] * deg)]); P.B = enC([Math.cos(q[1] * deg), Math.sin(q[1] * deg)]); P.C = enC([Math.cos(q[2] * deg), Math.sin(q[2] * deg)]); } }
+      var A = enC(P.A), B = enC(P.B), Cc = enC(P.C);
+      if (caso === 1) Cc = G.mul(B, -1);
+      P.A = A; P.B = B; P.C = Cc;
+      this.ocultos = caso === 1 ? ['C'] : [];
+      var Dd = G.mul(B, -1), arc = arcoSin(A, Cc, B), p = k - (caso === 1 ? 1 : caso === 2 ? 8 : 15);
+      // caso real de la figura
       var cx = G.cross(G.sub(A, B), G.sub(O, B)), cy = G.cross(G.sub(O, B), G.sub(Cc, B)), s1 = G.cross(G.sub(A, B), G.sub(Cc, B));
-      var dentro = cx * s1 > 0 && cy * s1 > 0, enLado = Math.abs(cx) < 0.05 || Math.abs(cy) < 0.05;
-      if (k >= 1) { L.seg(B, Dd, { c: C.gris, w: 1.6, dash: '6 4' }); L.punto(Dd); etq(L, Dd, 'D'); }
-      if (k === 1) { L.poli([O, A, B], { f: C.ambar, fo: 0.18 }); }
-      if (k >= 2) { var a1 = arcoSin(A, Dd, B), a2 = arcoSin(Dd, Cc, B); arco(L, a1[0], a1[1], C.ambar, 3, R - 0.16); arco(L, a2[0], a2[1], C.morado, 3, R - 0.28); L.seg(B, Dd, { c: C.gris, w: 1.6, dash: '6 4' }); }
-      [[A, 'A'], [B, 'B'], [Cc, 'C']].forEach(function (z) { etq(L, z[0], z[1]); });
-      var caso = enLado ? 1 : (dentro ? 2 : 3);
-      return H.lect([['∠ABC', v(G.angEn(A, B, Cc), 1) + '°', C.ambar], ['arco AC', v(arc[2], 1) + '°', C.teal], ['arco / 2', v(arc[2] / 2, 1) + '°'], [H.EN ? 'case' : 'caso', '<b>' + caso + '</b>']]);
+      var real = (Math.abs(cx) < 0.03 || Math.abs(cy) < 0.03) ? 1 : (cx * s1 > 0 && cy * s1 > 0 ? 2 : 3);
+      circ(L);
+      if (caso === 0 || (caso === 1 && p >= 6)) arco(L, arc[0], arc[1], C.teal, 5);
+      if (caso === 1) {
+        if (p >= 1) { L.poli([O, A, B], { f: C.rojo, fo: 0.1 }); L.seg(O, A, { c: C.gris, w: 1.8 }); H.tic(L, O, A, 1, C.rojo); H.tic(L, O, B, 1, C.rojo); }
+        if (p >= 2) { an(L, B, A, O, C.rojo, '', 26); an(L, O, B, A, C.rojo, '', 30); }
+        if (p >= 3) an(L, A, O, Cc, C.morado, '', 22);
+        if (p === 3) L.seg(B, Cc, { c: C.morado, w: 4, op: 0.35 });
+      } else if (caso >= 2) {
+        var a1 = arcoSin(A, Dd, B), a2 = arcoSin(Dd, Cc, B);
+        if (p >= 1) { L.seg(B, Dd, { c: C.gris, w: 1.8, dash: '6 4' }); L.punto(Dd); etq(L, Dd, 'D'); }
+        if (caso === 2 && p >= 3) { an(L, A, B, Dd, C.teal, '', 40); an(L, Dd, B, Cc, C.morado, '', 46); }
+        if (caso === 3 && p >= 2) { an(L, Dd, B, Cc, C.morado, '', 46); an(L, Dd, B, A, C.teal, '', 36); }
+        if (p >= 4) { arco(L, a1[0], a1[1], C.teal, 6, R + 0.0); arco(L, a2[0], a2[1], C.morado, 4, R - 0.18); }
+        if (p >= 5 || (caso === 2 && p === 2)) arco(L, arc[0], arc[1], C.teal, 3, R + 0.16);
+      }
+      L.seg(B, A, { c: T, w: 2.4 }); L.seg(B, Cc, { c: T, w: 2.4 });
+      an(L, A, B, Cc, C.ambar, '', 26);
+      if (caso === 0) { L.seg(O, A, { c: C.morado, w: 1.4, dash: '4 4' }); L.seg(O, Cc, { c: C.morado, w: 1.4, dash: '4 4' }); }
+      [[A, 'A'], [B, 'B'], [Cc, 'C']].forEach(function (z) { L.punto(z[0], { r: 4 }); etq(L, z[0], z[1]); });
+      var x = [['∠ABC', v(G.angEn(A, B, Cc), 1) + '°', C.ambar], ['arco AC', v(arc[2], 1) + '°', C.teal], ['½ arco AC', v(arc[2] / 2, 1) + '°']];
+      if (caso === 1 && p >= 3) x.push(['∠AOC', v(G.angEn(A, O, Cc), 1) + '°', C.morado]);
+      x.push([H.EN ? 'figure is in case' : 'la figura está en el caso', '<b>' + real + '</b>']);
+      return H.lect(x) + (caso && real !== caso ? '<span class="nota">' + (H.EN ? 'You moved the figure out of this case; click the case heading to reset it.' : 'Movió la figura fuera de este caso; pulse el título del caso para recolocarla.') + '</span>' : '');
     }
   };
 
