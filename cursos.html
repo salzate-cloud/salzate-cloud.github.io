@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cursos — Santiago Alzate</title>
 <meta name="description" content="Santiago Alzate — matemático y profesor de matemáticas.">
-<link rel="stylesheet" href="assets/styles.css?v=20261125-cursos9">
+<link rel="stylesheet" href="assets/styles.css?v=20261211-premio2">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/contrib/auto-render.min.js"></script>
@@ -75,7 +75,18 @@
     <h1 data-i18n="courses.h2">Cursos y notas de clase</h1>
     <div class="rule-accent"></div>
     <p class="lead" data-i18n="courses.intro">Los cursos que dicto ahora y los que he dictado hace poco — con las notas de clase reales de cada uno, tal como las uso en el salón, no una versión pulida después de los hechos.</p>
-    <div class="award-note award-note-center"><svg class="award-note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.2"/><path d="M8.6 13.4 7 22l5-2.6 5 2.6-1.6-8.6"/></svg><span class="award-note-body"><span class="award-note-label" data-i18n="award.label">Premio a la excelencia docente</span><span class="award-note-name">Teaching Excellence Award for Student Success</span><span class="award-note-meta">Binghamton University · 2026</span></span></div>
+    <div class="award-note award-note-center" id="premio-binghamton">
+      <svg class="award-note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.2"/><path d="M8.6 13.4 7 22l5-2.6 5 2.6-1.6-8.6"/></svg>
+      <span class="award-note-body">
+        <span class="award-note-label" data-i18n="award.label">Premio a la excelencia docente</span>
+        <span class="award-note-name">Teaching Excellence Award for Student Success</span>
+        <span class="award-note-meta">Binghamton University · 2026</span>
+      </span>
+      <a class="award-thumbnail" href="assets/premio-binghamton-2026.jpg" data-award-photo>
+        <img src="assets/premio-binghamton-2026-miniatura.jpg" width="180" height="320" decoding="async" alt="">
+        <span class="award-sr-only" data-i18n="award.photo.open">Ampliar la foto del premio</span>
+      </a>
+    </div>
   </div>
   <div class="wrap cursos-zona">
     <nav class="course-index" aria-labelledby="course-index-title">
@@ -729,7 +740,18 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261126-analisis-ii-p4"></script>
+<dialog class="award-photo-dialog" aria-labelledby="award-photo-title">
+  <div class="award-photo-bar">
+    <span id="award-photo-title" class="award-sr-only">Teaching Excellence Award for Student Success</span>
+    <a href="assets/premio-binghamton-2026.jpg" target="_blank" rel="noopener" data-i18n="award.photo.original">Ver tamaño original</a>
+    <form method="dialog">
+      <button type="submit" autofocus data-i18n="award.photo.close">Cerrar</button>
+    </form>
+  </div>
+  <img src="assets/premio-binghamton-2026-miniatura.jpg" data-award-photo-full width="1080" height="1920" alt="Teaching Excellence Award for Student Success · Santiago Alzate · Binghamton University">
+</dialog>
+
+<script src="assets/site.js?v=20261211-premio"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f01a8ad63b2411f813977c2b179aa71"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

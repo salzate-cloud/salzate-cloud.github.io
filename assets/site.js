@@ -238,6 +238,10 @@
     "about.edu2.what": "Undergraduate degree in Mathematics",
     "about.awards.h3": "Awards and scholarships",
     "award.label": "Teaching excellence award",
+    "award.source": "Official Binghamton announcement",
+    "award.photo.open": "Enlarge the award photo",
+    "award.photo.original": "View original size",
+    "award.photo.close": "Close",
     "about.award6.desc": "Teaching excellence award, given for the first time in 2026, based on student surveys and the recommendation of the department awards committee.",
     "about.award1.desc": "Distinction awarded to outstanding mathematics students during the academic year.",
     "about.award2.desc": "For undergraduate research work, supported by professors Rigoberto Flórez, Fernando Guzmán, and Leandro Junes.",
@@ -503,6 +507,25 @@
     if (document.readyState !== "loading") fn();
     else document.addEventListener("DOMContentLoaded", fn);
   }
+
+  ready(function(){
+    var thumbnail = document.querySelector("[data-award-photo]");
+    var dialog = document.querySelector(".award-photo-dialog");
+    if (!thumbnail || !dialog || typeof dialog.showModal !== "function") return;
+
+    var photo = dialog.querySelector("[data-award-photo-full]");
+    thumbnail.setAttribute("aria-haspopup", "dialog");
+    thumbnail.addEventListener("click", function(e){
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      photo.src = thumbnail.href;
+      dialog.showModal();
+      e.preventDefault();
+    });
+    dialog.addEventListener("click", function(e){
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", function(){ thumbnail.focus(); });
+  });
 
   ready(function(){
     try {

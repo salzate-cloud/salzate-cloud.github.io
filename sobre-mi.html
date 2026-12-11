@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sobre mí — Santiago Alzate</title>
 <meta name="description" content="Santiago Alzate — matemático y profesor de matemáticas.">
-<link rel="stylesheet" href="assets/styles.css?v=20261129-auditoria">
+<link rel="stylesheet" href="assets/styles.css?v=20261211-premio2">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261110b">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=20261110b">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=20261110b">
@@ -139,9 +139,18 @@
     <div class="block">
       <h2 class="section-title" data-i18n="about.awards.h3">Premios y becas</h2>
       <div class="timeline">
-        <div class="tl-item award-feature">
+        <div class="tl-item award-feature" id="premio-binghamton">
           <div class="period">2026</div>
-          <div><div class="what">Teaching Excellence Award for Student Success</div><div class="where">Binghamton University</div><div class="desc" data-i18n="about.award6.desc">Premio a la excelencia docente, otorgado por primera vez en 2026, a partir de las encuestas de los estudiantes y la recomendación del comité de premios del departamento.</div></div>
+          <div class="award-feature-content">
+            <a class="award-thumbnail" href="assets/premio-binghamton-2026.jpg" data-award-photo>
+              <img src="assets/premio-binghamton-2026-miniatura.jpg" width="180" height="320" loading="lazy" decoding="async" alt="">
+              <span class="award-sr-only" data-i18n="award.photo.open">Ampliar la foto del premio</span>
+            </a>
+            <div class="what">Teaching Excellence Award for Student Success</div>
+            <div class="where">Binghamton University</div>
+            <div class="desc" data-i18n="about.award6.desc">Premio a la excelencia docente, otorgado por primera vez en 2026, a partir de las encuestas de los estudiantes y la recomendación del comité de premios del departamento.</div>
+            <a class="award-source" href="https://wiki.mathmig.binghamton.edu/doku.php?id=news:2026:1211_teaching_awards_2026" data-i18n="award.source">Noticia oficial de Binghamton</a>
+          </div>
         </div>
         <div class="tl-item">
           <div class="period">2025</div>
@@ -188,7 +197,18 @@
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/katex/contrib/auto-render.min.js"></script>
-<script src="assets/site.js?v=20261125-cursos9"></script>
+<dialog class="award-photo-dialog" aria-labelledby="award-photo-title">
+  <div class="award-photo-bar">
+    <span id="award-photo-title" class="award-sr-only">Teaching Excellence Award for Student Success</span>
+    <a href="assets/premio-binghamton-2026.jpg" target="_blank" rel="noopener" data-i18n="award.photo.original">Ver tamaño original</a>
+    <form method="dialog">
+      <button type="submit" autofocus data-i18n="award.photo.close">Cerrar</button>
+    </form>
+  </div>
+  <img src="assets/premio-binghamton-2026-miniatura.jpg" data-award-photo-full width="1080" height="1920" alt="Teaching Excellence Award for Student Success · Santiago Alzate · Binghamton University">
+</dialog>
+
+<script src="assets/site.js?v=20261211-premio"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f01a8ad63b2411f813977c2b179aa71"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

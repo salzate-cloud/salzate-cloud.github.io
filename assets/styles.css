@@ -747,6 +747,64 @@ p .formula, dd > .formula:not(.formula-display){ padding:0; border:none; backgro
   font-family:var(--ui); font-size:0.75rem; color:var(--subtext); margin-top:3px;
 }
 .award-note.award-note-center{ margin:28px auto 0; text-align:left; }
+#premio-binghamton{ scroll-margin-top:76px; }
+
+.award-source{
+  align-self:flex-start;
+  display:inline-block;
+  margin-top:5px;
+  font-family:var(--ui); font-size:.78rem;
+}
+.award-feature-content{ display:flow-root; min-width:0; }
+.award-feature-content .award-thumbnail{ float:right; margin:0 0 6px 14px; }
+.award-thumbnail{
+  flex:none;
+  width:clamp(44px,9vw,56px);
+  margin-inline-start:auto;
+  border:1px solid var(--rule-strong);
+  border-radius:6px;
+  background:var(--raised);
+  cursor:zoom-in;
+}
+.award-thumbnail:hover{ border-color:var(--accent); box-shadow:var(--shadow-s); }
+.award-thumbnail img{ display:block; width:100%; height:auto; border-radius:5px; }
+.award-sr-only{
+  position:absolute;
+  width:1px; height:1px;
+  padding:0; margin:-1px;
+  overflow:hidden; clip-path:inset(50%);
+  white-space:nowrap;
+}
+.award-photo-dialog{
+  width:fit-content; max-width:calc(100% - 24px); max-height:90vh; max-height:90dvh;
+  padding:0;
+  border:1px solid var(--rule);
+  border-radius:12px;
+  color:var(--ink); background:var(--raised);
+  box-shadow:var(--shadow-m);
+}
+.award-photo-dialog::backdrop{ background:rgba(18,22,24,.76); }
+.award-photo-bar{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:8px 12px;
+  border-bottom:1px solid var(--rule);
+  font:600 .78rem/1.4 var(--ui);
+}
+.award-photo-bar form{ margin:0; }
+.award-photo-bar button{
+  padding:6px 12px;
+  border:1px solid var(--rule-strong);
+  border-radius:6px;
+  color:var(--ink); background:var(--paper);
+  font:inherit;
+  cursor:pointer;
+}
+.award-photo-dialog img{
+  display:block;
+  width:auto; height:auto; max-width:100%;
+  max-height:calc(90vh - 52px); max-height:calc(90dvh - 52px);
+  margin:auto;
+}
 
 @media (max-width:520px){
   .award-note{ gap:11px; padding:12px 14px; }
@@ -1017,6 +1075,10 @@ h2.section-title{font-family:var(--display);font-size:1.7rem;font-weight:500;tex
 .home-page .award-note-icon{width:30px;height:30px;color:#9b763e}
 .home-page .award-note-label{font-size:.67rem}
 .home-page .award-note-name{font-size:1.08rem}
+@media(max-width:380px){
+  .home-page .award-note{padding-inline:14px;gap:12px}
+  .home-page .award-note-icon{display:none}
+}
 .home-page .home-actions{margin-top:24px}
 .home-page .home-action-primary,.home-page .home-action-secondary{border-radius:999px}
 .def-list{gap:12px}
@@ -1029,6 +1091,7 @@ h2.section-title{font-family:var(--display);font-size:1.7rem;font-weight:500;tex
 .tl-item .period{font-size:.86rem}
 .tl-item .what{font-family:var(--display);font-size:1.14rem}
 .tl-item.award-feature{background:linear-gradient(110deg,var(--accent-wash),var(--raised));border-color:color-mix(in srgb,var(--accent) 30%,var(--rule));border-left:4px solid #b98d49;padding-left:17px}
+@media(max-width:640px){ .tl-item.award-feature{grid-template-columns:1fr;gap:3px} }
 .biblio{padding:0;list-style:none}
 .biblio li{padding:17px 20px;background:var(--raised);border:1px solid var(--rule);border-radius:12px;line-height:1.65}
 .biblio li+li{margin-top:10px}
@@ -1307,6 +1370,8 @@ html[lang="en"] .cursos-v2 .nl-desc{display:none}
 .cursos-v3 .award-note-label{display:none}
 .cursos-v3 .award-note-name{font-size:.86rem}
 .cursos-v3 .award-note-meta{font-size:.74rem}
+.cursos-v3 .award-note .award-thumbnail{width:44px}
+.cursos-v3 .award-note .award-thumbnail img{height:54px;object-fit:contain}
 /* barra: universidades + buscador en una sola fila */
 .cursos-v3 .cursos-zona{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);column-gap:18px;align-items:end}
 .cursos-v3 .cursos-zona>*{grid-column:1/-1}
