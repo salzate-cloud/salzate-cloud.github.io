@@ -90,3 +90,39 @@ b.resp{color:var(--verdeO);font-family:var(--sans)}
 .sc{font-variant:small-caps}
 .marca{color:var(--verde);font-size:.9em}
 .neutral{display:inline-block;font:700 10px/15px var(--sans);width:15px;height:15px;border-radius:50%;border:1px solid var(--teal);color:var(--teal);text-align:center;vertical-align:2px;margin-left:3px}
+
+/* Respuestas plegadas (Apéndice F) */
+details.resp-plegada{margin:.35em 0 .5em;font-size:.93em}
+details.resp-plegada>summary{cursor:pointer;display:inline-block;font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--teal);padding:2px 10px;border:1px solid #9fcfd4;border-radius:999px;background:#fff;list-style:none;user-select:none}
+details.resp-plegada>summary::-webkit-details-marker{display:none}
+details.resp-plegada>summary::before{content:"▸ ";}
+details.resp-plegada[open]>summary::before{content:"▾ ";}
+details.resp-plegada .rp-cuerpo{margin-top:6px;padding:6px 12px;background:#f2f8f8;border-left:3px solid var(--teal);border-radius:2px 6px 6px 2px}
+details.resp-plegada .rp-cuerpo>p{margin:.2em 0}
+.comprueba .ptp{font-weight:600;opacity:.75}
+
+/* Solución del problema inicial */
+details.desbloqueo{margin:12px 0 18px;border:1.5px dashed var(--verdeO);border-radius:10px;background:#fbfdfb}
+details.desbloqueo>summary{cursor:pointer;list-style:none;padding:12px 18px;font-family:var(--sans);font-weight:700;color:var(--verdeO);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+details.desbloqueo>summary::-webkit-details-marker{display:none}
+details.desbloqueo>summary small{font-weight:400;color:var(--gris);font-size:12.5px}
+details.desbloqueo[open]{border-style:solid}
+details.desbloqueo .dbody{padding:0 18px 10px}
+.pbvuelta{font-family:var(--sans);font-size:13px}
+
+/* Talleres: buscar el error del borrador */
+.borrador.jugable .mal-b{text-decoration:none;color:inherit;cursor:pointer;border-radius:3px;transition:background .15s}
+.borrador.jugable .mal-b:hover{background:#fbe9e9}
+.borrador.jugable .mal-b.visto{color:#b22222;text-decoration:underline wavy rgba(178,34,34,.45);text-underline-offset:3px;background:none;cursor:default}
+.borrador.jugable .mal-c{display:none}
+.borrador.jugable .mal-c.visto{display:inline}
+.borrador .bjuego{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-family:var(--sans);font-size:12.5px;color:#8b1a1a;margin-bottom:4px}
+.borrador .bjuego button{font:600 12px var(--sans);color:#8b1a1a;background:#fff;border:1px solid #e1a9a9;border-radius:999px;padding:2px 10px;cursor:pointer}
+.borrador.nope{animation:nope .35s}
+@keyframes nope{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* Construcciones paso a paso */
+ol.et>li.oculto-paso{display:none}
+.cpasos{display:flex;gap:8px;margin:4px 0 2px 2.4em}
+.cpasos button{font:600 13px var(--sans);color:#fff;background:#8a5600;border:0;border-radius:999px;padding:5px 14px;cursor:pointer}
+.cpasos button.sec{background:#fff;color:#8a5600;border:1px solid #d8b36e}
