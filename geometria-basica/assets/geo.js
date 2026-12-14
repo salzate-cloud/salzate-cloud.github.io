@@ -106,10 +106,11 @@
       ejes: function (o) {
         o = o || {};
         var self = this;
-        for (var x = Math.ceil(vista[0]); x <= vista[1]; x++) { if (x) { self.seg([x, vista[2]], [x, vista[3]], { c: '#e2ebe5', w: 1 }); } }
-        for (var y = Math.ceil(vista[2]); y <= vista[3]; y++) { if (y) { self.seg([vista[0], y], [vista[1], y], { c: '#e2ebe5', w: 1 }); } }
-        this.flecha([vista[0], 0], [vista[1], 0], { c: '#8a958f', w: 1.3 });
-        this.flecha([0, vista[2]], [0, vista[3]], { c: '#8a958f', w: 1.3 });
+        var tx = (vista[3] - vista[2]) / 60, ty = (vista[1] - vista[0]) / 100, x, y;
+        for (x = Math.ceil(vista[0]); x <= vista[1]; x++) { if (x) { self.seg([x, -tx], [x, tx], { c: '#a89a80', w: 1.2 }); } }
+        for (y = Math.ceil(vista[2]); y <= vista[3]; y++) { if (y) { self.seg([-ty, y], [ty, y], { c: '#a89a80', w: 1.2 }); } }
+        this.flecha([vista[0], 0], [vista[1], 0], { c: '#a89a80', w: 1.4 });
+        this.flecha([0, vista[2]], [0, vista[3]], { c: '#a89a80', w: 1.4 });
         if (o.num) {
           for (x = Math.ceil(vista[0]); x < vista[1]; x++) if (x) this.texto([x, 0], x, { dy: 13, size: 11, c: '#8a958f', it: false });
           for (y = Math.ceil(vista[2]); y < vista[3]; y++) if (y) this.texto([0, y], y, { dx: -10, size: 11, c: '#8a958f', it: false });

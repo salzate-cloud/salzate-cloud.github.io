@@ -102,59 +102,109 @@
   else iniciar();
 })();
 
-/* ---- Modo Explorar: la explicación larga se pliega (está en el libro guía) ---- */
+/* ---- Modo Explorar: lo interactivo primero; la teoría completa, plegada (está en el libro guía) ---- */
 (function () {
   'use strict';
   var hoja = document.querySelector('.hoja');
   if (!hoja || !hoja.querySelector('h2[id^="sec-"]') || !document.querySelector('.cabecera')) return;
-  var CLAVE = 'gb-modo';
-  var modo = 'explorar';
+  var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  var CLAVE = 'gb-modo', modo = 'explorar';
   try { modo = localStorage.getItem(CLAVE) || 'explorar'; } catch (e) {}
-  var bloques = [];
-  // por sección: los párrafos de prosa después del primero
-  var hijos = Array.prototype.slice.call(hoja.children), enSec = false, vistos = 0, grupo = null;
-  hijos.forEach(function (el) {
-    if (el.tagName === 'H2') { enSec = /^sec-/.test(el.id || ''); vistos = 0; grupo = null; return; }
-    if (!enSec) return;
-    var esProsa = el.tagName === 'P' && !el.classList.contains('haciaproblema');
-    if (!esProsa) { grupo = null; return; }
-    vistos++;
-    if (vistos === 1) return;
-    if (!grupo) {
-      grupo = { ps: [], boton: document.createElement('button') };
-      grupo.boton.type = 'button';
-      grupo.boton.className = 'leer-mas';
-      el.parentNode.insertBefore(grupo.boton, el);
-      bloques.push(grupo);
-      (function (g) { g.boton.addEventListener('click', function () { var abrir = g.boton.getAttribute('aria-expanded') !== 'true'; poner(g, abrir); }); })(grupo);
-    }
-    grupo.ps.push(el);
+  var ESENCIAL = /(^|\s)(definicion|teorema|corolario|postulado|proposicion|lema)(\s|$)/;
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function palabras(nodos) { return nodos.reduce(function (s, n) { return s + ((n.textContent || '').trim().split(/\s+/).length); }, 0); }
+
+  /* secciones de contenido */
+  var secciones = [], cur = null;
+  Array.prototype.slice.call(hoja.children).forEach(function (n) {
+    if (n.tagName === 'H2') { cur = null; if (/^sec-/.test(n.id || '')) { cur = { h2: n, nodos: [] }; secciones.push(cur); } return; }
+    if (cur) cur.nodos.push(n);
   });
-  function palabras(g) { return g.ps.reduce(function (s, p) { return s + (p.textContent.split(/\s+/).length); }, 0); }
-  function poner(g, abierto) {
-    g.ps.forEach(function (p) { p.classList.toggle('plegado', !abierto); });
-    g.boton.setAttribute('aria-expanded', abierto ? 'true' : 'false');
-    var min = Math.max(1, Math.round(palabras(g) / 200));
-    g.boton.textContent = abierto ? '▴ Plegar la explicación' : '📖 Leer la explicación (' + min + ' min)';
+  secciones = secciones.filter(function (s) {
+    var t = s.h2.textContent.replace(/^[\dA-Z]+(\.\d+)*\s*/, '');
+    return !/^(De vuelta al problema|Taller|Back to the problem|Workshop)/i.test(t) && !s.nodos.some(function (n) { return n.matches('details.desbloqueo'); });
+  });
+
+  secciones.forEach(function (s) {
+    var rec = [], explora = [], fichas = [], practica = [], teoria = [], ficha = null;
+    s.nodos.forEach(function (n) {
+      if (n.matches('.recorrido')) { rec.push(n); ficha = null; return; }
+      if (n.matches('.ejemplitos, .comprueba')) { practica.push(n); ficha = null; return; }
+      if (n.matches('.caja') && ESENCIAL.test(n.className)) { ficha = { caja: n, pruebas: [], demo: null }; fichas.push(ficha); return; }
+      if (ficha && n.matches('details.prueba')) { ficha.pruebas.push(n); return; }
+      if (ficha && n.matches('.applet.demo') && n.getAttribute('data-demo') === ficha.caja.id && !ficha.demo) { ficha.demo = n; return; }
+      ficha = null;
+      if (n.matches('.applet, .caja.construccion')) { explora.push(n); return; }
+      teoria.push(n);
+    });
+    s.rec = rec; s.explora = explora; s.fichas = fichas; s.practica = practica; s.teoria = teoria;
+    // envolturas
+    if (explora.length) {
+      s.wExp = el('div', 'ex-bloque ex-explora', '<div class="ex-tit"><span>🔍</span>' + (EN ? 'Explore' : 'Explore') + '</div>');
+    }
+    if (fichas.length) {
+      s.wEse = el('div', 'ex-bloque ex-esencial', '<div class="ex-tit"><span>⭐</span>' + (EN ? 'The essentials' : 'Lo esencial') + '</div>');
+      fichas.forEach(function (f) {
+        f.w = el('div', 'ex-ficha');
+        if (f.demo) {
+          f.bot = el('button', 'ex-vdemo', EN ? '▶ Step-by-step proof' : '▶ Demostración paso a paso');
+          f.bot.type = 'button';
+          f.bot.addEventListener('click', function () { var ver = f.demo.hidden; f.demo.hidden = !ver; f.bot.classList.toggle('abierto', ver); f.bot.textContent = ver ? (EN ? '▴ Hide the proof' : '▴ Ocultar la demostración') : (EN ? '▶ Step-by-step proof' : '▶ Demostración paso a paso'); if (ver) window.dispatchEvent(new Event('resize')); });
+        }
+      });
+    }
+    if (teoria.length) {
+      var min = Math.max(1, Math.round(palabras(teoria) / 200));
+      s.wTeo = el('details', 'ex-teoria', '<summary><span class="ex-tt">' + (EN ? '📖 The full theory of this section, as in the book' : '📖 La teoría completa de la sección, como en el libro') + '</span><small>' + (EN ? 'explanations, examples and figures · ' : 'explicaciones, ejemplos y figuras · ') + min + ' min</small></summary>');
+    }
+  });
+
+  function armar(s) {
+    var tras = s.h2, poner = function (n) { tras.parentNode.insertBefore(n, tras.nextSibling); tras = n; };
+    s.rec.forEach(poner);
+    if (s.wExp) { poner(s.wExp); s.explora.forEach(function (n) { s.wExp.appendChild(n); }); }
+    if (s.wEse) {
+      poner(s.wEse);
+      s.fichas.forEach(function (f) {
+        s.wEse.appendChild(f.w); f.w.appendChild(f.caja); f.pruebas.forEach(function (p) { f.w.appendChild(p); });
+        if (f.demo) { f.w.appendChild(f.bot); f.w.appendChild(f.demo); f.demo.hidden = !f.bot.classList.contains('abierto'); }
+      });
+    }
+    s.practica.forEach(poner);
+    if (s.wTeo) { poner(s.wTeo); s.teoria.forEach(function (n) { s.wTeo.appendChild(n); }); }
+  }
+  function desarmar(s) {
+    var tras = s.h2;
+    s.nodos.forEach(function (n) { tras.parentNode.insertBefore(n, tras.nextSibling); tras = n; n.hidden = false; });
+    [s.wExp, s.wEse, s.wTeo].forEach(function (w) { if (w && w.parentNode) w.parentNode.removeChild(w); });
   }
   function aplicar() {
     document.body.classList.toggle('modo-explorar', modo === 'explorar');
-    bloques.forEach(function (g) { poner(g, modo !== 'explorar'); g.boton.hidden = modo !== 'explorar'; });
+    secciones.forEach(modo === 'explorar' ? armar : desarmar);
     barra.querySelectorAll('button').forEach(function (b) { b.classList.toggle('activo', b.getAttribute('data-m') === modo); });
   }
-  var barra = document.createElement('div');
-  barra.className = 'modo-barra';
-  barra.innerHTML = '<span>¿Cómo quiere estudiar?</span>' +
-    '<button type="button" data-m="explorar">🧭 Explorar <small>ejemplos, figuras que se mueven y ejercicios</small></button>' +
-    '<button type="button" data-m="leer">📖 Leer todo <small>con la explicación completa, como en el libro</small></button>';
+  /* un enlace a algo plegado lo abre */
+  function abrirHacia(id) {
+    var t = id && document.getElementById(id); if (!t) return;
+    var d = t.closest('details.ex-teoria'); if (d && !d.open) d.open = true;
+    var dm = t.closest('.applet.demo[hidden]'); if (dm) { var f = dm.closest('.ex-ficha'), b = f && f.querySelector('.ex-vdemo'); if (b) b.click(); }
+    var pr = t.closest('details.prueba'); if (pr && !pr.open) pr.open = true;
+  }
+  window.addEventListener('hashchange', function () { abrirHacia(decodeURIComponent(location.hash.slice(1))); var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); });
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) abrirHacia(decodeURIComponent(a.getAttribute('href').slice(1))); }, true);
+
+  var barra = el('div', 'modo-barra');
+  barra.innerHTML = '<span>' + (EN ? 'How do you want to study?' : '¿Cómo quiere estudiar?') + '</span>' +
+    '<button type="button" data-m="explorar">🧭 ' + (EN ? 'Explore' : 'Explorar') + ' <small>' + (EN ? 'interactive first; the theory, folded' : 'lo interactivo primero; la teoría, plegada') + '</small></button>' +
+    '<button type="button" data-m="leer">📖 ' + (EN ? 'Read everything' : 'Leer todo') + ' <small>' + (EN ? 'in the order of the book' : 'en el orden del libro') + '</small></button>';
   var cab = document.querySelector('.cabecera');
   cab.parentNode.insertBefore(barra, cab.nextSibling);
   barra.addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-m]');
-    if (!b) return;
+    var b = e.target.closest('button[data-m]'); if (!b) return;
     modo = b.getAttribute('data-m');
     try { localStorage.setItem(CLAVE, modo); } catch (er) {}
     aplicar();
   });
   aplicar();
+  if (location.hash) { var id0 = decodeURIComponent(location.hash.slice(1)); abrirHacia(id0); var t0 = document.getElementById(id0); if (t0) { var ir0 = function () { t0.scrollIntoView(); }; setTimeout(ir0, 80); window.addEventListener('load', function () { setTimeout(ir0, 250); }); } }
 })();
