@@ -300,6 +300,16 @@
     "courses.notes.calcvec.interactivo": "Interactive book",
     "courses.material.date.20261125": "Nov 25, 2026",
     "courses.histmat": "History of Mathematics",
+    "courses.group.guiasDocente": "Teacher's guides",
+    "courses.material.date.20261214": "Dec 14, 2026",
+    "courses.notes.hm.taller.u1": "Workshop · Unit 1",
+    "courses.notes.hm.taller.u2": "Workshop · Unit 2",
+    "courses.notes.hm.taller.u34": "Workshop · Units 3 and 4",
+    "courses.notes.hm.taller.u5": "Workshop · Unit 5",
+    "courses.notes.hm.guia.u1": "Teacher's guide · Unit 1",
+    "courses.notes.hm.guia.u2": "Teacher's guide · Unit 2",
+    "courses.notes.hm.guia.u34": "Teacher's guide · Units 3 and 4",
+    "courses.notes.hm.guia.u5": "Teacher's guide · Unit 5",
     "courses.fundamentos": "Foundations of Mathematics",
     "courses.cnote.soon": "Course materials will be posted soon.",
     "courses.sem.next": "Next semester · 2027-1",
@@ -1197,7 +1207,7 @@
         gs.sort(function(a,b){var ta=(a.className.match(/ng-(\w+)/)||[])[1],tb=(b.className.match(/ng-(\w+)/)||[])[1];return ((ORD[ta]==null?9:ORD[ta])-(ORD[tb]==null?9:ORD[tb]))||(a._i-b._i);});
         gs.forEach(function(g){cats.appendChild(g);
           var ls=g.querySelectorAll(".notes-links a"), pr=Array.prototype.filter.call(ls,function(a){return /^material\//.test(a.getAttribute("href")||"")&&!a.hasAttribute("data-abierto");}),
-            web2=Array.prototype.filter.call(ls,function(a){var h=a.getAttribute("href")||""; return !/\.pdf/i.test(h)&&!/^https?:/i.test(h)&&h.indexOf("#")<0&&!/^material\//.test(h)&&!/\/ver\//.test(h)&&!/\/sim\d+\.html$/.test(h);});
+            web2=Array.prototype.filter.call(ls,function(a){var h=a.getAttribute("href")||""; return !/\.pdf/i.test(h)&&!/^https?:/i.test(h)&&h.indexOf("#")<0&&!/^material\//.test(h)&&!/\/ver\//.test(h)&&!/\/sim\d+\.html$/.test(h)&&!/guia-docente/.test(h);});
           if(pr.length&&pr.length===ls.length-web2.length){g.classList.add("ng-clave"); var s=g.querySelector(".ng-title"), c=document.createElement("span");
             c.className="ng-clave-ico"; c.title="Se abre con la contraseña del curso"; c.setAttribute("aria-label",c.title);
             c.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
@@ -1212,7 +1222,7 @@
       }
       /* accesos destacados: lo interactivo (libros web, diapositivas, quiz) */
       var web=Array.prototype.filter.call(fila.querySelectorAll(".notes-links a"),function(a){
-        var h=a.getAttribute("href")||""; return !/\.pdf(\?|#|$)/i.test(h)&&!/^https?:/i.test(h)&&h.indexOf("#")<0&&!/^material\//.test(h)&&!/\/ver\//.test(h)&&!/\/sim\d+\.html$/.test(h);
+        var h=a.getAttribute("href")||""; return !/\.pdf(\?|#|$)/i.test(h)&&!/^https?:/i.test(h)&&h.indexOf("#")<0&&!/^material\//.test(h)&&!/\/ver\//.test(h)&&!/\/sim\d+\.html$/.test(h)&&!/guia-docente/.test(h);
       });
       var rango=function(a){var h=(a.getAttribute("href")||"")+((a.querySelector("span[data-i18n]")||{}).getAttribute?a.querySelector("span[data-i18n]").getAttribute("data-i18n"):"");
         return /quiz/i.test(h)?2:/diapos|clase\//.test(h)?1:0;};
