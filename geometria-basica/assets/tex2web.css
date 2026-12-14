@@ -200,3 +200,35 @@ details.pv-idea summary{cursor:pointer;font:700 14px var(--sans);color:#8a5600}
 .pv-fila{flex-direction:row;flex-wrap:wrap}
 .pv-fila .pv-op{flex:1 1 140px}
 .pv-op.elegida{border-color:var(--ambar);background:#fff6e2}
+
+/* Ejemplitos */
+.ejemplitos:empty{display:none}
+.ejemplitos{margin:1.4em 0 1.6em;border:1.5px solid #c9dfd1;border-radius:12px;background:linear-gradient(#f8fcf9,#fff);overflow:hidden;font-family:var(--sans)}
+.ejemplitos.dominado{border-color:#7fbf98}
+.ej-cab{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:9px 16px;background:#eef6f1;border-bottom:1px solid #d6e8dc}
+.ej-cab span{font-weight:700;color:var(--verdeO);font-size:15px}
+.ej-cab small{color:var(--gris);font-size:12px;flex:1}
+.ej-racha{font-size:12.5px;color:#8a5600}
+.ej-cuerpo{display:flex;gap:18px;padding:12px 16px 14px;align-items:flex-start}
+.ej-izq{flex:1;min-width:0}
+.ej-enun{font-family:var(--serif);font-size:1.03em;line-height:1.55;margin-bottom:10px}
+.ej-fig{flex:0 0 auto;max-width:42%}
+.ej-svg{display:block;width:100%;height:auto}
+.ej-lbl{font:italic 15px var(--serif);fill:#1d2420;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.ej-lbl.dato{font-style:normal;font-family:var(--sans);font-size:13px;font-weight:600;fill:#006e78}
+.ej-lbl.inc{font-size:16px;font-weight:700;fill:#c47800}
+.ej-resp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ej-resp input{width:110px;font:600 15px var(--sans);padding:6px 9px;border:1.5px solid #b8d4c2;border-radius:8px}
+.ej-resp input.ok{border-color:#2e9a5a;background:#effaf3}
+.ej-resp input.mal{border-color:#c0392b;background:#fdf1f1}
+.ej-resp em{font-style:normal;color:var(--gris);font-size:13px;margin-right:4px}
+.ej-btn{font:600 13.5px var(--sans);color:#fff;background:var(--verde);border:0;border-radius:999px;padding:7px 15px;cursor:pointer}
+.ej-sec{font:600 12.5px var(--sans);color:var(--verdeO);background:#fff;border:1px solid #c9dfd1;border-radius:999px;padding:5px 11px;cursor:pointer}
+.ej-fb{min-height:1.2em;font-size:13.5px;margin-top:8px}
+.ej-fb.ok{color:var(--verdeO);font-weight:600}
+.ej-fb.mal{color:#8b1a1a}
+.ej-fb.pista{color:#8a5600}
+.ej-pasos{margin:8px 0 0;padding-left:1.4em;font-family:var(--serif);font-size:.98em}
+.ej-pasos li{margin:.2em 0;animation:ejentra .3s}
+@keyframes ejentra{from{opacity:0;transform:translateY(-3px)}to{opacity:1}}
+@media (max-width:640px){.ej-cuerpo{flex-direction:column-reverse}.ej-fig{max-width:100%;align-self:center}}
