@@ -2,7 +2,7 @@
    → teorema → retos, sobre una sola escena. Cada .recorrido[data-sec] se llena si hay uno registrado. */
 (function () {
   'use strict';
-  var R = {};
+  var R = window.RECORRIDOS = window.RECORRIDOS || {};
   var DPR = Math.min(window.devicePixelRatio || 1, 2);
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function fmt(x, d) { return (Math.round(x * Math.pow(10, d || 0)) / Math.pow(10, d || 0)).toFixed(d || 0).replace('.', ','); }
@@ -21,7 +21,7 @@
     raiz.innerHTML = '';
     var cab = h('div', 'rc2-cab', '<div class="rc2-tit"><span>🎭</span><div><b>Recorrido: el teatro circular</b><small>Descubra el teorema del ángulo inscrito antes de leerlo · unos 10 minutos</small></div></div>');
     var pasosNav = h('ol', 'rc2-nav');
-    ETAPAS.forEach(function (t, i) { var li = h('li', null, '<span>' + (i + 1) + '</span>' + t); li.addEventListener('click', function () { if (i <= maxEtapa()) ir(i); }); pasosNav.appendChild(li); });
+    ETAPAS.forEach(function (t, i) { var li = h('li', null, '<span>' + (i + 1) + '</span>' + t); li.addEventListener('click', function () { ir(i); }); pasosNav.appendChild(li); });
     cab.appendChild(pasosNav);
     raiz.appendChild(cab);
     var cuerpo = h('div', 'rc2-cuerpo');
@@ -197,7 +197,7 @@
     function boton(txt, fn, cls) { var b = h('button', 'rc2-btn' + (cls ? ' ' + cls : ''), txt); b.type = 'button'; b.addEventListener('click', fn); return b; }
     function ir(i) {
       st.etapa = i; st.maxVista = Math.max(st.maxVista || 0, i); guardar();
-      Array.prototype.forEach.call(pasosNav.children, function (li, k) { li.className = k === i ? 'actual' : k <= maxEtapa() ? 'visto' : ''; });
+      Array.prototype.forEach.call(pasosNav.children, function (li, k) { li.className = k === i ? 'actual' : 'visto'; });
       st.verCentral = i >= 2 && i !== 0; st.libreAB = i >= 3; st.pDentro = false; st.prueba = 0; alMover = function () {};
       texto.innerHTML = '';
       [etapa1, etapa2, etapa3, etapa4, etapa5][i]();
@@ -222,11 +222,10 @@
         var a = angInscrito();
         if (st.notas.some(function (n) { return Math.abs(norm(n.t - st.p + Math.PI) - Math.PI) < rad(25); })) { aviso.textContent = 'Ese asiento está muy cerca de uno ya anotado: muévase más.'; return; }
         st.notas.push({ t: st.p, a: a }); pintarTabla(); aviso.textContent = '';
-        if (st.notas.length >= 3) sigue.hidden = false;
       });
       var aviso = h('p', 'rc2-aviso');
-      var sigue = boton('¿Qué observa? →', function () { ir(2); }, 'prim');
-      sigue.hidden = st.notas.length < 3;
+      var insiste = false, sigue = boton('¿Qué observa? →', function () { if (st.notas.length < 3 && !insiste) { insiste = true; aviso.textContent = 'Conviene anotar al menos 3 asientos (lleva ' + st.notas.length + '). Si quiere seguir de todos modos, pulse otra vez.'; return; } ir(2); }, 'prim');
+      
       function pintarTabla() { tb.innerHTML = st.notas.map(function (n, i) { return '<tr><td>' + (i + 1) + '</td><td>' + fmt(n.a, 1) + '°</td></tr>'; }).join(''); }
       pintarTabla();
       texto.appendChild(anotar); texto.appendChild(tabla); texto.appendChild(aviso); texto.appendChild(sigue);
@@ -326,6 +325,6 @@
       try { f(el); } catch (e) { if (window.console) console.error('recorrido', e); }
     });
   }
-  window.RECORRIDOS = R;
+  window.RECORRIDOS = R; window.RECORRIDOS_INICIAR = iniciar;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
