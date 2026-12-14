@@ -299,6 +299,12 @@
     "courses.status.new": "New",
     "courses.notes.calcvec.interactivo": "Interactive book",
     "courses.material.date.20261125": "Nov 25, 2026",
+    "courses.histmat": "History of Mathematics",
+    "courses.material.date.20261213": "Dec 13, 2026",
+    "courses.notes.hm.u1": "Unit 1 · Egypt and Babylon",
+    "courses.notes.hm.u2": "Unit 2 · Classical Greece",
+    "courses.notes.hm.u34": "Units 3 and 4 · From India and Baghdad to the Renaissance",
+    "courses.notes.hm.u5": "Unit 5 · Moments of modern mathematics",
     "courses.algebra": "Linear Algebra",
     "courses.notes.algebra.libro": "Full course book",
     "courses.calc-combo": "Multivariable Calculus",
@@ -1134,7 +1140,7 @@
   var SIMB={"courses.calc1":"∫","courses.discrete1":"∑","courses.discrete2":"⊕","courses.discrete3":"∀","courses.logic":"∴",
     "courses.numerical":"≈","courses.analysis2":"ℱ","courses.geometry":"△","courses.calcdif":"f′","courses.geovec":"→",
     "courses.calcint":"∫","courses.calcvec":"∇","courses.algebra":"⊗","courses.calc-combo":"∇","courses.math226":"∫","courses.math227":"Σ",
-    "courses.math224":"∂","courses.math147":"x̄"};
+    "courses.math224":"∂","courses.math147":"x̄","courses.histmat":"π"};
   var ICO={
     libro:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5V4.5"/><path d="M9 7h7"/>',
     notas:'<path d="M6 2h9l3 3v17H6z"/><path d="M15 2v3h3"/><path d="M9 11h6M9 15h6"/>',
@@ -1323,6 +1329,7 @@
     "courses.geometry":'<path d="M16 4L4 26h24z" '+F+'/><path d="M16 4L4 26h24z"/><circle cx="16" cy="18.4" r="6.6"/><path d="M16 26V4" stroke-dasharray="1.5 2" stroke-opacity=".6"/><circle cx="16" cy="18.4" r="1.3" fill="currentColor" stroke="none"/>',
     "courses.calcdif":'<path d="M4 27h24M6 29V4"/><path d="M7 24c6-1 9-12 13-14 3-1.5 5 0 7 2"/><path d="M9 22L29 6" stroke-opacity=".7"/><circle cx="19" cy="10.4" r="2" fill="currentColor" stroke="none"/>',
     "courses.geovec":'<path d="M8 22V5M8 22l17 0M8 22l-5 6" stroke-opacity=".55"/><path d="M8 22l14-11"/><path d="M22 11l-5.2.6M22 11l-2.2 4.8"/><path d="M22 11v11M22 22h-14" stroke-dasharray="1.4 1.8" stroke-opacity=".6"/><circle cx="22" cy="11" r="1.6" fill="currentColor" stroke="none"/>',
+    "courses.histmat":'<path d="M8 5h16a3 3 0 0 1 0 6H8z" '+F+'/><path d="M8 5h16a3 3 0 0 1 0 6M8 5a3 3 0 0 0 0 6v16h16a3 3 0 0 0 0-6"/><path d="M8 27a3 3 0 0 1 0-6h16"/><path d="M12 15h9M12 18h6" stroke-opacity=".7"/>',
     "courses.calcvec":'<path d="M5 26c3-8 8-12 13-13s8-5 9-9"/><path d="M5 18c3-4 6-6 10-6"/><circle cx="20" cy="20" r="5"/><path d="M20 15v2M25 20h-2M20 25v-2M15 20h2"/>',
     "courses.calcint":'<path d="M4 27h24"/><path d="M7 27v-9h4v-5h4v-3h4v1h4v4h3v12z" '+F+'/><path d="M7 27v-9h4v-5h4v-3h4v1h4v4h3v12" stroke-opacity=".55"/><path d="M5 21c5-12 12-14 16-11s5 6 7 8"/>',
     "courses.algebra":'<path d="M6 6l20 4-4 16-20-4z" '+F+'/><path d="M6 6l20 4-4 16-20-4zM16 8l-4 16M4 14l20 4"/><path d="M9 4H6v24h3M23 4h3v24h-3" stroke-opacity="0"/>',
