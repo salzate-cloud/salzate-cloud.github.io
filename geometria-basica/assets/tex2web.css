@@ -127,3 +127,25 @@ ol.et>li.oculto-paso{display:none}
 .cpasos{display:flex;gap:8px;margin:4px 0 2px 2.4em}
 .cpasos button{font:600 13px var(--sans);color:#fff;background:#8a5600;border:0;border-radius:999px;padding:5px 14px;cursor:pointer}
 .cpasos button.sec{background:#fff;color:#8a5600;border:1px solid #d8b36e}
+
+/* Construcciones con regla y compás */
+.rc{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px 18px;margin:.6em 0 .2em;align-items:start}
+.rc-lienzo{grid-column:1;grid-row:1;background:#fffdf7;border:1px solid #e3d3ad;border-radius:8px;overflow:hidden;touch-action:none}
+.rc-svg{display:block;width:100%;height:auto;user-select:none}
+.rc-pasos{grid-column:2;grid-row:1}
+.rc-pasos ol.et{margin:0;padding-left:2.2em}
+.rc-pasos ol.et>li{cursor:pointer;opacity:.5;padding:4px 6px;border-radius:6px;transition:opacity .2s,background .2s;font-size:.95em}
+.rc-pasos ol.et>li.rc-hecho{opacity:.85}
+.rc-pasos ol.et>li.rc-actual{opacity:1;background:#fff3d6;box-shadow:inset 3px 0 0 #c47800}
+.rc-ctrl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rc-ctrl button{font:600 13px var(--sans);color:#fff;background:#8a5600;border:0;border-radius:999px;padding:6px 15px;cursor:pointer}
+.rc-ctrl button.sec,.rc-ctrl .rc-ant{background:#fff;color:#8a5600;border:1px solid #d8b36e}
+.rc-ctrl button:disabled{opacity:.55;cursor:default}
+.rc-est{font:12.5px var(--sans);color:var(--gris)}
+.rc-par{font:600 13px var(--sans);color:#8a5600;display:flex;gap:6px;align-items:center}
+.rc-nota{grid-column:1/-1;font:12.5px var(--sans);color:var(--gris);font-style:italic}
+.rc-aviso{grid-column:1/-1;font:600 13px var(--sans);color:#b22222}
+.rc-lbl{font:italic 22px var(--serif);paint-order:stroke;stroke:#fffdf7;stroke-width:4px;stroke-linejoin:round}
+.rc-libre{cursor:grab}
+.rc-libre:active{cursor:grabbing}
+@media (max-width:760px){.rc{grid-template-columns:1fr}.rc-ctrl{grid-row:2}.rc-pasos{grid-column:1;grid-row:3}.rc-nota{grid-row:4}}

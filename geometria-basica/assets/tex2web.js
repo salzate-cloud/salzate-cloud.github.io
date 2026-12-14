@@ -96,7 +96,7 @@
 
   function iniciar() {
     Array.prototype.forEach.call(document.querySelectorAll('.borrador'), prepararBorrador);
-    Array.prototype.forEach.call(document.querySelectorAll('.caja.construccion'), prepararConstruccion);
+    Array.prototype.forEach.call(document.querySelectorAll('.caja.construccion:not([data-rc])'), prepararConstruccion);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
   else iniciar();
