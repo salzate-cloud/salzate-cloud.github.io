@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Egyptian+Hieroglyphs&family=Noto+Sans+Brahmi&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Devanagari&display=swap" rel="stylesheet">
 <script>
-window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},
+window.MathJax={tex:{macros:{sen:'\\operatorname{sen}'},inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},
 startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>document.body.classList.add('mj'))}};
 </script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
@@ -65,6 +65,11 @@ th{font-weight:600;color:var(--gd);font-size:13.5px}
 .grow{cursor:pointer;transition:background .2s}.grow:hover{background:rgba(2,105,55,.06)}.grow.on{background:rgba(2,105,55,.14)}.grow.on td:first-child{font-weight:600;color:var(--gd)}
 td.err{color:var(--c);font-weight:600}
 svg{display:block;max-width:100%}
+.figbox>svg,.figbox>.fsv{flex:1 1 auto;min-height:0;width:100%;overflow:hidden}
+/* estilo TikZ: trazos finos y uniones redondeadas */
+.figbox svg :is(line,path,polyline,polygon,circle,ellipse,rect){stroke-linecap:round;stroke-linejoin:round}
+.figbox svg [stroke-width="2"]{stroke-width:1.5}.figbox svg [stroke-width="2.5"]{stroke-width:1.7}.figbox svg [stroke-width="3"]{stroke-width:2}.figbox svg [stroke-width="4"]{stroke-width:2.6}
+.figbox svg .tkl,.figbox svg .tkl *{pointer-events:none;stroke-linecap:butt}
 mjx-container svg{display:inline;max-width:none}
 mjx-container[display="true"]{margin:.3em 0!important}
 .cun{fill:currentColor;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;color:var(--cun)}
@@ -642,7 +647,7 @@ kbd{font:600 12px "IBM Plex Sans";border:1px solid var(--line);border-radius:4px
  <p class="sm f">Euclides lo evita hasta I.29. Los intentos de demostrarlo (Ptolomeo, Proclo, Ibn al-Haytham, Saccheri) desembocan en las geometrías no euclidianas (Gauss, Bolyai, Lobachevski, s. XIX).</p>
 </div>
 <div class="col"><div class="figbox">
- <svg id="elSvg" viewBox="0 0 520 130" aria-label="Los trece libros"></svg>
+ <svg id="elSvg" viewBox="0 0 520 150" aria-label="Los trece libros"></svg>
  <div id="elInfo" class="box" style="background:var(--bg);margin:0"></div>
 </div></div></div>
 </section>
@@ -966,11 +971,104 @@ function digit(n,x0){let g='',x=x0;const t=Math.floor(n/10),u=n%10;if(n===0)retu
 function cune(digs,opt={}){let x=4,g='';digs.forEach((d,i)=>{if(opt.mark!=null&&i===opt.mark&&i>0){g+=`<text x="${x-2}" y="38" font-size="22" stroke="none" fill="var(--c)">;</text>`;x+=10}const o=digit(d,x);g+=o.g;x+=o.w+(i<digs.length-1?12:0)});
  const W=Math.max(x+4,30),h=opt.h||56;return`<svg class="cun" viewBox="0 0 ${W} 42" height="${h}" width="${W*h/42}" role="img" aria-label="numeral cuneiforme" style="display:inline-block">${g}</svg>`}
 
+/* ---------- Etiquetas de figuras en LaTeX (estilo TikZ) ----------
+   Todo <text> dentro de un SVG de figura se recompone con MathJax:
+   letras sueltas y fórmulas en modo matemático, palabras en \text{}.
+   Un texto que contenga ⟪...⟫ se interpreta como TeX explícito. */
+const TKX=(()=>{
+ const GR={'α':'\\alpha','β':'\\beta','γ':'\\gamma','δ':'\\delta','ε':'\\varepsilon','ζ':'\\zeta','η':'\\eta','θ':'\\theta','ι':'\\iota','κ':'\\kappa','λ':'\\lambda','μ':'\\mu','ν':'\\nu','ξ':'\\xi','π':'\\pi','ρ':'\\rho','σ':'\\sigma','τ':'\\tau','υ':'\\upsilon','φ':'\\varphi','ϕ':'\\phi','χ':'\\chi','ψ':'\\psi','ω':'\\omega','Γ':'\\Gamma','Δ':'\\Delta','Θ':'\\Theta','Λ':'\\Lambda','Ξ':'\\Xi','Π':'\\Pi','Σ':'\\Sigma','Φ':'\\Phi','Ψ':'\\Psi','Ω':'\\Omega',
+  '·':'\\cdot ','×':'\\times ','≈':'\\approx ','≤':'\\le ','≥':'\\ge ','≠':'\\ne ','∞':'\\infty ','…':'\\ldots ','°':'^{\\circ}','′':"'",'−':'-','–':'-','±':'\\pm ','→':'\\to ','⇒':'\\Rightarrow ','∈':'\\in ','∠':'\\angle ','⊥':'\\perp ','∥':'\\parallel ','√':'\\sqrt','²':'^{2}','³':'^{3}','¹':'^{1}','⁴':'^{4}','ⁿ':'^{n}','½':'\\tfrac12','⅓':'\\tfrac13','¼':'\\tfrac14','%':'\\%','#':'\\#','&':'\\&','{':'\\{','}':'\\}','~':'\\sim ','∑':'\\sum ','∫':'\\int ','ℝ':'\\mathbb{R}','ℚ':'\\mathbb{Q}','ℕ':'\\mathbb{N}','ℤ':'\\mathbb{Z}'};
+ const SUB='₀₁₂₃₄₅₆₇₈₉';const FN=/^(sen|sin|cos|tan|cot|log|ln|lim|max|min|mod|exp|crd|mcd)$/;
+ const mathConv=s=>{s=s.replace(/[{}]/g,c=>'\\'+c);
+  const rad=(m,i)=>m.replace(i?/∛\(([^()]*)\)|∛(\d+(?:[.,]\d+)?|[A-Za-z])/g:/√\(([^()]*)\)|√(\d+(?:[.,]\d+)?|[A-Za-z])/g,(q,a,b)=>(i?'\\sqrt[3]{':'\\sqrt{')+(a!==undefined?a:b)+'}');
+  s=rad(rad(s,1),0).replace(/∛/g,'\\sqrt[3]{\\,}').replace(/√/g,'\\sqrt{\\,}');
+  s=s.replace(/[₀-₉]+/g,m=>'_{'+[...m].map(c=>SUB.indexOf(c)).join('')+'}');
+  s=s.replace(/\b(sin|cos|tan|cot|log|ln|lim|max|min|exp)\b/g,'\\$1 ').replace(/\b(sen|crd|mcd|mod)\b/g,'\\operatorname{$1}');
+  let o='';for(const ch of s)o+=(GR[ch]!==undefined&&!'{}√'.includes(ch))?GR[ch]:ch;
+  return o.replace(/(\d),(\d)/g,'$1{,}$2')};
+ const esc=s=>s.replace(/[\\{}$&#%_^~]/g,c=>'\\'+c);
+ function auto(t){t=t.replace(/\s+/g,' ').trim();if(!t)return'';
+  if(/[⟪⟫]/.test(t)){return t.split(/[⟪⟫]/).map((p,i)=>i%2?p:(p.trim()?`\\text{${esc(p)}}`:(p?'\\ ':''))).join('')}
+  const toks=t.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+|[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g)||[];
+  const isW=w=>/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+$/.test(w)&&((w.length>=2&&!FN.test(w)&&!/^[A-Z]{2,3}$/.test(w))||/^[IVXL]{2,}$/.test(w)||w==='I');
+  const k=toks.map(w=>isW(w)?'t':'m');
+  const anyT=k.includes('t');for(let i=0;i<toks.length-1;i++)if(anyT&&/^(s|c|p|fl|ca|ss|cf)$/.test(toks[i])&&/^\.(\s|$)/.test(toks[i+1])&&(i===0||/\(\s*$|\s$/.test(toks[i-1]))){toks[i]+='.';toks[i+1]=toks[i+1].slice(1);k[i]='t'}for(let i=0;i<toks.length;i++)if(anyT&&k[i]==='m'&&/^[yoeau]$/.test(toks[i])){const pv=toks[i-1]||'',nx=toks[i+1]||'';if(/\s$/.test(pv)&&/^\s/.test(nx))k[i]='t'}
+  for(let i=0;i<toks.length;i++)if(k[i]==='m'&&/^\s+$/.test(toks[i])&&k[i-1]==='t'&&k[i+1]==='t')k[i]='t';
+  for(let i=0;i<toks.length;i++)if(k[i]==='m'&&/^[\s.,:;!?()«»"'–—-]+$/.test(toks[i])&&k[i-1]==='t'&&(k[i+1]==='t'||i===toks.length-1)&&!/\d/.test(toks[i]))k[i]='t';
+  for(let i=0;i<toks.length;i++)if(k[i]==='m'&&/^[IVXLC]+$/.test(toks[i])){const pv=toks[i-2]||'',nx=toks[i+2]||'';if((k[i-2]==='t'&&/^[IVXLC]+$/.test(pv))||(k[i+2]==='t'&&/^[IVXLC]+$/.test(nx)))k[i]='t'}
+  for(let i=0;i<toks.length;i++)if(k[i]==='m'&&/^[\s–—-]+$/.test(toks[i])&&k[i-1]==='t'&&k[i+1]==='t')k[i]='t';
+  for(let i=0;i<toks.length-1;i++)if(k[i]==='m'&&k[i+1]==='t'){const mm=toks[i].match(/[\s(«"¿¡]*[(«"¿¡][\s(«"¿¡]*$/);if(mm&&mm[0].length<toks[i].length){toks[i+1]=mm[0]+toks[i+1];toks[i]=toks[i].slice(0,-mm[0].length)}}
+  for(let i=1;i<toks.length;i++)if(k[i]==='m'&&k[i-1]==='t'){const mm=toks[i].match(/^[\s:;,.]*[:;,.]\s*/);if(mm&&mm[0].length<toks[i].length){toks[i-1]+=mm[0];toks[i]=toks[i].slice(mm[0].length)}}
+  let out='',i=0;while(i<toks.length){let j=i,s='';while(j<toks.length&&k[j]===k[i])s+=toks[j++];
+   if(k[i]==='t')out+=`\\text{${esc(s)}}`;else{const lead=/^\s/.test(s)&&i>0,trail=/\s$/.test(s)&&j<toks.length;const m=mathConv(s.trim());out+=(lead?'\\ ':'')+m+(trail?'\\ ':'')}i=j}
+  return out}
+ const CACHE=new Map();
+ function render(tex){if(CACHE.has(tex))return CACHE.get(tex);let r=null;
+  try{const c=MathJax.tex2svg(tex,{display:false});const s=c.querySelector('svg');if(s&&!c.querySelector('[data-mjx-error],merror,[fill="red"]')){
+    const defs={};s.querySelectorAll('defs path').forEach(p=>defs[p.id]=p.getAttribute('d'));s.querySelectorAll('defs').forEach(d=>d.remove());
+    s.querySelectorAll('use').forEach(u=>{const id=(u.getAttribute('xlink:href')||u.getAttribute('href')||'').slice(1);const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',defs[id]||'');for(const a of u.attributes)if(!/href|^x$|^y$/.test(a.name))p.setAttribute(a.name,a.value);const x=+u.getAttribute('x')||0,y=+u.getAttribute('y')||0;if(x||y)p.setAttribute('transform',`translate(${x},${y})`+(u.getAttribute('transform')||''));u.replaceWith(p)});
+    const g0=s.querySelector('g');if(g0){g0.removeAttribute('stroke');g0.removeAttribute('stroke-width')}const vb=s.getAttribute('viewBox').split(/\s+/).map(Number);r={vb,html:s.innerHTML}}}catch(e){}
+  CACHE.set(tex,r);return r}
+ const SKIP=/[֐-ࣿऀ-ॿ⺀-鿿가-힯]|[\uD808-\uD80D]|\uD804|\uD834[\uDF60-\uDF7F]|\uD835[\uDF60-\uDF7F]/;
+ const NS='http://www.w3.org/2000/svg';
+ function conv(t){if(t.closest('.tkl'))return;const ff=(t.getAttribute('font-family')||'')+(t.getAttribute('style')||'');
+  const raw=t.textContent;if(!raw.trim()||SKIP.test(raw)||/Noto/.test(ff)||t.hasAttribute('data-notex'))return;
+  const tex=t.getAttribute('data-tex')||auto(raw);let r=render(tex);if(!r)return;
+  const cs=getComputedStyle(t);let fs=parseFloat(t.getAttribute('font-size'))||parseFloat(cs.fontSize)||14;fs*=1.12;
+  const bold=/bold|[6-9]00/.test(t.getAttribute('font-weight')||cs.fontWeight||'')&&+cs.fontWeight>=600;
+  if(bold&&!t.getAttribute('data-tex')){const r2=render(tex.replace(/\\text\{/g,'\\textbf{').replace(/^([^\\]*)$/,'\\mathbf{$1}'));if(r2)r=r2}
+  const [vx,vy,vw,vh]=r.vb,w=vw/1000*fs,h=vh/1000*fs,asc=-vy/1000*fs;
+  let x=parseFloat(t.getAttribute('x'))||0,y=parseFloat(t.getAttribute('y'))||0;
+  const dx=parseFloat(t.getAttribute('dx'))||0,dy=parseFloat(t.getAttribute('dy'))||0;x+=dx;y+=dy;
+  const an=t.getAttribute('text-anchor')||cs.textAnchor||'start';if(an==='middle')x-=w/2;else if(an==='end')x-=w;
+  const db=t.getAttribute('dominant-baseline')||'';if(/middle|central/.test(db))y+=fs*0.3;else if(/hanging|text-before/.test(db))y+=fs*0.72;
+  const col=t.getAttribute('fill')||cs.fill||'var(--ink)';const op=t.getAttribute('opacity')||t.getAttribute('fill-opacity');
+  const halo=t.getAttribute('data-halo')||(/#fff\b|white/i.test(col)?'none':'var(--halo,var(--pan))');
+  const g=document.createElementNS(NS,'g');g.setAttribute('class','tkl');if(t.getAttribute('transform'))g.setAttribute('transform',t.getAttribute('transform'));
+  if(t.id)g.id=t.id;if(t.getAttribute('class'))g.setAttribute('class','tkl '+t.getAttribute('class'));
+  g.innerHTML=`<svg x="${(x).toFixed(2)}" y="${(y-asc).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" viewBox="${r.vb.join(' ')}" overflow="visible" style="color:${col}" ${op?`opacity="${op}"`:''}><g fill="currentColor" stroke="${halo}" stroke-width="0" data-hw="${halo==='none'?0:160}" stroke-linejoin="round" paint-order="stroke">${r.html}</g></svg>`;
+  g.setAttribute('data-src',raw);t.replaceWith(g)}
+ const ready=()=>window.MathJax&&MathJax.tex2svg&&document.body.classList.contains('mj');
+ let pend=new Set(),tm=0;
+ function proc(svg){if(!ready()){pend.add(svg);if(!tm)tm=setTimeout(flush,300);return}svg.querySelectorAll('text').forEach(conv);nudge(svg)}
+ /* separa las etiquetas de los trazos: busca el desplazamiento mínimo sin contacto */
+ function nudge(root){const labs=[...root.querySelectorAll('.tkl')].filter(g=>!g.hasAttribute('data-fixed')&&!g.getAttribute('transform'));if(!labs.length)return;
+  const sc=root.getScreenCTM();if(!sc||!root.getBoundingClientRect().width)return;const RI=sc.inverse();const C=12,grid=new Map();
+  const add=(x,y,w)=>{const k=Math.floor(x/C)+','+Math.floor(y/C);let a=grid.get(k);if(!a)grid.set(k,a=[]);a.push(x,y,w)};
+  root.querySelectorAll('line,path,polyline,polygon,circle,ellipse,rect').forEach(e=>{if(e.closest('.tkl,defs,clipPath,mask,marker'))return;
+   const st=e.getAttribute('stroke'),fl=e.getAttribute('fill');const cs=(st&&st!=='none')||(e.style.stroke&&e.style.stroke!=='none')?null:getComputedStyle(e);
+   const hasS=cs?cs.stroke!=='none'&&parseFloat(cs.strokeWidth)>0:true;const dot=e.tagName==='circle'&&+e.getAttribute('r')<14&&fl!=='none';if(!hasS&&!dot)return;
+   if(e.closest('[opacity]')&&+e.closest('[opacity]').getAttribute('opacity')<.3)return;if(+(e.getAttribute('stroke-opacity')||1)<.3&&!dot)return;
+   let len;try{len=e.getTotalLength()}catch(x){return}if(!(len>0)||len>30000)return;const m=e.getScreenCTM();if(!m)return;const M=RI.multiply(m);
+   const w=(parseFloat(e.getAttribute('stroke-width'))||1.5)/2+1;const n=Math.min(600,Math.ceil(len/2));const pt=root.createSVGPoint();
+   for(let i=0;i<=n;i++){const q=e.getPointAtLength(len*i/n);pt.x=q.x;pt.y=q.y;const r=pt.matrixTransform(M);add(r.x,r.y,w)}
+   if(dot){const r0=+e.getAttribute('r');pt.x=+e.getAttribute('cx');pt.y=+e.getAttribute('cy');const r=pt.matrixTransform(M);add(r.x,r.y,r0+1)}});
+  const hit=(x0,y0,x1,y1)=>{for(let gx=Math.floor((x0-C)/C);gx<=Math.floor((x1+C)/C);gx++)for(let gy=Math.floor((y0-C)/C);gy<=Math.floor((y1+C)/C);gy++){const a=grid.get(gx+','+gy);if(!a)continue;for(let i=0;i<a.length;i+=3){const w=a[i+2];if(a[i]>x0-w&&a[i]<x1+w&&a[i+1]>y0-w&&a[i+1]<y1+w)return true}}return false};
+  const vb=root.viewBox&&root.viewBox.baseVal;const placed=[];
+  const box=g=>{const s=g.firstElementChild;return[+s.getAttribute('x'),+s.getAttribute('y'),+s.getAttribute('width'),+s.getAttribute('height')]};
+  const free=(x0,y0,x1,y1)=>!hit(x0,y0,x1,y1)&&!placed.some(b=>x0<b[2]+2&&b[0]<x1+2&&y0<b[3]+2&&b[1]<y1+2)&&(!vb||!vb.width||(x0>=vb.x+1&&y0>=vb.y+1&&x1<=vb.x+vb.width-1&&y1<=vb.y+vb.height-1));
+  const D=[];for(const r of [3,5,7,9,12,15,18,22])for(let k=0;k<16;k++){const a=k*Math.PI/8;D.push([r*Math.cos(a),r*Math.sin(a)])}
+  for(const g of labs){const [x,y,w,h]=box(g);const sh=.6;let best=[0,0];
+   if(!free(x+sh,y+sh,x+w-sh,y+h-sh)){best=null;for(const [dx,dy] of D)if(free(x+dx+sh,y+dy+sh,x+w+dx-sh,y+h+dy-sh)){best=[dx,dy];break}
+    if(!best){best=[0,0];const hg=g.querySelector('[data-hw]');if(hg&&+hg.getAttribute('data-hw'))hg.setAttribute('stroke-width',hg.getAttribute('data-hw'))}else{const s=g.firstElementChild;s.setAttribute('x',(x+best[0]).toFixed(2));s.setAttribute('y',(y+best[1]).toFixed(2))}}
+   placed.push([x+best[0],y+best[1],x+w+best[0],y+h+best[1]])}}
+
+ function flush(){tm=0;const s=[...pend];pend.clear();s.forEach(proc)}
+ const ok=s=>s&&!s.closest('mjx-container,#hud,.tkl,.noTeX')&&s.closest('.slide');
+ const mo=new MutationObserver(ms=>{const S=new Set();for(const m of ms){if(m.target.closest&&m.target.closest('.tkl'))continue;let n=m.target;const s=n.tagName&&n.tagName.toLowerCase()==='svg'?n:(n.closest&&n.closest('svg'));const top=s&&(s.ownerSVGElement?(function(e){while(e.ownerSVGElement)e=e.ownerSVGElement;return e})(s):s);if(ok(top))S.add(top);else if(m.addedNodes)m.addedNodes.forEach(a=>{if(a.querySelectorAll)a.querySelectorAll('svg').forEach(x=>{if(ok(x)&&!x.ownerSVGElement)S.add(x)})})}
+  S.forEach(proc)});
+ const mo2=new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(t.classList&&t.classList.contains('slide')&&t.classList.contains('on'))setTimeout(()=>t.querySelectorAll('svg').forEach(x=>{if(ok(x)&&!x.ownerSVGElement)proc(x)}),30)}});
+ function start(){mo.observe(document.body,{childList:true,subtree:true,characterData:true});mo2.observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});document.querySelectorAll('.slide svg').forEach(s=>{if(ok(s)&&!s.ownerSVGElement)proc(s)})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ return{auto,render,conv}})();
+/* notación científica en TeX: -3.81e-2 -> -3.81\times10^{-2} */
+const SCI=x=>{const [m,e]=Number(x).toExponential(2).split('e');return `{${m}}\\times 10^{${+e}}`};
+
 /* ====== Unidad 2: Grecia ====== */
 const NS_='http://www.w3.org/2000/svg';
 const svgPt=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:0,y:0}};
 const onSlide=el=>el.closest('.slide').classList.contains('on');
-const F13='font-family="IBM Plex Sans" font-size="13"',F14='font-family="IBM Plex Sans" font-size="14"';
+const F12='font-family="IBM Plex Sans" font-size="12"',F13='font-family="IBM Plex Sans" font-size="13"',F14='font-family="IBM Plex Sans" font-size="14"';
 const tx_=(x,y,t,c='var(--ink)',a='middle',f=F14)=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${a}" fill="${c}" ${f}>${t}</text>`;
 const ln_=(a,b,c='var(--ink)',w=2,d='')=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`;
 const dot_=(p,c='var(--ink)',r=4)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${c}"/>`;
@@ -980,11 +1078,11 @@ const resolveC=(()=>{const s=document.createElement('span');s.style.display='non
 
 /* portada: Elementos I.1 */
 {const A=[170,250],B=[350,250],r=180,C=[260,250-r*Math.sin(Math.PI/3)];
- $('#coverArt').innerHTML=`<svg viewBox="0 0 520 440" style="width:100%">
+ $('#coverArt').innerHTML=`<svg viewBox="0 0 520 470" style="width:100%">
  <circle cx="${A[0]}" cy="${A[1]}" r="${r}" fill="var(--g)" fill-opacity=".06" stroke="var(--g)" stroke-width="2.5"/>
  <circle cx="${B[0]}" cy="${B[1]}" r="${r}" fill="var(--b)" fill-opacity=".06" stroke="var(--b)" stroke-width="2.5"/>
  ${poly_([A,B,C],'var(--c)','var(--c)',.18,3.5)}${[['A',A,-14,22],['B',B,14,22],['Γ',C,0,-14]].map(([l,p,dx,dy])=>dot_(p,'var(--ink)',5)+`<text x="${p[0]+dx}" y="${p[1]+dy}" text-anchor="middle" font-size="22" font-style="italic" fill="var(--ink)" font-family="Palatino Linotype,Palatino,serif">${l}</text>`).join('')}
- <text x="260" y="432" text-anchor="middle" fill="var(--mut)" ${F14}>Elementos I.1: sobre una recta dada, construir un triángulo equilátero</text></svg>`}
+ <text x="260" y="460" text-anchor="middle" fill="var(--mut)" ${F14}>Elementos I.1: sobre una recta dada, construir un triángulo equilátero</text></svg>`}
 
 
 /* cronología */
@@ -1144,12 +1242,12 @@ const resolveC=(()=>{const s=document.createElement('span');s.style.display='non
  $('#luNext').onclick=()=>{st=Math.min(3,st+1);draw()};$('#luPrev').onclick=()=>{st=Math.max(0,st-1);draw()};draw()}
 
 /* Antifón y Brisón */
-{function draw(){const k=+$('#atK').value,n=4*2**k;$('#atKv').textContent=n;const c=[190,160],r=135,circ=$('#atC').checked;const P=(rr,i,off)=>[c[0]+rr*Math.cos(2*Math.PI*i/n+off),c[1]-rr*Math.sin(2*Math.PI*i/n+off)];
+{function draw(){const k=+$('#atK').value,n=4*2**k;$('#atKv').textContent=n;const c=[175,160],r=128,circ=$('#atC').checked;const P=(rr,i,off)=>[c[0]+rr*Math.cos(2*Math.PI*i/n+off),c[1]-rr*Math.sin(2*Math.PI*i/n+off)];
   const ins=Array.from({length:n},(_,i)=>P(r,i,Math.PI/2)),cir=Array.from({length:n},(_,i)=>P(r/Math.cos(Math.PI/n),i,Math.PI/2+Math.PI/n));
   const Ai=n/2*Math.sin(2*Math.PI/n),Ac=n*Math.tan(Math.PI/n),Ai2=n*Math.sin(Math.PI/n);
   $('#atSvg').innerHTML=(circ?poly_(cir,'var(--b)','var(--b)',.12,2):'')+`<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`+poly_(ins,'var(--g)','var(--g)',.25,2)+
-  `${tx_(400,60,'área (radio 1)','var(--mut)','middle',F13)}${tx_(400,90,'inscrito: '+Ai.toFixed(6),'var(--g)')}${circ?tx_(400,116,'circunscrito: '+Ac.toFixed(6),'var(--b)'):''}${tx_(400,142,'círculo: π = 3.141593','var(--ink)')}`;
-  H($('#atOut'),`<span class="ro">Al duplicar los lados se quita más de la mitad de lo que faltaba: ${T(`\\frac{\\pi-A_{${2*n}}}{\\pi-A_{${n}}}=${((Math.PI-Ai2)/(Math.PI-Ai)).toFixed(3)}&lt;\\tfrac12`)}</span>`)}
+  `${tx_(372,60,'áreas con radio 1','var(--mut)','start',F13)}${tx_(372,90,`⟪a_{${n}}=${Ai.toFixed(6)}⟫`,'var(--g)','start')}${circ?tx_(372,116,`⟪A_{${n}}=${Ac.toFixed(6)}⟫`,'var(--b)','start'):''}${tx_(372,142,'⟪\\pi=3.141593\\ldots⟫','var(--ink)','start')}${tx_(372,172,'⟪a_n⟫ inscrito','var(--g)','start',F13)}${circ?tx_(372,192,'⟪A_n⟫ circunscrito','var(--b)','start',F13):''}`;
+  H($('#atOut'),`<span class="ro">Al duplicar los lados se quita más de la mitad de lo que faltaba: ${T(`\\frac{\\pi-a_{${2*n}}}{\\pi-a_{${n}}}=${((Math.PI-Ai2)/(Math.PI-Ai)).toFixed(3)}&lt;\\tfrac12`)}</span>`)}
  $('#atK').addEventListener('input',draw);$('#atC').addEventListener('change',draw);draw()}
 
 /* cuadratriz */
@@ -1187,7 +1285,7 @@ const resolveC=(()=>{const s=document.createElement('span');s.style.display='non
  $('#meK').addEventListener('input',draw);$('#meH').addEventListener('change',draw);draw()}
 
 /* neusis */
-{function draw(){const th=+$('#nsT').value*Math.PI/180,d=+$('#nsD').value;$('#nsTv').textContent=$('#nsT').value+'°';const O=[300,200],S=95,M=p=>[O[0]+p[0]*S,O[1]-p[1]*S];
+{function draw(){const th=+$('#nsT').value*Math.PI/180,d=+$('#nsD').value;$('#nsTv').textContent=$('#nsT').value+'°';const O=[300,150],S=95,M=p=>[O[0]+p[0]*S,O[1]-p[1]*S];
   const A=[Math.cos(th),Math.sin(th)],D=[-d,0];const u=[D[0]-A[0],D[1]-A[1]];const a=u[0]**2+u[1]**2,b=2*(A[0]*u[0]+A[1]*u[1]);const s1=-b/a;const B=[A[0]+s1*u[0],A[1]+s1*u[1]];const BD=Math.hypot(D[0]-B[0],D[1]-B[1]);const ok=Math.abs(BD-1)<.012;
   const angD=Math.atan2(A[1],A[0]+d);let g=ln_(M([-4.5,0]),M([1.4,0]),'var(--ink)',1.5)+`<circle cx="${O[0]}" cy="${O[1]}" r="${S}" fill="none" stroke="var(--ink)" stroke-width="2"/>`+ln_(M([0,0]),M(A),'var(--g)',2.5);
   const ext=[A[0]+(A[0]-D[0])*.15,A[1]+(A[1]-D[1])*.15];g+=ln_(M(D),M(ext),ok?'var(--g)':'var(--c)',4);
@@ -1201,7 +1299,7 @@ const resolveC=(()=>{const s=document.createElement('span');s.style.display='non
 /* silogismos */
 {const M_=[['Barbara (1.ª figura)',[['A','M','P'],['A','S','M']],['A','S','P']],['Celarent (1.ª figura)',[['E','M','P'],['A','S','M']],['E','S','P']],['Darii (1.ª figura)',[['A','M','P'],['I','S','M']],['I','S','P']],['Ferio (1.ª figura)',[['E','M','P'],['I','S','M']],['O','S','P']],['Cesare (2.ª figura)',[['E','P','M'],['A','S','M']],['E','S','P']],['Camestres (2.ª figura)',[['A','P','M'],['E','S','M']],['E','S','P']],['No válido: término medio no distribuido',[['A','P','M'],['A','S','M']],['A','S','P']],['No válido: mayor ilícito',[['A','M','P'],['E','S','M']],['E','S','P']]];
  $('#syM').innerHTML=M_.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('');
- const bit={S:1,M:2,P:4},txt=(t,x,y)=>({A:`Todo ${x} es ${y}`,E:`Ningún ${x} es ${y}`,I:`Algún ${x} es ${y}`,O:`Algún ${x} no es ${y}`})[t];
+ const bit={S:1,M:2,P:4},txt=(t,x,y)=>(X=>({A:`Todo ${X(x)} es ${X(y)}`,E:`Ningún ${X(x)} es ${X(y)}`,I:`Algún ${X(x)} es ${X(y)}`,O:`Algún ${X(x)} no es ${X(y)}`})[t])(v=>T(v));
  const regs=c=>[0,1,2,3,4,5,6,7].filter(c);
  function draw(){const m=M_[+$('#syM').value];const shaded=new Set(),xs=[];
   for(const [t,x,y] of m[1]){if(t==='A')regs(r=>(r&bit[x])&&!(r&bit[y])).forEach(r=>shaded.add(r));if(t==='E')regs(r=>(r&bit[x])&&(r&bit[y])).forEach(r=>shaded.add(r))}
@@ -1215,10 +1313,10 @@ const resolveC=(()=>{const s=document.createElement('span');s.style.display='non
   for(let y=0;y<Hh;y++)for(let x=0;x<W;x++){let r=0;for(const k of['S','M','P'])if((x-C[k][0])**2+(y-C[k][1])**2<R*R)r|=bit[k];if(!r)continue;(cent[r]=cent[r]||[0,0,0]);cent[r][0]+=x;cent[r][1]+=y;cent[r][2]++;
    if(shaded.has(r)&&((x+y)%9<4)){const i=(y*W+x)*4;d[i]=sc[0];d[i+1]=sc[1];d[i+2]=sc[2];d[i+3]=255}}
   c.putImageData(img,0,0);c.lineWidth=3;c.strokeStyle=ink;for(const k of['S','M','P']){c.beginPath();c.arc(C[k][0],C[k][1],R,0,7);c.stroke()}
-  c.fillStyle=ink;c.font='italic 34px Palatino, serif';c.fillText('S',150,90);c.fillText('P',590,90);c.fillText('M',370,410);
+  c.fillStyle=ink;c.font='italic 34px Palatino, serif';c.fillText('S',150,90);c.fillText('P',590,90);c.fillText('M',520,402);
   c.fillStyle=resolveC('var(--c)');c.font='bold 40px "IBM Plex Sans", sans-serif';c.textAlign='center';c.textBaseline='middle';
   for(const cand of xs){if(!cand.length)continue;const ps=cand.map(r=>[cent[r][0]/cent[r][2],cent[r][1]/cent[r][2]]);const p=ps.length===1?ps[0]:[(ps[0][0]+ps[1][0])/2,(ps[0][1]+ps[1][1])/2];c.fillText('x',p[0],p[1])}
-  $('#syTxt').innerHTML=m[1].map(p=>txt(...p)).join('. ')+'. <b>Luego, '+txt(...m[2]).toLowerCase()+'.</b>';
+  H($('#syTxt'),m[1].map(p=>txt(...p)).join('. ')+'. <b>Luego, '+(s=>s[0].toLowerCase()+s.slice(1))(txt(...m[2]))+'.</b>');
   $('#syOut').innerHTML=valid?'<span class="ok">Válido: la conclusión ya está contenida en el diagrama de las premisas.</span>':'<span class="warn">No válido: el diagrama de las premisas no obliga a la conclusión.</span> <span class="xs">(rayado = región vacía; x = existe algo ahí; x sobre una línea = no se sabe de qué lado)</span>'}
  $('#syM').addEventListener('change',draw);draw()}
 
@@ -1226,15 +1324,15 @@ const resolveC=(()=>{const s=document.createElement('span');s.style.display='non
 {let t0=performance.now();function frame(now){const sv=$('#hpSvg');if(onSlide(sv)){const i=+$('#hpI').value*Math.PI/180,v=+$('#hpV').value;$('#hpIv').textContent=$('#hpI').value+'°';$('#hpVv').textContent=v.toFixed(2);
   const pos=t=>{const x=Math.cos(t)**2+Math.sin(t)**2*Math.cos(i),y=Math.sin(t)*Math.cos(t)*(1-Math.cos(i)),z=-Math.sin(t)*Math.sin(i);return[Math.asin(z)+v*t,Math.atan2(y,x)]};
   const T1=4*Math.PI,pts=[];let minD=1e9,prev=null;for(let t=0;t<=T1;t+=.02){const p=pos(t);pts.push(p);if(prev)minD=Math.min(minD,p[0]-prev[0]);prev=p}
-  const lx=pts.map(p=>p[0]),mn=Math.min(...lx),mx=Math.max(...lx),bm=Math.max(...pts.map(p=>Math.abs(p[1])))||1;const sx=460/Math.max(mx-mn,.3),sy=Math.min(110/bm,sx);const X=l=>30+(l-mn)*sx+(Math.max(mx-mn,.3)-(mx-mn))*sx/2,Y=b=>150-b*sy;
+  const lx=pts.map(p=>p[0]),mn=Math.min(...lx),mx=Math.max(...lx),bm=Math.max(...pts.map(p=>Math.abs(p[1])))||1;const sx=460/Math.max(mx-mn,.3),sy=Math.min(110/bm,sx*5);const X=l=>30+(l-mn)*sx+(Math.max(mx-mn,.3)-(mx-mn))*sx/2,Y=b=>150-b*sy;
   const tt=((now-t0)/1000*0.8)%T1,p=pos(tt);
-  sv.innerHTML=ln_([20,150],[500,150],'var(--line)',1.5)+tx_(495,142,'eclíptica','var(--mut)','end',F13)+`<polyline points="${pts.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--g)" stroke-width="2.5"/>`+dot_([X(p[0]),Y(p[1])],'var(--c)',8);
+  sv.innerHTML=ln_([20,150],[500,150],'var(--mut)',1)+ln_([405,22],[430,22],'var(--mut)',1.5)+tx_(436,26,'eclíptica','var(--mut)','start',F13)+tx_(25,285,'latitud exagerada ×5','var(--mut)','start',F12)+`<polyline points="${pts.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--g)" stroke-width="2.5"/>`+dot_([X(p[0]),Y(p[1])],'var(--c)',8);
   $('#hpOut').innerHTML=`<span class="ro">${v===0?'Solo las dos esferas internas: la <b>hipopede</b>.':minD<0?'<span class="warn">El planeta retrocede</span> en parte de su recorrido: <b>retrogradación</b>.':'El avance zodiacal domina: el planeta nunca retrocede.'}</span>`}requestAnimationFrame(frame)}requestAnimationFrame(frame)}
 
 /* Elementos: libros */
 {const B=[['I',48,'pl','Fundamentos: triángulos, paralelas, áreas. Termina con el teorema de Pitágoras (I.47) y su recíproco (I.48).','Tradición presocrática; la teoría de paralelas es quizá de Euclides.'],['II',14,'pl','"Álgebra geométrica": identidades como (a+b)² con rectángulos; aplicación de áreas.','Pitagóricos.'],['III',37,'pl','Círculos: cuerdas, tangentes, ángulos inscritos (incluye el teorema de Tales, III.31).','Hipócrates de Quíos y otros.'],['IV',16,'pl','Polígonos inscritos y circunscritos: pentágono, hexágono, pentadecágono.','Pitagóricos.'],['V',25,'pr','Teoría general de proporciones válida para inconmensurables (Def. V.5).','Eudoxo.'],['VI',33,'pl','Semejanza de figuras, aplicada con la teoría de proporciones.','Eudoxo y tradición anterior.'],['VII',39,'ar','Aritmética: algoritmo de Euclides (VII.1–2), números primos entre sí.','Pitagóricos; Arquitas.'],['VIII',27,'ar','Números en proporción continua; progresiones geométricas.','Arquitas.'],['IX',36,'ar','Infinitud de los primos (IX.20); suma de progresión geométrica; números perfectos pares (IX.36).','Pitagóricos.'],['X',115,'x','Clasificación de las magnitudes irracionales (13 tipos); el libro más largo.','Teeteto.'],['XI',39,'so','Geometría del espacio: rectas y planos, paralelepípedos.','Tradición anterior.'],['XII',18,'so','Método de exhaución: círculos como cuadrados de diámetros (XII.2), pirámide = 1/3 del prisma, cono = 1/3 del cilindro.','Eudoxo.'],['XIII',18,'so','Construcción de los cinco sólidos regulares y prueba de que no hay más (XIII.18).','Teeteto.']];
  const col={pl:'var(--g)',pr:'var(--b)',ar:'var(--amb)',x:'var(--c)',so:'var(--gd)'},lab={pl:'Geometría plana',pr:'Proporciones',ar:'Aritmética',x:'Inconmensurables',so:'Geometría del espacio'};let sel=9;
- function draw(){let x=10;const W=500/465;$('#elSvg').innerHTML=B.map((b,i)=>{const w=b[1]*W,g=`<g data-i="${i}" style="cursor:pointer"><rect x="${x}" y="${i===sel?10:20}" width="${w-2}" height="${i===sel?70:60}" rx="3" fill="${col[b[2]]}" opacity="${i===sel?1:.7}"/>${tx_(x+w/2,105,b[0],i===sel?'var(--ink)':'var(--mut)','middle',F13)}</g>`;x+=w;return g}).join('')+tx_(510,126,'ancho = número de proposiciones (465 en total)','var(--mut)','end','font-family="IBM Plex Sans" font-size="12"');
+ function draw(){let x=10;const W=500/465;$('#elSvg').innerHTML=B.map((b,i)=>{const w=b[1]*W,g=`<g data-i="${i}" style="cursor:pointer"><rect x="${x}" y="${i===sel?10:20}" width="${w-2}" height="${i===sel?70:60}" rx="3" fill="${col[b[2]]}" opacity="${i===sel?1:.7}"/>${tx_(x+w/2,(w<24&&i%2===0)?121:105,'⟪\\mathrm{'+b[0]+'}⟫',i===sel?'var(--ink)':'var(--mut)','middle',F13)}</g>`;x+=w;return g}).join('')+tx_(510,144,'ancho = número de proposiciones (465 en total)','var(--mut)','end','font-family="IBM Plex Sans" font-size="12"');
   const b=B[sel];$('#elInfo').innerHTML=`<h3 class="bl">Libro ${b[0]} · ${b[1]} proposiciones · <span style="color:${col[b[2]]}">${lab[b[2]]}</span></h3><p class="sm" style="margin:4px 0">${b[3]}</p><p class="xs" style="margin:0">Origen probable: ${b[4]}</p>`}
  $('#elSvg').addEventListener('click',e=>{const g=e.target.closest('g[data-i]');if(g){sel=+g.dataset.i;draw()}});draw()}
 
@@ -1311,7 +1409,7 @@ const resolveC=(()=>{const s=document.createElement('span');s.style.display='non
 {const tabs=[['#erA','#erP1'],['#erB','#erP2']];tabs.forEach(([b,p],i)=>$(b).addEventListener('click',()=>tabs.forEach(([b2,p2],j)=>{$(b2).classList.toggle('on',i===j);$(p2).hidden=i!==j})));
  function draw(){const th=+$('#erT').value,st=+$('#erS').value;$('#erTv').textContent=th.toFixed(1)+'°';const c=[300,150],R=100,vis=th*2.2*Math.PI/180;const sy=[c[0],c[1]-R],al=[c[0]-R*Math.sin(vis),c[1]-R*Math.cos(vis)];
   let g=`<circle cx="${c[0]}" cy="${c[1]}" r="${R}" fill="var(--b)" fill-opacity=".12" stroke="var(--b)" stroke-width="2"/>`;for(let i=0;i<6;i++)g+=ln_([c[0]-160+i*40,0],[c[0]-160+i*40,c[1]-R*Math.sqrt(Math.max(0,1-((i*40-160)/R)**2))-2],'#e3b23c',1.5,'2 5');
-  g+=ln_(c,sy,'var(--mut)',1.5,'4 3')+ln_(c,al,'var(--mut)',1.5,'4 3')+ln_(al,[al[0]-38*Math.sin(vis),al[1]-38*Math.cos(vis)],'var(--ink)',4)+ln_(sy,[sy[0],sy[1]-30],'var(--g)',2)+dot_(sy,'var(--g)',5)+dot_(al,'var(--c)',5)+tx_(sy[0]+10,sy[1]-12,'Siena','var(--g)','start')+tx_(al[0]-10,al[1]+4,'Alejandría','var(--c)','end')+tx_(c[0]+8,c[1]-18,'θ','var(--c)','start')+tx_(30,250,'(ángulo exagerado para verlo)','var(--mut)','start',F13);
+  g+=ln_(c,sy,'var(--mut)',1.5,'4 3')+ln_(c,al,'var(--mut)',1.5,'4 3')+ln_(al,[al[0]-38*Math.sin(vis),al[1]-38*Math.cos(vis)],'var(--ink)',4)+ln_(sy,[sy[0],sy[1]-30],'var(--g)',2)+dot_(sy,'var(--g)',5)+dot_(al,'var(--c)',5)+tx_(sy[0]+10,sy[1]-12,'Siena','var(--g)','start')+tx_(al[0]-12,al[1]-10,'Alejandría','var(--c)','end')+tx_(c[0]+8,c[1]-18,'θ','var(--c)','start')+tx_(30,250,'(ángulo exagerado para verlo)','var(--mut)','start',F13);
   $('#erSvg').innerHTML=g;const circ=360/th*5000;H($('#erOut'),`<span class="ro">${T(`\\frac{360}{${th.toFixed(1)}}\\cdot 5000=${Math.round(circ).toLocaleString('es')}`)} estadios ≈ <b>${Math.round(circ*st/1000).toLocaleString('es')} km</b> (real: 40 008 km)</span>`)}
  ['#erT','#erS'].forEach(s=>$(s).addEventListener('input',draw));draw();
  const N=121;let mark,primes,p;function reset(){mark=new Array(N+1).fill(0);primes=[];p=1;sv()}
@@ -1334,7 +1432,7 @@ const resolveC=(()=>{const s=document.createElement('span');s.style.display='non
   else{const th=+$('#hrT').value;$('#hrTv').textContent=th+'°';const c=[200,130],R=110,r=th*Math.PI/180;const P1=[c[0]+R*Math.cos(Math.PI/2+r/2),c[1]-R*Math.sin(Math.PI/2+r/2)],P2=[c[0]+R*Math.cos(Math.PI/2-r/2),c[1]-R*Math.sin(Math.PI/2-r/2)];
    const v=120*Math.sin(r/2),q=Math.round(v*216000);const sx=sexa(BigInt(q),216000n,3);
    $('#hrSvg').innerHTML=`<circle cx="${c[0]}" cy="${c[1]}" r="${R}" fill="none" stroke="var(--ink)" stroke-width="2"/>`+ln_(c,P1,'var(--mut)',1.5,'4 3')+ln_(c,P2,'var(--mut)',1.5,'4 3')+ln_(P1,P2,'var(--c)',3.5)+tx_(c[0],c[1]+18,'radio 60','var(--mut)','middle',F13)+tx_(390,90,'crd '+th+'°','var(--c)','start')+tx_(390,118,'= '+fmt(sx),'var(--c)','start','font-family="IBM Plex Sans" font-size="20"');
-   H($('#hrOut'),T(`\\operatorname{crd}${th}^\\circ=120\\sin${th/2}^\\circ=${v.toFixed(6)}\\approx ${fmt(sx)}`,true)+(th===1?'<span class="xs">Ptolomeo: 1;2,50 ✓</span>':''))}}
+   H($('#hrOut'),T(`\\operatorname{crd}${th}^\\circ=120\\operatorname{sen}${th/2}^\\circ=${v.toFixed(6)}\\approx ${fmt(sx)}`,true)+(th===1?'<span class="xs">Ptolomeo: 1;2,50 ✓</span>':''))}}
  $('#hpA').onclick=()=>{tab=0;$('#hpA').classList.add('on');$('#hpB').classList.remove('on');ctl();draw()};$('#hpB').onclick=()=>{tab=1;$('#hpB').classList.add('on');$('#hpA').classList.remove('on');ctl();draw()};ctl();draw()}
 
 /* Diofanto */
@@ -1396,7 +1494,7 @@ function hud(){if(running)elapsed=(Date.now()-t0)/1000;const rem=TOTAL-elapsed,h
 setInterval(()=>{hud()},250);setInterval(save,2000);
 function fit(){const vw=(window.visualViewport&&visualViewport.width)||document.documentElement.clientWidth||innerWidth,vh=(window.visualViewport&&visualViewport.height)||document.documentElement.clientHeight||innerHeight;const k=Math.min(vw/1280,vh/720);const st=$('#stage');
  const tf=()=>{st.style.zoom='';st.style.transform='';st.style.left='';st.style.top='';st.style.setProperty('--k',k)};
- if(window._ZOOM!==false&&window.CSS&&CSS.supports&&CSS.supports('zoom','2')){st.style.transform='none';st.style.zoom=k;st.style.left=((vw-1280*k)/2/k)+'px';st.style.top=((vh-720*k)/2/k)+'px';const r=st.getBoundingClientRect();if(Math.abs(r.width-1280*k)>2||Math.abs(r.left-(vw-1280*k)/2)>2){window._ZOOM=false;tf()}}else tf()}
+ tf()}
 addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));if(window.visualViewport)visualViewport.addEventListener('resize',fit);fit();
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;const k=e.key;
  if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(k)){e.preventDefault();next()}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
