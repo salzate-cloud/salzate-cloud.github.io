@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Egyptian+Hieroglyphs&family=Noto+Sans+Brahmi&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Devanagari&display=swap" rel="stylesheet">
 <script>
-window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},
+window.MathJax={tex:{macros:{sen:'\\operatorname{sen}'},inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},
 startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>document.body.classList.add('mj'))}};
 </script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
@@ -65,6 +65,11 @@ th{font-weight:600;color:var(--gd);font-size:13.5px}
 .grow{cursor:pointer;transition:background .2s}.grow:hover{background:rgba(2,105,55,.06)}.grow.on{background:rgba(2,105,55,.14)}.grow.on td:first-child{font-weight:600;color:var(--gd)}
 td.err{color:var(--c);font-weight:600}
 svg{display:block;max-width:100%}
+.figbox>svg,.figbox>.fsv{flex:1 1 auto;min-height:0;width:100%;overflow:hidden}
+/* estilo TikZ: trazos finos y uniones redondeadas */
+.figbox svg :is(line,path,polyline,polygon,circle,ellipse,rect){stroke-linecap:round;stroke-linejoin:round}
+.figbox svg [stroke-width="2"]{stroke-width:1.5}.figbox svg [stroke-width="2.5"]{stroke-width:1.7}.figbox svg [stroke-width="3"]{stroke-width:2}.figbox svg [stroke-width="4"]{stroke-width:2.6}
+.figbox svg .tkl,.figbox svg .tkl *{pointer-events:none;stroke-linecap:butt}
 mjx-container svg{display:inline;max-width:none}
 mjx-container[display="true"]{margin:.3em 0!important}
 .cun{fill:currentColor;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;color:var(--cun)}
@@ -951,6 +956,99 @@ function digit(n,x0){let g='',x=x0;const t=Math.floor(n/10),u=n%10;if(n===0)retu
 function cune(digs,opt={}){let x=4,g='';digs.forEach((d,i)=>{if(opt.mark!=null&&i===opt.mark&&i>0){g+=`<text x="${x-2}" y="38" font-size="22" stroke="none" fill="var(--c)">;</text>`;x+=10}const o=digit(d,x);g+=o.g;x+=o.w+(i<digs.length-1?12:0)});
  const W=Math.max(x+4,30),h=opt.h||56;return`<svg class="cun" viewBox="0 0 ${W} 42" height="${h}" width="${W*h/42}" role="img" aria-label="numeral cuneiforme" style="display:inline-block">${g}</svg>`}
 
+/* ---------- Etiquetas de figuras en LaTeX (estilo TikZ) ----------
+   Todo <text> dentro de un SVG de figura se recompone con MathJax:
+   letras sueltas y fórmulas en modo matemático, palabras en \text{}.
+   Un texto que contenga ⟪...⟫ se interpreta como TeX explícito. */
+const TKX=(()=>{
+ const GR={'α':'\\alpha','β':'\\beta','γ':'\\gamma','δ':'\\delta','ε':'\\varepsilon','ζ':'\\zeta','η':'\\eta','θ':'\\theta','ι':'\\iota','κ':'\\kappa','λ':'\\lambda','μ':'\\mu','ν':'\\nu','ξ':'\\xi','π':'\\pi','ρ':'\\rho','σ':'\\sigma','τ':'\\tau','υ':'\\upsilon','φ':'\\varphi','ϕ':'\\phi','χ':'\\chi','ψ':'\\psi','ω':'\\omega','Γ':'\\Gamma','Δ':'\\Delta','Θ':'\\Theta','Λ':'\\Lambda','Ξ':'\\Xi','Π':'\\Pi','Σ':'\\Sigma','Φ':'\\Phi','Ψ':'\\Psi','Ω':'\\Omega',
+  '·':'\\cdot ','×':'\\times ','≈':'\\approx ','≤':'\\le ','≥':'\\ge ','≠':'\\ne ','∞':'\\infty ','…':'\\ldots ','°':'^{\\circ}','′':"'",'−':'-','–':'-','±':'\\pm ','→':'\\to ','⇒':'\\Rightarrow ','∈':'\\in ','∠':'\\angle ','⊥':'\\perp ','∥':'\\parallel ','√':'\\sqrt','²':'^{2}','³':'^{3}','¹':'^{1}','⁴':'^{4}','ⁿ':'^{n}','½':'\\tfrac12','⅓':'\\tfrac13','¼':'\\tfrac14','%':'\\%','#':'\\#','&':'\\&','{':'\\{','}':'\\}','~':'\\sim ','∑':'\\sum ','∫':'\\int ','ℝ':'\\mathbb{R}','ℚ':'\\mathbb{Q}','ℕ':'\\mathbb{N}','ℤ':'\\mathbb{Z}'};
+ const SUB='₀₁₂₃₄₅₆₇₈₉';const FN=/^(sen|sin|cos|tan|cot|log|ln|lim|max|min|mod|exp|crd|mcd)$/;
+ const mathConv=s=>{s=s.replace(/[{}]/g,c=>'\\'+c);
+  const rad=(m,i)=>m.replace(i?/∛\(([^()]*)\)|∛(\d+(?:[.,]\d+)?|[A-Za-z])/g:/√\(([^()]*)\)|√(\d+(?:[.,]\d+)?|[A-Za-z])/g,(q,a,b)=>(i?'\\sqrt[3]{':'\\sqrt{')+(a!==undefined?a:b)+'}');
+  s=rad(rad(s,1),0).replace(/∛/g,'\\sqrt[3]{\\,}').replace(/√/g,'\\sqrt{\\,}');
+  s=s.replace(/[₀-₉]+/g,m=>'_{'+[...m].map(c=>SUB.indexOf(c)).join('')+'}');
+  s=s.replace(/\b(sin|cos|tan|cot|log|ln|lim|max|min|exp)\b/g,'\\$1 ').replace(/\b(sen|crd|mcd|mod)\b/g,'\\operatorname{$1}');
+  let o='';for(const ch of s)o+=(GR[ch]!==undefined&&!'{}√'.includes(ch))?GR[ch]:ch;
+  return o.replace(/(\d),(\d)/g,'$1{,}$2')};
+ const esc=s=>s.replace(/[\\{}$&#%_^~]/g,c=>'\\'+c);
+ function auto(t){t=t.replace(/\s+/g,' ').trim();if(!t)return'';
+  if(/[⟪⟫]/.test(t)){return t.split(/[⟪⟫]/).map((p,i)=>i%2?p:(p.trim()?`\\text{${esc(p)}}`:(p?'\\ ':''))).join('')}
+  const toks=t.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+|[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g)||[];
+  const isW=w=>/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+$/.test(w)&&((w.length>=2&&!FN.test(w)&&!/^[A-Z]{2,3}$/.test(w))||/^[IVXL]{2,}$/.test(w)||w==='I');
+  const k=toks.map(w=>isW(w)?'t':'m');
+  const anyT=k.includes('t');for(let i=0;i<toks.length-1;i++)if(anyT&&/^(s|c|p|fl|ca|ss|cf)$/.test(toks[i])&&/^\.(\s|$)/.test(toks[i+1])&&(i===0||/\(\s*$|\s$/.test(toks[i-1]))){toks[i]+='.';toks[i+1]=toks[i+1].slice(1);k[i]='t'}for(let i=0;i<toks.length;i++)if(anyT&&k[i]==='m'&&/^[yoeau]$/.test(toks[i])){const pv=toks[i-1]||'',nx=toks[i+1]||'';if(/\s$/.test(pv)&&/^\s/.test(nx))k[i]='t'}
+  for(let i=0;i<toks.length;i++)if(k[i]==='m'&&/^\s+$/.test(toks[i])&&k[i-1]==='t'&&k[i+1]==='t')k[i]='t';
+  for(let i=0;i<toks.length;i++)if(k[i]==='m'&&/^[\s.,:;!?()«»"'–—-]+$/.test(toks[i])&&k[i-1]==='t'&&(k[i+1]==='t'||i===toks.length-1)&&!/\d/.test(toks[i]))k[i]='t';
+  for(let i=0;i<toks.length;i++)if(k[i]==='m'&&/^[IVXLC]+$/.test(toks[i])){const pv=toks[i-2]||'',nx=toks[i+2]||'';if((k[i-2]==='t'&&/^[IVXLC]+$/.test(pv))||(k[i+2]==='t'&&/^[IVXLC]+$/.test(nx)))k[i]='t'}
+  for(let i=0;i<toks.length;i++)if(k[i]==='m'&&/^[\s–—-]+$/.test(toks[i])&&k[i-1]==='t'&&k[i+1]==='t')k[i]='t';
+  for(let i=0;i<toks.length-1;i++)if(k[i]==='m'&&k[i+1]==='t'){const mm=toks[i].match(/[\s(«"¿¡]*[(«"¿¡][\s(«"¿¡]*$/);if(mm&&mm[0].length<toks[i].length){toks[i+1]=mm[0]+toks[i+1];toks[i]=toks[i].slice(0,-mm[0].length)}}
+  for(let i=1;i<toks.length;i++)if(k[i]==='m'&&k[i-1]==='t'){const mm=toks[i].match(/^[\s:;,.]*[:;,.]\s*/);if(mm&&mm[0].length<toks[i].length){toks[i-1]+=mm[0];toks[i]=toks[i].slice(mm[0].length)}}
+  let out='',i=0;while(i<toks.length){let j=i,s='';while(j<toks.length&&k[j]===k[i])s+=toks[j++];
+   if(k[i]==='t')out+=`\\text{${esc(s)}}`;else{const lead=/^\s/.test(s)&&i>0,trail=/\s$/.test(s)&&j<toks.length;const m=mathConv(s.trim());out+=(lead?'\\ ':'')+m+(trail?'\\ ':'')}i=j}
+  return out}
+ const CACHE=new Map();
+ function render(tex){if(CACHE.has(tex))return CACHE.get(tex);let r=null;
+  try{const c=MathJax.tex2svg(tex,{display:false});const s=c.querySelector('svg');if(s&&!c.querySelector('[data-mjx-error],merror,[fill="red"]')){
+    const defs={};s.querySelectorAll('defs path').forEach(p=>defs[p.id]=p.getAttribute('d'));s.querySelectorAll('defs').forEach(d=>d.remove());
+    s.querySelectorAll('use').forEach(u=>{const id=(u.getAttribute('xlink:href')||u.getAttribute('href')||'').slice(1);const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',defs[id]||'');for(const a of u.attributes)if(!/href|^x$|^y$/.test(a.name))p.setAttribute(a.name,a.value);const x=+u.getAttribute('x')||0,y=+u.getAttribute('y')||0;if(x||y)p.setAttribute('transform',`translate(${x},${y})`+(u.getAttribute('transform')||''));u.replaceWith(p)});
+    const g0=s.querySelector('g');if(g0){g0.removeAttribute('stroke');g0.removeAttribute('stroke-width')}const vb=s.getAttribute('viewBox').split(/\s+/).map(Number);r={vb,html:s.innerHTML}}}catch(e){}
+  CACHE.set(tex,r);return r}
+ const SKIP=/[֐-ࣿऀ-ॿ⺀-鿿가-힯]|[\uD808-\uD80D]|\uD804|\uD834[\uDF60-\uDF7F]|\uD835[\uDF60-\uDF7F]/;
+ const NS='http://www.w3.org/2000/svg';
+ function conv(t){if(t.closest('.tkl'))return;const ff=(t.getAttribute('font-family')||'')+(t.getAttribute('style')||'');
+  const raw=t.textContent;if(!raw.trim()||SKIP.test(raw)||/Noto/.test(ff)||t.hasAttribute('data-notex'))return;
+  const tex=t.getAttribute('data-tex')||auto(raw);let r=render(tex);if(!r)return;
+  const cs=getComputedStyle(t);let fs=parseFloat(t.getAttribute('font-size'))||parseFloat(cs.fontSize)||14;fs*=1.12;
+  const bold=/bold|[6-9]00/.test(t.getAttribute('font-weight')||cs.fontWeight||'')&&+cs.fontWeight>=600;
+  if(bold&&!t.getAttribute('data-tex')){const r2=render(tex.replace(/\\text\{/g,'\\textbf{').replace(/^([^\\]*)$/,'\\mathbf{$1}'));if(r2)r=r2}
+  const [vx,vy,vw,vh]=r.vb,w=vw/1000*fs,h=vh/1000*fs,asc=-vy/1000*fs;
+  let x=parseFloat(t.getAttribute('x'))||0,y=parseFloat(t.getAttribute('y'))||0;
+  const dx=parseFloat(t.getAttribute('dx'))||0,dy=parseFloat(t.getAttribute('dy'))||0;x+=dx;y+=dy;
+  const an=t.getAttribute('text-anchor')||cs.textAnchor||'start';if(an==='middle')x-=w/2;else if(an==='end')x-=w;
+  const db=t.getAttribute('dominant-baseline')||'';if(/middle|central/.test(db))y+=fs*0.3;else if(/hanging|text-before/.test(db))y+=fs*0.72;
+  const col=t.getAttribute('fill')||cs.fill||'var(--ink)';const op=t.getAttribute('opacity')||t.getAttribute('fill-opacity');
+  const halo=t.getAttribute('data-halo')||(/#fff\b|white/i.test(col)?'none':'var(--halo,var(--pan))');
+  const g=document.createElementNS(NS,'g');g.setAttribute('class','tkl');if(t.getAttribute('transform'))g.setAttribute('transform',t.getAttribute('transform'));
+  if(t.id)g.id=t.id;if(t.getAttribute('class'))g.setAttribute('class','tkl '+t.getAttribute('class'));
+  g.innerHTML=`<svg x="${(x).toFixed(2)}" y="${(y-asc).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" viewBox="${r.vb.join(' ')}" overflow="visible" style="color:${col}" ${op?`opacity="${op}"`:''}><g fill="currentColor" stroke="${halo}" stroke-width="0" data-hw="${halo==='none'?0:160}" stroke-linejoin="round" paint-order="stroke">${r.html}</g></svg>`;
+  g.setAttribute('data-src',raw);t.replaceWith(g)}
+ const ready=()=>window.MathJax&&MathJax.tex2svg&&document.body.classList.contains('mj');
+ let pend=new Set(),tm=0;
+ function proc(svg){if(!ready()){pend.add(svg);if(!tm)tm=setTimeout(flush,300);return}svg.querySelectorAll('text').forEach(conv);nudge(svg)}
+ /* separa las etiquetas de los trazos: busca el desplazamiento mínimo sin contacto */
+ function nudge(root){const labs=[...root.querySelectorAll('.tkl')].filter(g=>!g.hasAttribute('data-fixed')&&!g.getAttribute('transform'));if(!labs.length)return;
+  const sc=root.getScreenCTM();if(!sc||!root.getBoundingClientRect().width)return;const RI=sc.inverse();const C=12,grid=new Map();
+  const add=(x,y,w)=>{const k=Math.floor(x/C)+','+Math.floor(y/C);let a=grid.get(k);if(!a)grid.set(k,a=[]);a.push(x,y,w)};
+  root.querySelectorAll('line,path,polyline,polygon,circle,ellipse,rect').forEach(e=>{if(e.closest('.tkl,defs,clipPath,mask,marker'))return;
+   const st=e.getAttribute('stroke'),fl=e.getAttribute('fill');const cs=(st&&st!=='none')||(e.style.stroke&&e.style.stroke!=='none')?null:getComputedStyle(e);
+   const hasS=cs?cs.stroke!=='none'&&parseFloat(cs.strokeWidth)>0:true;const dot=e.tagName==='circle'&&+e.getAttribute('r')<14&&fl!=='none';if(!hasS&&!dot)return;
+   if(e.closest('[opacity]')&&+e.closest('[opacity]').getAttribute('opacity')<.3)return;if(+(e.getAttribute('stroke-opacity')||1)<.3&&!dot)return;
+   let len;try{len=e.getTotalLength()}catch(x){return}if(!(len>0)||len>30000)return;const m=e.getScreenCTM();if(!m)return;const M=RI.multiply(m);
+   const w=(parseFloat(e.getAttribute('stroke-width'))||1.5)/2+1;const n=Math.min(600,Math.ceil(len/2));const pt=root.createSVGPoint();
+   for(let i=0;i<=n;i++){const q=e.getPointAtLength(len*i/n);pt.x=q.x;pt.y=q.y;const r=pt.matrixTransform(M);add(r.x,r.y,w)}
+   if(dot){const r0=+e.getAttribute('r');pt.x=+e.getAttribute('cx');pt.y=+e.getAttribute('cy');const r=pt.matrixTransform(M);add(r.x,r.y,r0+1)}});
+  const hit=(x0,y0,x1,y1)=>{for(let gx=Math.floor((x0-C)/C);gx<=Math.floor((x1+C)/C);gx++)for(let gy=Math.floor((y0-C)/C);gy<=Math.floor((y1+C)/C);gy++){const a=grid.get(gx+','+gy);if(!a)continue;for(let i=0;i<a.length;i+=3){const w=a[i+2];if(a[i]>x0-w&&a[i]<x1+w&&a[i+1]>y0-w&&a[i+1]<y1+w)return true}}return false};
+  const vb=root.viewBox&&root.viewBox.baseVal;const placed=[];
+  const box=g=>{const s=g.firstElementChild;return[+s.getAttribute('x'),+s.getAttribute('y'),+s.getAttribute('width'),+s.getAttribute('height')]};
+  const free=(x0,y0,x1,y1)=>!hit(x0,y0,x1,y1)&&!placed.some(b=>x0<b[2]+2&&b[0]<x1+2&&y0<b[3]+2&&b[1]<y1+2)&&(!vb||!vb.width||(x0>=vb.x+1&&y0>=vb.y+1&&x1<=vb.x+vb.width-1&&y1<=vb.y+vb.height-1));
+  const D=[];for(const r of [3,5,7,9,12,15,18,22])for(let k=0;k<16;k++){const a=k*Math.PI/8;D.push([r*Math.cos(a),r*Math.sin(a)])}
+  for(const g of labs){const [x,y,w,h]=box(g);const sh=.6;let best=[0,0];
+   if(!free(x+sh,y+sh,x+w-sh,y+h-sh)){best=null;for(const [dx,dy] of D)if(free(x+dx+sh,y+dy+sh,x+w+dx-sh,y+h+dy-sh)){best=[dx,dy];break}
+    if(!best){best=[0,0];const hg=g.querySelector('[data-hw]');if(hg&&+hg.getAttribute('data-hw'))hg.setAttribute('stroke-width',hg.getAttribute('data-hw'))}else{const s=g.firstElementChild;s.setAttribute('x',(x+best[0]).toFixed(2));s.setAttribute('y',(y+best[1]).toFixed(2))}}
+   placed.push([x+best[0],y+best[1],x+w+best[0],y+h+best[1]])}}
+
+ function flush(){tm=0;const s=[...pend];pend.clear();s.forEach(proc)}
+ const ok=s=>s&&!s.closest('mjx-container,#hud,.tkl,.noTeX')&&s.closest('.slide');
+ const mo=new MutationObserver(ms=>{const S=new Set();for(const m of ms){if(m.target.closest&&m.target.closest('.tkl'))continue;let n=m.target;const s=n.tagName&&n.tagName.toLowerCase()==='svg'?n:(n.closest&&n.closest('svg'));const top=s&&(s.ownerSVGElement?(function(e){while(e.ownerSVGElement)e=e.ownerSVGElement;return e})(s):s);if(ok(top))S.add(top);else if(m.addedNodes)m.addedNodes.forEach(a=>{if(a.querySelectorAll)a.querySelectorAll('svg').forEach(x=>{if(ok(x)&&!x.ownerSVGElement)S.add(x)})})}
+  S.forEach(proc)});
+ const mo2=new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(t.classList&&t.classList.contains('slide')&&t.classList.contains('on'))setTimeout(()=>t.querySelectorAll('svg').forEach(x=>{if(ok(x)&&!x.ownerSVGElement)proc(x)}),30)}});
+ function start(){mo.observe(document.body,{childList:true,subtree:true,characterData:true});mo2.observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});document.querySelectorAll('.slide svg').forEach(s=>{if(ok(s)&&!s.ownerSVGElement)proc(s)})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ return{auto,render,conv}})();
+/* notación científica en TeX: -3.81e-2 -> -3.81\times10^{-2} */
+const SCI=x=>{const [m,e]=Number(x).toExponential(2).split('e');return `{${m}}\\times 10^{${+e}}`};
+
 /* ====== Unidades 3 y 4 ====== */
 const NS_='http://www.w3.org/2000/svg';
 const svgPt=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:0,y:0}};
@@ -1053,7 +1151,7 @@ const rods=(n,xr,y,o={})=>{const s=o.s||1,cw=(o.cw||46)*s,neg=n<0,col=neg?'var(-
   const sk=useR?RS[k-1]:S[k-1],m=3438*Math.sin(k*3.75*Math.PI/180);
   g+=ln_([X(k*3.75),250],[X(k*3.75),Y(sk)],'var(--c)',1.5,'4 3')+tx_(300,190,'curva: 3438 · sen θ','var(--b)','start',F13)+tx_(300,210,'puntos: tabla de Aryabhata','var(--g)','start',F13);
   $('#arSvg').innerHTML=g;
-  H($('#arOut'),`<span class="ro">${T(`S_{${k}}`)} = <b>${useR?sk.toFixed(1):sk}</b>${useR?' (regla)':' (tabla)'} · moderno ${T(`3438\\sin(${(k*3.75).toFixed(2)}^\\circ)`)} = ${m.toFixed(1)} · diferencia ${(sk-m).toFixed(1)} · ${T(`d_{${k}}=${D[k-1]}`)}</span>`)}
+  H($('#arOut'),`<span class="ro">${T(`S_{${k}}`)} = <b>${useR?sk.toFixed(1):sk}</b>${useR?' (regla)':' (tabla)'} · moderno ${T(`3438\\operatorname{sen}(${(k*3.75).toFixed(2)}^\\circ)`)} = ${m.toFixed(1)} · diferencia ${(sk-m).toFixed(1)} · ${T(`d_{${k}}=${D[k-1]}`)}</span>`)}
  $('#arK').addEventListener('input',draw);$('#arR').addEventListener('change',draw);draw()}
 
 /* cuadrilátero cíclico */
@@ -1061,10 +1159,10 @@ const rods=(n,xr,y,o={})=>{const s=o.s||1,cw=(o.cw||46)*s,neg=n<0,col=neg?'var(-
  const pt=a=>[C[0]+R*Math.cos(a),C[1]-R*Math.sin(a)];
  function draw(){const o=[...ang].sort((a,b)=>b-a),P=o.map(pt);let g=`<circle cx="${C[0]}" cy="${C[1]}" r="${R}" fill="none" stroke="var(--mut)" stroke-width="1.5"/>`+poly_(P,'var(--g)','var(--g)',.18,2.5);
   const L=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])/R*U;const s4=[0,1,2,3].map(i=>L(P[i],P[(i+1)%4]));
-  P.forEach((p,i)=>{const q=P[(i+1)%4],m=[(p[0]+q[0])/2,(p[1]+q[1])/2],v=[m[0]-C[0],m[1]-C[1]],n=Math.hypot(...v)||1;g+=tx_(m[0]+v[0]/n*18,m[1]+v[1]/n*18+4,'abcd'[i]+' = '+s4[i].toFixed(2),'var(--ink)','middle',F13)});
+  P.forEach((p,i)=>{const q=P[(i+1)%4],m=[(p[0]+q[0])/2,(p[1]+q[1])/2],v=[m[0]-C[0],m[1]-C[1]],n=Math.hypot(...v)||1;g+=tx_(m[0]-v[0]/n*20,m[1]-v[1]/n*20+4,'abcd'[i]+' = '+s4[i].toFixed(2),'var(--ink)','middle',F13)});
   P.forEach((p,i)=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="var(--c)" stroke="var(--bg)" stroke-width="3" data-i="${ang.indexOf(o[i])}" style="cursor:grab"/>`);
   const s=s4.reduce((a,b)=>a+b)/2,Af=Math.sqrt(Math.max(0,s4.reduce((a,x)=>a*(s-x),1)));let Ash=0;P.forEach((p,i)=>{const q=P[(i+1)%4];Ash+=p[0]*q[1]-q[0]*p[1]});Ash=Math.abs(Ash)/2/(R*R)*U*U;
-  g+=tx_(345,40,'radio = '+U,'var(--mut)','start',F13);
+  g+=tx_(345,40,'⟪r = '+U+'⟫','var(--mut)','start',F13);
   svg.innerHTML=g;H($('#bqOut'),`<span class="ro">${T(`s=${s.toFixed(3)},\\quad \\sqrt{(s-a)(s-b)(s-c)(s-d)}=${Af.toFixed(3)}`)} · área por coordenadas: <b>${Ash.toFixed(3)}</b> <span class="ok">✓</span></span>`)}
  svg.addEventListener('pointerdown',e=>{const t=e.target.closest('circle[data-i]');if(!t)return;drag=+t.dataset.i;svg.setPointerCapture(e.pointerId)});
  svg.addEventListener('pointermove',e=>{if(drag<0)return;const p=svgPt(svg,e);ang[drag]=Math.atan2(C[1]-p.y,p.x-C[0]);draw()});
@@ -1157,8 +1255,8 @@ const rods=(n,xr,y,o={})=>{const s=o.s||1,cw=(o.cw||46)*s,neg=n<0,col=neg?'var(-
 {const f=x=>x**3+2*x**2+10*x-20;let root=1.3688081078213727;const dig=[1];{let lo=1;for(let k=1;k<=6;k++){let d=0;while(d<59&&f(lo+(d+1)/60**k)<0)d++;dig.push(d);lo+=d/60**k}}
  const FIB=[1,22,7,42,33,4,40];let k=1;
  function draw(){let g='';for(let i=1;i<=Math.max(1,k);i++){if(i>k)break;const y=18+(i-1)*28;g+=tx_(10,y+12,'pos. '+i,'var(--mut)','start',F12);
-   for(let t=0;t<60;t++){const x=70+t*7.4,on=t===dig[i];g+=`<rect x="${x}" y="${y}" width="6.4" height="16" fill="${on?'var(--c)':t===FIB[i]&&i===6?'var(--amb)':'var(--pan)'}" stroke="var(--line)" stroke-width=".5"/>`}
-   g+=tx_(70+60*7.4+8,y+12,dig[i],'var(--c)','start',F13)}
+   for(let t=0;t<60;t++){const x=70+t*7,on=t===dig[i];g+=`<rect x="${x}" y="${y}" width="6.4" height="16" fill="${on?'var(--c)':t===FIB[i]&&i===6?'var(--amb)':'var(--pan)'}" stroke="var(--line)" stroke-width=".5"/>`}
+   g+=tx_(70+60*7+8,y+12,dig[i],'var(--c)','start',F13)}
   if(!k)g=tx_(260,90,'Pulse «Siguiente cifra»: cada posición divide el intervalo anterior en 60 partes.','var(--mut)','middle',F13);
   $('#flSvg').innerHTML=g;$('#flS').textContent=`posiciones: ${k}`;
   const cur='1;'+dig.slice(1,k+1).join(','),fb='1;'+FIB.slice(1,k+1).join(',');
@@ -1207,7 +1305,7 @@ const rods=(n,xr,y,o={})=>{const s=o.s||1,cw=(o.cw||46)*s,neg=n<0,col=neg?'var(-
 
 /* Viète y Stevin */
 {function vi(){const n=+$('#viN').value;$('#viNv').textContent=n;let a=Math.sqrt(.5),P=a;for(let k=1;k<n;k++){a=Math.sqrt(.5+.5*a);P*=a}
-  $('#viOut').innerHTML=`π ≈ 2/P = <b>${(2/P).toFixed(12)}</b> · error ${(2/P-Math.PI).toExponential(2)}`}
+  H($('#viOut'),T(`\\pi\\approx\\frac2P=${(2/P).toFixed(12)},\\quad\\text{error } ${SCI(2/P-Math.PI)}`))}
  const CIR='⓪①②③④⑤⑥⑦⑧⑨';
  function st(){const s=$('#stX').value.trim().replace(',','.');if(!/^\d+(\.\d+)?$/.test(s)){$('#stOut').innerHTML='<span class="xs">Escriba un número decimal positivo.</span>';return}
   const [i,d='']=s.split('.');$('#stOut').innerHTML=`<span class="stv">${i}<sup>${CIR[0]}</sup></span>`+[...d.slice(0,9)].map((c,k)=>`<span class="stv">${c}<sup>${CIR[k+1]}</sup></span>`).join('')}
@@ -1284,7 +1382,7 @@ function hud(){if(running)elapsed=(Date.now()-t0)/1000;const rem=TOTAL-elapsed,h
 setInterval(()=>{hud()},250);setInterval(save,2000);
 function fit(){const vw=(window.visualViewport&&visualViewport.width)||document.documentElement.clientWidth||innerWidth,vh=(window.visualViewport&&visualViewport.height)||document.documentElement.clientHeight||innerHeight;const k=Math.min(vw/1280,vh/720);const st=$('#stage');
  const tf=()=>{st.style.zoom='';st.style.transform='';st.style.left='';st.style.top='';st.style.setProperty('--k',k)};
- if(window._ZOOM!==false&&window.CSS&&CSS.supports&&CSS.supports('zoom','2')){st.style.transform='none';st.style.zoom=k;st.style.left=((vw-1280*k)/2/k)+'px';st.style.top=((vh-720*k)/2/k)+'px';const r=st.getBoundingClientRect();if(Math.abs(r.width-1280*k)>2||Math.abs(r.left-(vw-1280*k)/2)>2){window._ZOOM=false;tf()}}else tf()}
+ tf()}
 addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));if(window.visualViewport)visualViewport.addEventListener('resize',fit);fit();
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;const k=e.key;
  if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(k)){e.preventDefault();next()}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
