@@ -101,3 +101,60 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
   else iniciar();
 })();
+
+/* ---- Modo Explorar: la explicación larga se pliega (está en el libro guía) ---- */
+(function () {
+  'use strict';
+  var hoja = document.querySelector('.hoja');
+  if (!hoja || !hoja.querySelector('h2[id^="sec-"]') || !document.querySelector('.cabecera')) return;
+  var CLAVE = 'gb-modo';
+  var modo = 'explorar';
+  try { modo = localStorage.getItem(CLAVE) || 'explorar'; } catch (e) {}
+  var bloques = [];
+  // por sección: los párrafos de prosa después del primero
+  var hijos = Array.prototype.slice.call(hoja.children), enSec = false, vistos = 0, grupo = null;
+  hijos.forEach(function (el) {
+    if (el.tagName === 'H2') { enSec = /^sec-/.test(el.id || ''); vistos = 0; grupo = null; return; }
+    if (!enSec) return;
+    var esProsa = el.tagName === 'P' && !el.classList.contains('haciaproblema');
+    if (!esProsa) { grupo = null; return; }
+    vistos++;
+    if (vistos === 1) return;
+    if (!grupo) {
+      grupo = { ps: [], boton: document.createElement('button') };
+      grupo.boton.type = 'button';
+      grupo.boton.className = 'leer-mas';
+      el.parentNode.insertBefore(grupo.boton, el);
+      bloques.push(grupo);
+      (function (g) { g.boton.addEventListener('click', function () { var abrir = g.boton.getAttribute('aria-expanded') !== 'true'; poner(g, abrir); }); })(grupo);
+    }
+    grupo.ps.push(el);
+  });
+  function palabras(g) { return g.ps.reduce(function (s, p) { return s + (p.textContent.split(/\s+/).length); }, 0); }
+  function poner(g, abierto) {
+    g.ps.forEach(function (p) { p.classList.toggle('plegado', !abierto); });
+    g.boton.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    var min = Math.max(1, Math.round(palabras(g) / 200));
+    g.boton.textContent = abierto ? '▴ Plegar la explicación' : '📖 Leer la explicación (' + min + ' min)';
+  }
+  function aplicar() {
+    document.body.classList.toggle('modo-explorar', modo === 'explorar');
+    bloques.forEach(function (g) { poner(g, modo !== 'explorar'); g.boton.hidden = modo !== 'explorar'; });
+    barra.querySelectorAll('button').forEach(function (b) { b.classList.toggle('activo', b.getAttribute('data-m') === modo); });
+  }
+  var barra = document.createElement('div');
+  barra.className = 'modo-barra';
+  barra.innerHTML = '<span>¿Cómo quiere estudiar?</span>' +
+    '<button type="button" data-m="explorar">🧭 Explorar <small>ejemplos, figuras que se mueven y ejercicios</small></button>' +
+    '<button type="button" data-m="leer">📖 Leer todo <small>con la explicación completa, como en el libro</small></button>';
+  var cab = document.querySelector('.cabecera');
+  cab.parentNode.insertBefore(barra, cab.nextSibling);
+  barra.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-m]');
+    if (!b) return;
+    modo = b.getAttribute('data-m');
+    try { localStorage.setItem(CLAVE, modo); } catch (er) {}
+    aplicar();
+  });
+  aplicar();
+})();
