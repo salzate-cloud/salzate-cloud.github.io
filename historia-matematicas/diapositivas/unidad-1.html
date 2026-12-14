@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="es" data-l="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 1: Egipto y Babilonia</title>
+<meta name="claude:search" content="Presentación de clase tipo Beamer con el tema verde de la Universidad de Antioquia para la Unidad 1 de Historia de las Matemáticas: Egipto y Babilonia, organizada en 4 clases. Reloj y plan por clase, notas del docente, pizarra y fórmulas en LaTeX. Laboratorios: conversor sexagesimal con cuneiforme, Plimpton 322, YBC 7289, astronomía babilonia, numerales jeroglíficos, multiplicación egipcia, papiros de Rhind y de Moscú, y taller final con soluciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Egyptian+Hieroglyphs&family=Noto+Sans+Brahmi&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Devanagari&display=swap" rel="stylesheet">
+<script>
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>document.body.classList.add('mj'))}};
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1813);--ink:light-dark(#1f2a26,#e6efe9);--mut:light-dark(#5f6b66,#91a69b);
+--pan:light-dark(#e7f1eb,#16271f);--line:light-dark(#d3e2d9,#26392f);
+--g:light-dark(#026937,#4fc98f);--gd:light-dark(#01482a,#9fdcbc);--band:#026937;--bandd:#01482a;
+--c:light-dark(#d9442f,#ff7f69);--b:light-dark(#2b63c9,#82b4ff);--amb:light-dark(#a36a12,#f0c35a);
+--hi:light-dark(#fbe3dc,#3b1f19);--cun:light-dark(#6b3a17,#e3a56b);--clay:#c98b55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font:19px/1.45 "Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",Spectral,Georgia,serif;position:fixed;inset:0;touch-action:manipulation}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--k,1));transform-origin:center;background:var(--bg);overflow:hidden}
+.slide{position:absolute;inset:0;padding:130px 60px 52px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.slide.on{opacity:1;visibility:visible}
+body:not(.mj) .slide mjx-container{opacity:0}
+.ft{position:absolute;top:54px;left:0;right:0;height:62px;margin:0;background:var(--band);color:#fff;font:600 26px/62px "Palatino Linotype",Palatino,Spectral,serif;padding:0 120px 0 60px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft::after{content:"";position:absolute;right:28px;top:6px;width:38px;height:50px;background:var(--escudo) center/contain no-repeat}
+h3{font:700 17px/1.3 "Palatino Linotype",Palatino,Spectral,serif;margin:0 0 4px;color:var(--gd);display:inline}
+h3.bl{display:block;margin-top:6px}
+p{margin:0 0 9px}
+.sm{font-size:17px;line-height:1.42}.xs{font-size:14.5px;color:var(--mut)}
+.box{background:var(--pan);border-left:4px solid var(--g);border-radius:3px;padding:10px 16px;margin:0 0 11px}
+.q{font-style:italic;color:var(--amb);margin:6px 0}
+.q::before{content:"§ ";font-style:normal}
+.eq{margin:6px 0;text-align:center}
+ol,ul{margin:4px 0 9px;padding-left:28px}li{margin:3px 0}
+ul{list-style:none;padding-left:24px}ul>li{position:relative}ul>li::before{content:"";position:absolute;left:-20px;top:.55em;width:8px;height:8px;background:var(--g)}
+ol>li::marker{color:var(--g);font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;height:100%}
+.two.w{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.two.n{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.col{display:flex;flex-direction:column;min-height:0;overflow:auto}
+.f{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.f.shown{opacity:1;transform:none}
+.figbox{display:flex;flex-direction:column;background:var(--pan);border-radius:6px;overflow:auto;height:100%;padding:12px 16px;gap:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:7px 12px;font:14px "IBM Plex Sans",sans-serif;align-items:center;color:var(--mut)}
+.ctl b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:150px;accent-color:var(--g)}
+.ctl input[type=text],.ctl input[type=number],.ctl select{font:15px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.ctl button,.seg button,#hud button,#foot button,#hud select{font:500 14px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+.ctl button:hover{border-color:var(--g)}
+.ctl button.on,.seg button.on{background:var(--g);color:var(--bg);border-color:var(--g)}
+.seg{display:inline-flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:6px 0 0 6px;margin-left:0}.seg button:last-child{border-radius:0 6px 6px 0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.ro{font:14px "IBM Plex Sans",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.out{font-size:17px}
+table{border-collapse:collapse;width:100%;font:14.5px "IBM Plex Sans",sans-serif;font-variant-numeric:tabular-nums}
+th,td{padding:3px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--gd);font-size:13.5px}
+.grow{cursor:pointer;transition:background .2s}.grow:hover{background:rgba(2,105,55,.06)}.grow.on{background:rgba(2,105,55,.14)}.grow.on td:first-child{font-weight:600;color:var(--gd)}
+td.err{color:var(--c);font-weight:600}
+svg{display:block;max-width:100%}
+mjx-container svg{display:inline;max-width:none}
+mjx-container[display="true"]{margin:.3em 0!important}
+.cun{fill:currentColor;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;color:var(--cun)}
+.eg{font-family:"Noto Sans Egyptian Hieroglyphs",serif;font-size:44px;line-height:1.1;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;color:var(--b)}
+.eg.rtl{flex-direction:row-reverse;justify-content:flex-end}.eg.rtl .eg-g{transform:scaleX(-1)}
+.eg-g{display:grid;gap:0 1px;justify-items:center;align-items:end}
+.ef{display:inline-flex;flex-direction:column;align-items:center;font-family:"Noto Sans Egyptian Hieroglyphs",serif;font-size:24px;line-height:1;color:var(--b);margin:0 4px}
+.ef .eg{font-size:26px;gap:3px}
+.ok{color:var(--g);font-weight:600}.warn{color:var(--c);font-weight:600}
+.grid81{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.grid81 button{font:500 14px "IBM Plex Sans",sans-serif;padding:7px 0;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+.grid81 button.reg{background:var(--g);color:#fff;border-color:var(--g)}
+.grid81 button.cur{outline:3px solid var(--c);outline-offset:1px}
+.tl{position:relative}
+.lane{position:relative;height:50px;border-bottom:1px dashed var(--line)}
+.lane b{position:absolute;left:0;top:0;font:600 13px "IBM Plex Sans",sans-serif;color:var(--gd)}
+.per{position:absolute;top:24px;height:12px;border-radius:6px;opacity:.85}
+.dot{position:absolute;top:19px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:3px solid var(--pan);background:var(--c);padding:0;cursor:pointer}
+.dot.cur{background:var(--gd);transform:scale(1.3)}
+.axis{position:relative;height:20px;font:12.5px "IBM Plex Sans",sans-serif;color:var(--mut)}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font:13px "IBM Plex Sans",sans-serif;color:var(--mut)}
+.leg span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:3px;background:var(--c0);margin-right:5px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:4px 0}
+.steps li{counter-increment:s;padding:3px 0 3px 2.1em;position:relative;opacity:.35;transition:opacity .3s;font-size:17px}
+.steps li.on{opacity:1}
+.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:1.45em;height:1.45em;border-radius:50%;background:var(--g);color:#fff;text-align:center;font:600 13px/1.45em "IBM Plex Sans",sans-serif}
+.cmp{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);font-size:17px}
+.cmp>div{padding:6px 12px;border-bottom:1px solid var(--line)}
+.cmp .h{font-weight:700;color:#fff;background:var(--band);font-size:18px}
+.cmp .t{color:var(--gd);font-weight:700}
+.refs li{font-size:15.5px;line-height:1.4}
+.road{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.road button{display:flex;align-items:center;gap:22px;text-align:left;background:none;border:0;padding:6px 8px;border-radius:8px;cursor:pointer;font:inherit;color:inherit}
+.road button:hover{background:var(--pan)}
+.road .n{flex:none;width:52px;height:52px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:700 22px "IBM Plex Sans"}
+.road .t{font-weight:700;font-size:24px;color:var(--gd)}
+.road .d{font-size:16.5px;color:var(--mut)}
+.big{font:700 40px/1 "Palatino Linotype",Palatino,serif;color:var(--g)}
+.pill{display:inline-block;font:500 13px "IBM Plex Sans",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-right:6px}
+/* HUD */
+#hud{position:absolute;top:0;left:0;right:0;height:54px;z-index:10;display:flex;align-items:center;gap:16px;padding:0 22px;background:var(--bg);font:14px "IBM Plex Sans",sans-serif}
+#hud .sec{color:var(--mut);width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud .sec b{color:var(--ink);font-weight:600}
+#track{position:relative;flex:1;height:9px;background:var(--pan);border-radius:5px}
+#fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--g);transition:background .5s}
+#win{position:absolute;top:-4px;bottom:-4px;border:1.5px solid var(--ink);border-radius:4px;opacity:.5}
+#track i{position:absolute;top:-6px;bottom:-6px;width:1px;background:var(--mut);opacity:.6}
+#clock{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+#el{font:600 26px/1 "IBM Plex Sans",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+#rem{color:var(--mut);font-variant-numeric:tabular-nums;width:110px}
+#pace{width:130px;text-align:right;color:var(--mut);white-space:nowrap}
+#hud.warn #fill{background:var(--amb)}#hud.late #fill,#hud.over #fill{background:var(--c)}
+#hud.over #el{color:var(--c);animation:pulse 1s infinite}
+#hud.paused #el{opacity:.45}
+@keyframes pulse{50%{opacity:.4}}
+#hud button{padding:5px 9px;display:inline-flex;align-items:center;gap:5px}
+#hud svg{width:14px;height:14px;fill:currentColor}
+#foot{position:absolute;bottom:0;left:0;right:0;height:42px;z-index:10;display:flex;align-items:center;gap:12px;padding:0 22px 4px;font:13px "IBM Plex Sans",sans-serif;color:var(--mut);background:var(--bg);border-bottom:5px solid var(--band)}
+#foot .sp{flex:1}
+#foot button{font-size:13px;padding:3px 10px}
+#num{font-variant-numeric:tabular-nums;color:var(--g);font-weight:600}
+/* portada y cierre */
+.tslide{padding:0}
+.tlogo{position:absolute;left:60px;top:80px;height:76px}
+.tinst{position:absolute;right:60px;top:92px;text-align:right;font-size:17px;color:var(--mut);line-height:1.5}
+.tmain{position:absolute;left:60px;top:205px;right:520px}
+.tkick{font-variant:small-caps;letter-spacing:.02em;color:var(--amb);font-size:19px;margin-bottom:12px}
+.ttitle{font:700 50px/1.08 "Palatino Linotype",Palatino,Spectral,serif;color:var(--gd);margin:0}
+.tart{position:absolute;right:50px;top:170px;width:440px}
+.tband{position:absolute;left:0;right:0;bottom:42px;height:150px;background:var(--band);border-top:5px solid var(--bandd);color:#fff}
+.tband .who{position:absolute;left:60px;bottom:44px;font:700 25px "Palatino Linotype",Palatino,serif}
+.tband .aff{position:absolute;left:60px;bottom:18px;font-size:16px;opacity:.9}
+.tband .city{position:absolute;right:60px;bottom:24px;font-size:17px}
+.closing{background:var(--band);color:#fff;padding:0}
+.closing .esc{position:absolute;left:50%;top:92px;transform:translateX(-50%);height:118px}
+.closing .quote{position:absolute;left:120px;right:120px;top:250px;text-align:center;font:italic 32px/1.25 "Palatino Linotype",Palatino,serif}
+.closing .by{position:absolute;left:0;right:0;top:340px;text-align:center;color:#9cc7ae;font-size:18px}
+.closing .bigc{position:absolute;left:0;right:0;top:400px;text-align:center;font-size:60px}
+.closing .hab{position:absolute;left:0;right:0;top:490px;text-align:center;font:italic 26px Palatino,serif;color:#e7f1eb}
+#help{position:absolute;right:22px;bottom:52px;z-index:20;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font:14px/1.7 "IBM Plex Sans";display:none}
+#help.on{display:block}
+kbd{font:600 12px "IBM Plex Sans";border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:var(--bg)}
+#notes{position:absolute;left:0;right:0;bottom:42px;z-index:15;background:var(--ink);color:var(--bg);font:16px/1.5 "IBM Plex Sans",sans-serif;padding:12px 60px;display:none;max-height:170px;overflow:auto;opacity:.96}
+#notes.on{display:block}
+#notes b{color:var(--amb)}
+#rot{display:none}@media (orientation:portrait) and (max-width:700px){#rot{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#026937;color:#fff;font:15px/1.4 system-ui,sans-serif;text-align:center;padding:12px 16px}}
+#pz{position:absolute;inset:0;z-index:40;display:none;touch-action:none}
+#pz.on{display:block}
+#pz.board{background:#fbfaf6 repeating-linear-gradient(0deg,transparent 0 39px,rgba(2,105,55,.07) 39px 40px)}
+#pz canvas{position:absolute;left:0;top:0;width:1280px;height:720px;cursor:crosshair;touch-action:none}
+#pzbar{position:absolute;left:50%;transform:translateX(-50%);bottom:52px;display:flex;gap:6px;align-items:center;background:#fff;border:1px solid #cfd8d3;border-radius:12px;padding:6px 10px;box-shadow:0 6px 24px rgba(0,0,0,.18);font:13px "IBM Plex Sans",system-ui,sans-serif;color:#1f2a26;z-index:41;user-select:none;white-space:nowrap}
+#pzbar button{white-space:nowrap;font:inherit;border:1px solid #cfd8d3;background:#fff;border-radius:7px;padding:4px 9px;cursor:pointer;color:inherit;min-width:30px;min-height:30px}
+#pzbar button.sel{outline:2px solid #026937;outline-offset:1px}
+#pzbar .sw{width:24px;height:24px;border-radius:50%;padding:0;min-width:0;min-height:0}
+#pzbar .sep{width:1px;height:24px;background:#cfd8d3;margin:0 3px}
+#pzbar .w{display:inline-block;border-radius:50%;background:#1f2a26;vertical-align:middle}
+#pzbar #pzpg{min-width:44px;text-align:center;color:#5d6b64}
+#pz:not(.board) #pzpages{display:none}
+#pzt{position:absolute;left:18px;top:14px;font:600 13px "IBM Plex Sans",system-ui,sans-serif;color:#026937;pointer-events:none}
+#pz:not(.board) #pzt{display:none}
+#pzpages{display:inline-flex;align-items:center;gap:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* clases */
+#hud .sec{width:360px}
+#hud .sec .ck{display:inline-block;font:600 12px "IBM Plex Sans";color:#fff;background:var(--g);border-radius:99px;padding:1px 9px;margin-right:6px;vertical-align:1px}
+.clslide{padding:0}
+.clslide .cbig{position:absolute;left:0;top:54px;bottom:42px;width:410px;background:var(--band);color:#fff;padding:46px 44px 44px;display:flex;flex-direction:column}
+.clslide .cbig .k{font:600 15px "IBM Plex Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.clslide .cbig .cn{font:700 200px/.9 "Palatino Linotype",Palatino,Spectral,serif;margin:8px 0 0}
+.clslide .cbig .cof{font:italic 22px Palatino,serif;opacity:.8}
+.clslide .cbig .ct{font:700 31px/1.15 "Palatino Linotype",Palatino,serif;margin-top:auto}
+.clslide .cbig .esc2{position:absolute;right:30px;top:40px;width:46px;height:60px;background:var(--escudo) center/contain no-repeat;opacity:.9}
+.clslide .cmain{position:absolute;left:460px;right:56px;top:84px;bottom:62px;display:flex;flex-direction:column;gap:12px}
+.clslide .cmain h3.bl{font-size:18px;text-transform:uppercase;letter-spacing:.08em;font-family:"IBM Plex Sans",sans-serif;font-weight:600;color:var(--g);margin:0}
+.clslide ul.obj{margin:0}
+.clslide ul.obj li{font-size:18.5px}
+.agenda{list-style:none;padding:0;margin:0}
+.agenda li{display:flex;gap:16px;padding:6px 0;border-bottom:1px solid var(--line);font-size:18.5px;margin:0}
+.agenda .am{flex:none;width:118px;font:600 15px "IBM Plex Sans",sans-serif;color:var(--g);font-variant-numeric:tabular-nums;padding-top:3px}
+.warm{background:var(--hi);border-left:4px solid var(--c);border-radius:3px;padding:10px 16px;margin-top:auto}
+.warm h3{color:var(--c)}
+/* talleres */
+.tall{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 390px;grid-template-rows:repeat(3,minmax(0,1fr));gap:11px 14px;height:100%}
+.tc{background:var(--pan);border-radius:6px;padding:9px 14px 8px;display:flex;flex-direction:column;gap:3px;border:2px solid transparent;transition:border-color .2s;overflow:hidden}
+.tc.on{border-color:var(--c)}
+.tc .th{display:flex;align-items:baseline;gap:8px}
+.tc .tn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:600 13px "IBM Plex Sans",sans-serif;align-self:center}
+.tc .tt{font-weight:700;color:var(--gd);font-size:16.5px;flex:1;line-height:1.2}
+.tc .lv{font:12px "IBM Plex Sans",sans-serif;color:var(--amb);white-space:nowrap}
+.tc .te{font-size:15.5px;line-height:1.38;flex:1}
+.tc button{align-self:flex-end;font:500 12.5px "IBM Plex Sans",sans-serif;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:2px 10px;cursor:pointer}
+.tc.on button{background:var(--c);color:#fff;border-color:var(--c)}
+.tsol{grid-column:3;grid-row:1/4;background:var(--bg);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:6px;padding:14px 18px;overflow:auto;font-size:16px;line-height:1.45}
+.tsol .ph{color:var(--mut);font-style:italic}
+.rub{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));font-size:14.5px;line-height:1.35}
+.rub>div{padding:5px 9px;border-bottom:1px solid var(--line)}
+.rub .h{background:var(--band);color:#fff;font-weight:700}
+.rub .t{color:var(--gd);font-weight:700}
+/* tarjetas */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;height:100%;grid-auto-rows:minmax(0,1fr)}
+.card{background:var(--pan);border-radius:6px;padding:12px 16px;cursor:pointer;display:flex;flex-direction:column;gap:4px;border-top:4px solid var(--g);overflow:hidden}
+.card:hover{background:var(--line)}
+.card .cn{font-weight:700;font-size:20px;color:var(--gd)}
+.card .cd{font:13px "IBM Plex Sans",sans-serif;color:var(--amb)}
+.card .ck{font-size:15.5px;line-height:1.4}
+.card .cm{display:none;font-size:15px;line-height:1.4;border-top:1px solid var(--line);padding-top:5px;margin-top:2px}
+.card.open .cm{display:block}
+.card.open{border-top-color:var(--c)}
+
+/* unidad 3-4 */
+.szg{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;flex:1;align-content:start}
+.szg span{font:12.5px/1 "IBM Plex Sans",sans-serif;text-align:center;padding:5px 0;border-radius:3px;background:var(--bg);color:var(--mut);font-variant-numeric:tabular-nums}
+.szg .m1{background:rgba(2,105,55,.14);color:var(--ink)}.szg .m2{background:rgba(2,105,55,.38);color:var(--ink)}.szg .m3{background:var(--c);color:#fff;font-weight:600}
+.dgt{width:100%;border-collapse:collapse}
+.dgt td{direction:ltr;unicode-bidi:bidi-override;font-size:26px;padding:4px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap;letter-spacing:.06em}
+.dgt td:first-child{font:13.5px/1.25 "IBM Plex Sans",sans-serif;text-align:left;color:var(--gd);letter-spacing:0;white-space:normal;width:170px}
+.ar{font-family:"Noto Naskh Arabic",serif}.br{font-family:"Noto Sans Brahmi",serif}.dv{font-family:"Noto Sans Devanagari",serif}
+.stv{display:inline-block;margin:0 2px}.stv sup{font-size:.5em;color:var(--c);margin-left:1px}
+
+.gsg{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
+.gsg button{font:500 13.5px "IBM Plex Sans",sans-serif;padding:6px 0;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+.gsg button.ok2{background:var(--g);color:#fff;border-color:var(--g)}
+.gsg button.cur{outline:3px solid var(--c);outline-offset:1px}
+</style>
+<meta name="description" content="Presentación de clase de Historia de las Matemáticas (UdeA), Unidad 1: las matemáticas de Egipto y Babilonia.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Santiago Alzate">
+<meta property="og:title" content="Unidad 1: Egipto y Babilonia · Historia de las Matemáticas">
+<meta property="og:description" content="Presentación de clase de Historia de las Matemáticas (UdeA), Unidad 1: las matemáticas de Egipto y Babilonia.">
+<meta property="og:url" content="https://santiagoalzates.com/historia-matematicas/diapositivas/unidad-1.html">
+<meta property="og:image" content="https://santiagoalzates.com/assets/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Santiago Alzate Suárez">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="rot">Gire el teléfono para ver mejor la presentación · deslice para avanzar</div>
+<div id="stage" style="--escudo:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEkAAABjCAYAAADXRC2MAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmM4OWFlNTEzLTQ2MjItNDgzYS1hZWYyLTE0YjBjM2IxNzc3NwAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoVG1T6OGtUUHUFyk+l9RF2gAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6NTljODhkNGQtZmJjZS00MWIyLWI0MjEtZjU3MzFkMWFlZTUwbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaPKmLW7ASqU72Z7FiD096ocAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIBVfWuDlZnzNhgrq2ktctELlutE6g07AxkBmgywV+ci7pGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2gepBZNPrqbyGYgPGM6ItyUAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggk/pRwvjnmNDSpVE5qsjCIpfKUg3Q5KFY8teM+udv/XdkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTpjODlhZTUxMy00NjIyLTQ4M2EtYWVmMi0xNGIwYzNiMTc3NzcvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDplZmZkZWUzMy05ZTNhLTQ2ZWMtOGE3OC04NTQ2MGIzZmExN2JyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggFV9a4OVmfM2GCuraS1y0QuW60TqDTsDGQGaDLBX5yLuiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIN7qxyoUXd1r5VcsP0omYVmdwhaOLONRe8VUrMDMxflmomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYICLBTF9UcSX0HyA5y4fxcP/q412z98gT2trtJA376liMdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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')">
+<header id="hud" class="paused">
+  <div class="sec" id="sec"></div>
+  <div id="track"><div id="fill"></div><div id="win"></div></div>
+  <div id="clock"><span id="el">00:00</span><span id="rem"></span></div>
+  <span id="pace"></span>
+  <select id="dur" aria-label="Duración de cada clase" title="Duración de cada clase"><option value="50">50 min</option><option value="90">90 min</option><option value="110" selected>110 min</option><option value="120">120 min</option><option value="180">180 min</option></select>
+  <button id="pp" title="S" aria-label="Iniciar o pausar"></button>
+  <button id="rs" title="R dos veces" aria-label="Reiniciar"><svg viewBox="0 0 14 14"><path d="M7 2a5 5 0 1 0 5 5h-1.6A3.4 3.4 0 1 1 7 3.6V6l3.4-3.2L7 0z"/></svg></button>
+</header>
+
+<!-- 1 PORTADA -->
+<section class="slide tslide" data-sec="0" data-w="1"
+ data-es="Presentación de la unidad. Idea guía: las primeras matemáticas escritas nacen de la administración (contar, repartir, medir) y de la observación del cielo. Durante la unidad distinguiremos siempre entre lo que dicen las fuentes y nuestras reconstrucciones modernas en notación algebraica.">
+  <img class="tlogo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAY0AAAB/CAYAAAATip53AAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmQzMzllNGExLWQ1YjUtNGNjYS05NDE0LWMwYzZiMjVjNDZhZQAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoPt4jrxsmhIiAeRBGgkPwcQAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6ODc4Zjg2MjctNzg1MC00MGJhLWFmOTktOGNmMzM1NmY0NTBjbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaBzi/bg82SqJzhn0LhB7CcgAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIA4n+vPZN8594LDOmWB9P05AzNoL/9vR4my97E0zSMmPpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2jvDvnp+iKk0pRY1/U4FBpFAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggwEgximqNvfKCtLHCjD1zPRscPmfW3dyRq3unCfQAsrVkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTpkMzM5ZTRhMS1kNWI1LTRjY2EtOTQxNC1jMGM2YjI1YzQ2YWUvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDpjMzdmNjhlYy1mNGRlLTQ4OTUtOTU0Yi1kMzRjNzJmODc5NjlyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggDif689k3zn3gsM6ZYH0/TkDM2gv/29HibL3sTTNIyY+iY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYILksvyTGCF1HnywnsS2nTGXKHddHWFlC3RBds2Y1OB7NomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIAuZ4QDgUjtF/Icqzl0ti7NZ/yq/oDOrxlAADN62l9itdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt="Universidad de Antioquia">
+  <div class="tinst">Instituto de Matemáticas<br>Historia de las Matemáticas</div>
+  <div class="tmain"><div class="tkick">Unidad 1 · arcilla y papiro</div>
+  <h1 class="ttitle">Las matemáticas en la antigüedad egipcio-babilónica</h1>
+  <p style="margin-top:20px;font-size:21px;color:var(--mut)">Cómo calculaban, medían y observaban el cielo las primeras civilizaciones con documentos escritos, y cómo reconstruimos hoy sus métodos.</p></div>
+  <div class="tart" id="coverArt" aria-label="Recreación de la tablilla YBC 7289 y de un papiro con numerales jeroglíficos"></div>
+  <div class="tband"><div class="who">Santiago Alzate</div><div class="aff">Historia de las Matemáticas · Universidad de Antioquia</div><div class="city">Medellín</div></div>
+</section>
+<!-- 2 RUTA -->
+<section class="slide" data-sec="0" data-w="1.5"
+ data-es="Hoja de ruta. La unidad está planeada para cuatro clases; cada clase tiene su propio reloj y su plan de tiempo (el selector de minutos del encabezado es la duración de cada clase). Cada bloque tiene al menos un laboratorio interactivo: se pueden tocar las figuras, cambiar los datos y escribir encima con la pizarra (tecla D). Haga clic en una clase para saltar a su inicio (o Alt+número).">
+<h2 class="ft">Ruta de la unidad</h2>
+<div class="two w">
+<div class="col"><div class="road" id="road"></div></div>
+<div class="col">
+ <div class="box f"><h3>Preguntas que guían la unidad.</h3>
+ <ol class="sm"><li>¿Cómo se representaban los números, enteros y fraccionarios?</li><li>¿Qué algoritmos usaban para multiplicar, dividir y extraer raíces?</li><li>¿Qué problemas resolvían y con qué tipo de "demostración"?</li><li>¿Qué sabemos realmente y qué es reconstrucción moderna?</li></ol></div>
+ <div class="box f"><h3>Fuentes principales.</h3> <span class="sm">Tablillas paleobabilónicas (c. 2000–1600 a. C.), textos astronómicos del primer milenio a. C., y los papiros de Rhind y de Moscú.</span></div>
+ <p class="xs f">Teclas: <kbd>→</kbd> avanza paso a paso · <kbd>N</kbd> notas · <kbd>D</kbd> escribir sobre la diapositiva · <kbd>B</kbd> pizarra en blanco · <kbd>S</kbd> reloj · <kbd>?</kbd> ayuda.</p>
+</div></div>
+</section>
+
+<!-- CLASE 1 -->
+<section class="slide clslide" data-cls="1" data-sec="0" data-w="2" data-ct="Escritura, base 60 y cálculo" data-cd="Fuentes, sistema sexagesimal, números regulares, inversos y tablas"
+ data-es="Pregunta inicial: dejar que los estudiantes propongan hipótesis. El 60 tiene 12 divisores (1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60), el 10 solo 4. La división de la hora y del grado en 60 partes es herencia directa de la astronomía babilonia transmitida por los griegos (Hiparco, Ptolomeo).">
+ <div class="cbig"><div class="esc2"></div><div class="k">Clase</div><div class="cn">1</div><div class="cof"></div><div class="ct">Escritura, base 60 y cálculo</div></div>
+ <div class="cmain">
+  <h3 class="bl">Objetivos de hoy</h3><ul class="obj"><li>Situar las matemáticas de Mesopotamia y Egipto en el tiempo y conocer sus fuentes.</li><li>Leer y escribir números en base 60 y entender por qué dividir es multiplicar por el inverso.</li></ul>
+  <h3 class="bl">Plan de la sesión</h3><ol class="agenda"></ol>
+  <div class="warm f"><h3>Para empezar.</h3> <span class="sm">¿Por qué una hora tiene 60 minutos y un círculo 360 grados? ¿Qué ventaja tiene el 60 frente al 10 para repartir?</span></div>
+ </div>
+</section>
+<!-- 3 CRONOLOGIA -->
+<section class="slide" data-sec="0" data-w="4"
+ data-es="Toque cada punto de la línea de tiempo. Subrayar el sesgo de las fuentes: la arcilla sobrevive incluso a incendios (que la cuecen); el papiro solo se conserva en el clima seco del desierto. Tener más fuentes babilonias no implica que hubiera más matemática babilonia. Antes de la escritura, durante milenios, se usaron fichas de arcilla (tokens) para contar bienes.">
+<h2 class="ft">Primeras civilizaciones con documentos escritos</h2>
+<div class="col" style="gap:10px;overflow:visible">
+ <p class="sm" style="margin:0">En Mesopotamia y en Egipto la escritura nace hacia 3300–3100 a. C. ligada a la administración: contar grano, ganado, tierra y trabajo. La matemática aparece primero como <b>técnica de escribas</b>.</p>
+ <div class="figbox" style="height:auto"><div class="tl" id="tl"></div><div class="box" id="tlInfo" style="margin:0;background:var(--bg);min-height:58px" aria-live="polite"></div></div>
+ <div class="two" style="height:auto;gap:30px">
+  <div class="sm f"><h3>Mesopotamia.</h3> Ciudades-estado sumerias (Uruk, Ur, Lagash), luego imperios acadio, Ur III y babilónico. Escritura <b>cuneiforme</b>: cuñas impresas con un cálamo en arcilla húmeda. Sobreviven cientos de miles de tablillas; varios miles con contenido matemático.</div>
+  <div class="sm f"><h3>Egipto.</h3> Estado unificado a lo largo del Nilo desde c. 3000 a. C. Escritura <b>jeroglífica</b> (monumental) y <b>hierática</b> (cursiva, en papiro). El papiro se conserva mal: quedan pocos textos matemáticos, casi todos del Imperio Medio.</div>
+ </div>
+</div>
+</section>
+<!-- 4 FUENTES -->
+<section class="slide" data-sec="0" data-w="4"
+ data-es="Momento para discutir historiografía: la lectura algebraica de Neugebauer y Thureau-Dangin (años 1930) frente a la lectura geométrica de 'cortar y pegar' de Høyrup (años 1990), y la contextualización social de Robson. Las fórmulas que escribimos en LaTeX son nuestras, no de los escribas.">
+<h2 class="ft">Escribas, escuelas y fuentes</h2>
+<div class="two">
+<div class="col">
+ <p class="sm">Los escribas se formaban en la <b>é-dub-ba</b> ("casa de las tablillas") en Mesopotamia y en las escuelas de templos y palacios en Egipto. La matemática era parte del oficio: raciones, campos, trabajo, construcción.</p>
+ <h3 class="bl">Tipos de textos</h3>
+ <ul class="sm">
+  <li class="f"><b>Tablas</b>: multiplicaciones, inversos, cuadrados, raíces.</li>
+  <li class="f"><b>Textos de problemas</b>: enunciado, procedimiento paso a paso y resultado, con números concretos.</li>
+  <li class="f"><b>Ejercicios escolares</b>: tablillas redondas de práctica, como YBC 7289.</li>
+  <li class="f"><b>Documentos administrativos</b> y, en Babilonia, un enorme corpus <b>astronómico</b>.</li>
+ </ul>
+</div>
+<div class="col">
+ <div class="box f"><h3>Un algoritmo sin fórmulas.</h3> <span class="sm">Ningún texto enuncia una regla general ni una demostración al estilo griego. El método se transmite por <b>ejemplos paradigmáticos</b>:</span>
+ <p class="q sm">"Haz así…", "Lo ves, es…", "El procedimiento es así."</p>
+ <span class="sm">Fórmulas como $V=\tfrac{h}{3}(a^2+ab+b^2)$ son <b>reconstrucciones modernas</b> de procedimientos numéricos.</span></div>
+ <div class="box f"><h3>Problemas de lectura.</h3>
+ <ul class="sm" style="margin-bottom:0"><li>Tablillas rotas y sin procedencia arqueológica.</li><li>Sin "coma sexagesimal" ni cero: la magnitud se infiere del contexto.</li><li>Traducciones "conformes" (Høyrup) frente a algebraicas (Neugebauer).</li></ul></div>
+</div></div>
+</section>
+<!-- 5 SEXAGESIMAL -->
+<section class="slide" data-sec="1" data-w="5"
+ data-es="Antes del sistema posicional coexistían sistemas metrológicos distintos para cada tipo de bien. El sistema sexagesimal posicional (estandarizado en Ur III, c. 2100 a. C.) fue una herramienta de cálculo intermedio: los resultados se reconvertían luego a unidades. Ejemplo para el tablero: 2,13,20 = 8000.">
+<h2 class="ft">Sistema babilonio: base 60, posicional, con dos signos</h2>
+<div class="two w">
+<div class="col">
+ <p class="sm">Desde Ur III (c. 2100 a. C.) los escribas usan un sistema <b>posicional de base 60</b>. Cada cifra de 1 a 59 se escribe <b>aditivamente</b> con dos cuñas:</p>
+ <div style="display:flex;gap:30px;align-items:center;margin:0 0 8px"><span id="sgUnit"></span><span class="sm">cuña vertical $=1$</span><span id="sgTen"></span><span class="sm"><i>Winkelhaken</i> $=10$</span></div>
+ <ul class="sm">
+  <li class="f"><b>Sin cero</b> en el periodo paleobabilónico: un hueco, o nada. En época seléucida aparece un separador para posiciones vacías intermedias, que no funciona como número.</li>
+  <li class="f"><b>Sin coma sexagesimal</b>: el mismo signo vale $1$, $60$ o $\tfrac1{60}$. Es una aritmética de "coma flotante".</li>
+  <li class="f">¿Por qué 60? Divisores $2,3,4,5,6,10,12,15,20,30$: inversos como $\tfrac13=0;20$ son exactos.</li>
+ </ul>
+</div>
+<div class="col"><div class="figbox">
+ <h3 class="bl">Notación moderna (Neugebauer)</h3>
+ <p class="sm" style="margin:0">Comas entre posiciones; el punto y coma marca la parte fraccionaria, que el escriba <b>no</b> escribía.</p>
+ <div class="eq">\[1;24,51,10=1+\frac{24}{60}+\frac{51}{60^2}+\frac{10}{60^3}\approx 1.414\,212\,96\]</div>
+ <div id="sgEx"></div>
+ <div class="eq">\[a_n,\dots,a_0;a_{-1},\dots,a_{-k}=\sum_{i=-k}^{n} a_i\,60^{i},\quad 0\le a_i\le 59\]</div>
+ <p class="xs" style="margin:0">Heredamos la base 60 en horas, minutos, segundos y grados.</p>
+</div></div></div>
+</section>
+<!-- 6 CONVERSOR -->
+<section class="slide" data-sec="1" data-w="5"
+ data-es="Pedir a los estudiantes que escriban 1/7 y 1/8: la diferencia (finito frente a periódico) introduce la siguiente diapositiva. Mostrar que 1,0 y 1 son indistinguibles en la tablilla: probar 60 y 1. También 999 = 16,39: dos posiciones y 19 cuñas.">
+<h2 class="ft">Laboratorio: conversor sexagesimal y tablilla viva</h2>
+<div class="two n">
+<div class="col">
+ <div class="ctl" style="flex-direction:column;align-items:stretch">
+  <label for="cvDec">Decimal o fracción (p. ej. 7/12)</label><input type="text" id="cvDec" value="1.41421296">
+  <label for="cvSex">Sexagesimal (notación de Neugebauer)</label><input type="text" id="cvSex" value="1;24,51,10">
+ </div>
+ <div class="ctl" id="cvPre" style="margin-top:10px"></div>
+ <p class="xs" style="margin-top:10px">Los periodos se marcan con una barra: $\tfrac17=0;\overline{8,34,17}$.</p>
+ <div class="box f" style="margin-top:6px"><span class="sm">El escriba no distingue $1$ de $60$ ni de $\tfrac1{60}$: el contexto (un precio, un área, una ración) fija la magnitud.</span></div>
+</div>
+<div class="col"><div class="figbox">
+ <p class="xs" style="margin:0">Así lo escribiría un escriba (sin cero ni punto y coma):</p>
+ <div id="cvCun" style="min-height:66px"></div>
+ <div class="ctl"><label><input type="checkbox" id="cvMark"> Mostrar dónde iría el ";" moderno</label></div>
+ <div class="out" id="cvExp"></div>
+ <h3 class="bl">Lecturas posibles de la misma tablilla</h3>
+ <div id="cvRead" class="ro"></div>
+</div></div></div>
+</section>
+<!-- 7 REGULARES -->
+<section class="slide" data-sec="1" data-w="4"
+ data-es="Comparar con base 10, donde 1/n es finito si n = 2^a 5^b. La base 60 tiene un primo más, el 3, y por eso 1/3, 1/6 y 1/9 son exactos. Para los irregulares (7, 11, 13...) los textos dicen que 'no hay inverso' o dan aproximaciones.">
+<h2 class="ft">Números regulares: cuándo 1/n es exacto</h2>
+<div class="two n">
+<div class="col">
+ <p class="sm">Un entero $n$ es <b>regular</b> si su inverso tiene desarrollo sexagesimal finito. Como $60=2^2\cdot3\cdot5$:</p>
+ <div class="eq">\[\frac1n \text{ es finito en base } 60 \iff n=2^a\,3^b\,5^c .\]</div>
+ <p class="sm">Los escribas dividían multiplicando por el inverso, así que preferían números regulares.</p>
+ <div class="ctl"><label for="rgN">Prueba cualquier $n$</label><input type="number" id="rgN" value="81" min="1" max="100000" style="width:110px"></div>
+ <div class="box" id="rgOut" style="margin-top:8px" aria-live="polite"></div>
+</div>
+<div class="col"><div class="figbox">
+ <p class="xs" style="margin:0">Del 2 al 100; en verde los regulares. Toque un número.</p>
+ <div class="grid81" id="rgGrid"></div>
+</div></div></div>
+</section>
+<!-- 8 RECIPROCOS -->
+<section class="slide" data-sec="1" data-w="5"
+ data-es="Ejercicio: 2/9 = 2 × 6,40 = 13,20, es decir 0;13,20. ¿Por qué 7,30 aparece como número principal de una tabla de multiplicar? Porque es igi 8. Las tablas paleobabilónicas listan los múltiplos 1 a 20, 30, 40 y 50; el resto se obtiene sumando.">
+<h2 class="ft">Tablas de inversos y de productos</h2>
+<div class="two">
+<div class="col">
+ <p class="sm" style="margin:0">La tabla estándar de inversos (<i>igi</i>) se memorizaba en la escuela. Dividir era multiplicar: $\dfrac ab=a\times\overline{b}$, con $\overline b=\text{igi}(b)$.</p>
+ <table id="igiT" style="margin-top:6px"><thead><tr><th>n</th><th>igi n</th><th>n</th><th>igi n</th><th>n</th><th>igi n</th></tr></thead><tbody></tbody></table>
+</div>
+<div class="col"><div class="figbox">
+ <h3 class="bl">División al modo babilonio</h3>
+ <div class="ctl"><label for="dvA">$a$</label><input type="text" id="dvA" value="50" style="width:90px"><label for="dvB">$\div\, b$</label><select id="dvB"></select></div>
+ <div class="out" id="dvOut"></div>
+ <h3 class="bl">Tabla de multiplicar</h3>
+ <div class="ctl"><label for="mtH">Número principal</label><select id="mtH"></select></div>
+ <table id="mtT"><tbody></tbody></table>
+</div></div></div>
+</section>
+
+<!-- CLASE 2 -->
+<section class="slide clslide" data-cls="2" data-sec="1" data-w="2" data-ct="Raíces, ecuaciones y el cielo" data-cd="YBC 7289, BM 13901, Plimpton 322 y la astronomía matemática"
+ data-es="Repaso: 1/8 = 0;7,30. Un número tiene inverso finito en base 60 si y solo si sus únicos factores primos son 2, 3 y 5 (números regulares); 7 no lo es: 1/7 = 0;8,34,17 periódico.">
+ <div class="cbig"><div class="esc2"></div><div class="k">Clase</div><div class="cn">2</div><div class="cof"></div><div class="ct">Raíces, ecuaciones y el cielo</div></div>
+ <div class="cmain">
+  <h3 class="bl">Objetivos de hoy</h3><ul class="obj"><li>Reconstruir el cálculo de la raíz de 2 y el método de «cortar y pegar» para las cuadráticas.</li><li>Discutir las interpretaciones de Plimpton 322 y la predicción aritmética del cielo.</li></ul>
+  <h3 class="bl">Plan de la sesión</h3><ol class="agenda"></ol>
+  <div class="warm f"><h3>Para empezar.</h3> <span class="sm">Repaso rápido: escriba \(\tfrac18\) en base 60. ¿Por qué \(\tfrac17\) no tiene una expresión sexagesimal finita?</span></div>
+ </div>
+</section>
+<!-- 9 RAICES -->
+<section class="slide" data-sec="1" data-w="5"
+ data-es="Fowler y Robson (1998) advierten que no hay evidencia textual directa del método iterativo; también se proponen tablas de cuadrados y métodos geométricos. Presentarlo como hipótesis. Con a0 = 1;30 el paso 2 da 577/408, que truncado a tres lugares es el valor de YBC 7289.">
+<h2 class="ft">YBC 7289: la diagonal del cuadrado</h2>
+<div class="two n">
+<div class="col">
+ <p class="sm">Tablilla escolar redonda (Yale, c. 1800–1600 a. C.): un cuadrado de lado <b>30</b>, sobre la diagonal <b>1;24,51,10</b> y debajo <b>42;25,35</b>.</p>
+ <div class="eq">\[30\times 1;24,51,10=42;25,35\]</div>
+ <p class="sm f">El error frente a $\sqrt2=1.41421356\ldots$ es de unas <b>6 diezmillonésimas</b>. No sabemos cómo se obtuvo. Una reconstrucción clásica es "promediar" (más tarde, método de Herón):</p>
+ <div class="eq f">\[a_{k+1}=\frac12\Bigl(a_k+\frac{N}{a_k}\Bigr)\]</div>
+ <p class="sm f">Un rectángulo de lados $a$ y $N/a$ tiene área $N$; promediar los lados lo acerca a un cuadrado.</p>
+</div>
+<div class="col"><div class="figbox">
+ <div class="ctl"><label for="sqN">$N$</label><input type="number" id="sqN" value="2" min="2" max="999" style="width:70px"><label for="sqA">$a_0$</label><input type="text" id="sqA" value="1;30" style="width:90px"><span class="seg" id="sqSteps"></span></div>
+ <svg id="sqSvg" viewBox="0 0 520 210" aria-label="Rectángulo de área N que se aproxima a un cuadrado"></svg>
+ <table id="sqT"><thead><tr><th>k</th><th>a_k exacto</th><th>sexagesimal (3 lugares)</th><th>error</th></tr></thead><tbody></tbody></table>
+</div></div></div>
+</section>
+<!-- 10 BM 13901 -->
+<section class="slide" data-sec="1" data-w="6"
+ data-es="La palabra 'proyección' designa el ancho 1 que convierte la línea x en una superficie 1·x: así se pueden sumar 'lado' y 'superficie'. Discutir si esto es o no 'álgebra'. Avance el procedimiento con el botón y pida a los estudiantes que lo narren con el texto del escriba.">
+<h2 class="ft">BM 13901: completar el cuadrado cortando y pegando</h2>
+<div class="two">
+<div class="col">
+ <p class="q sm">"Sumé la superficie y el lado de mi cuadrado: 0;45. Pones 1, la proyección. Partes 1 en dos: 0;30. Haces que 0;30 y 0;30 se sostengan: 0;15. Agregas 0;15 a 0;45: 1. 1 es el cuadrado de 1. Quitas 0;30: 0;30 es el lado."</p>
+ <p class="xs" style="margin:0 0 4px">Problema 1, paráfrasis de la traducción "conforme" de J. Høyrup.</p>
+ <div class="eq">\[x^2+bx=c\ \Longrightarrow\ x=\sqrt{c+\Bigl(\frac b2\Bigr)^2}-\frac b2\]</div>
+ <ol class="steps" id="alSteps">
+  <li>El cuadrado $x^2$ y el rectángulo $b\,x$ suman $c$.</li>
+  <li>Se parte el rectángulo en dos mitades de ancho $b/2$.</li>
+  <li>Una mitad se traslada debajo: gnomon de área $c$.</li>
+  <li>Se completa con $(b/2)^2$: cuadrado de área $c+(b/2)^2$.</li>
+  <li>Su lado es $x+b/2$; se quita $b/2$ y queda $x$.</li>
+ </ol>
+</div>
+<div class="col"><div class="figbox">
+ <div class="ctl"><label for="alB">$b$</label><input type="text" id="alB" value="1" style="width:70px"><label for="alC">$c$</label><input type="text" id="alC" value="0;45" style="width:80px"><button id="alPrev">Paso anterior</button><button id="alNext" class="on">Siguiente paso</button></div>
+ <svg id="alSvg" viewBox="0 0 400 330" style="max-height:330px" aria-label="Figura de cortar y pegar"></svg>
+ <div class="out" id="alOut"></div>
+</div></div></div>
+</section>
+<!-- 11 PLIMPTON -->
+<section class="slide" data-sec="2" data-w="5"
+ data-es="La lectura trigonométrica de Mansfield y Wildberger (2017) tuvo mucha prensa pero poca aceptación entre especialistas. Útil para discutir cómo se valida una interpretación histórica: contexto escolar, técnicas atestiguadas en otras tablillas, coherencia con los errores del escriba.">
+<h2 class="ft">Plimpton 322: quince ternas pitagóricas hacia 1800 a. C.</h2>
+<div class="two">
+<div class="col">
+ <p class="sm">Tablilla de unos 13 × 9 cm, probablemente de Larsa; comprada por G. A. Plimpton hacia 1922, hoy en la Universidad de Columbia. Publicada por <b>Neugebauer y Sachs (1945)</b>. Columnas:</p>
+ <ul class="sm">
+  <li><b>I</b>: $(d/l)^2$, o $(s/l)^2$ según si el 1 inicial estaba escrito.</li>
+  <li><b>II</b>: el lado corto $s$ ("anchura").</li>
+  <li><b>III</b>: la diagonal $d$.</li>
+  <li><b>IV</b>: número de fila.</li>
+ </ul>
+ <p class="sm">Siempre $s^2+l^2=d^2$ con $l$ regular, y $s/l$ decrece fila a fila: el ángulo va de unos 45° a 32°.</p>
+</div>
+<div class="col">
+ <div class="box f"><h3>Neugebauer–Sachs.</h3> <span class="sm">Parámetros $p&gt;q$ regulares con</span>
+ <div class="eq">\[l=2pq,\quad s=p^2-q^2,\quad d=p^2+q^2.\]</div></div>
+ <div class="box f"><h3>Robson (2001): pares recíprocos.</h3> <span class="sm">Se toma $x$ regular y su inverso $\bar x$ de la tabla igi:</span>
+ <div class="eq">\[\frac dl=\frac{x+\bar x}{2},\quad \frac sl=\frac{x-\bar x}{2},\quad \Bigl(\frac dl\Bigr)^2-\Bigl(\frac sl\Bigr)^2=1.\]</div>
+ <span class="sm">Es la técnica de completar el cuadrado de BM 13901: material de un maestro que preparaba ejercicios, no "teoría de números".</span></div>
+</div></div>
+</section>
+<!-- 12 PLIMPTON LAB -->
+<section class="slide" data-sec="2" data-w="6"
+ data-es="Errores conocidos: fila 2 (3,12,1 por 1,20,25), fila 9 (9,1 por 8,1: confusión de signos), fila 13 (7,12,1 = 161 al cuadrado: el escriba copió el cuadrado), fila 15 (53, la mitad de 1,46) y fila 8 en la columna I (45,14 por 59). Los errores son pistas del procedimiento de cálculo. La fila 11 está escalada: 45 y 1,15 son 15 veces 3 y 5.">
+<h2 class="ft">Laboratorio: la tablilla fila por fila</h2>
+<div class="two w">
+<div class="col">
+ <div class="ctl" style="margin-bottom:6px"><span class="seg"><button id="plT" class="on">Valores de la tablilla</button><button id="plC">Corregidos</button></span><span>En rojo, los errores del escriba. Toque una fila.</span></div>
+ <table id="plTab"><thead><tr><th>I: (d/l)²</th><th>II: s</th><th>III: d</th><th>IV</th><th>p</th><th>q</th><th>l</th></tr></thead><tbody></tbody></table>
+</div>
+<div class="col"><div class="figbox">
+ <svg id="plSvg" viewBox="0 0 470 230" aria-label="Triángulo rectángulo de la fila elegida"></svg>
+ <div id="plInfo" class="out"></div>
+ <svg id="plBars" viewBox="0 0 470 92" aria-label="Ángulo de cada fila"></svg>
+</div></div></div>
+</section>
+<!-- 13 ASTRONOMIA -->
+<section class="slide" data-sec="3" data-w="5"
+ data-es="El nombre 'saros' lo usó Halley en 1691 por una mala lectura de una fuente bizantina; los babilonios hablaban de un ciclo de 18 años. El ciclo de 19 años se fijó en el calendario babilonio hacia el 500 a. C., antes de Metón. La clave del método babilonio no es geométrica (como en Grecia) sino aritmética.">
+<h2 class="ft">Astronomía babilonia: de los presagios a la predicción</h2>
+<div class="two w">
+<div class="col">
+ <ul class="sm">
+  <li class="f"><b>Enūma Anu Enlil</b> (fines del II milenio): unas 70 tablillas de presagios. La 63 conserva la <b>Tablilla de Venus de Ammisaduqa</b>: apariciones y desapariciones de Venus durante 21 años.</li>
+  <li class="f"><b>MUL.APIN</b> (compilado c. 1000 a. C.; copia más antigua de 686 a. C.): catálogo de estrellas fijas en los "caminos" de Anu, Enlil y Ea, salidas helíacas y reglas de intercalación.</li>
+  <li class="f"><b>Diarios astronómicos</b> (c. 652–61 a. C.): observaciones casi diarias de Luna, planetas, eclipses, clima, precios y nivel del río. El registro continuo más largo de la Antigüedad.</li>
+  <li class="f"><b>Astronomía matemática seléucida</b> (s. IV–I a. C.): efemérides con los <b>Sistemas A</b> (funciones escalonadas) y <b>B</b> (zigzag).</li>
+ </ul>
+</div>
+<div class="col"><div class="box" style="height:100%">
+ <h3 class="bl">Periodos que sabían calcular</h3>
+ <div class="eq">\[\text{Saros: }223\text{ meses sinódicos}\approx 6585.32\text{ d}\approx 18\text{ años }11\text{ d}\]</div>
+ <div class="eq">\[19\text{ años}\approx 235\text{ meses}\qquad 5\text{ periodos de Venus}\approx 8\text{ años}\]</div>
+ <p class="sm">Mes sinódico del Sistema B: $29;31,50,8,20$ días $=29.530594\ldots$ (valor moderno: $29.530589$). Hiparco y Ptolomeo lo heredaron.</p>
+ <p class="sm">Método <b>aritmético</b>: secuencias de diferencias que reproducen los periodos observados.</p>
+</div></div></div>
+</section>
+<!-- 14 ZIGZAG -->
+<section class="slide" data-sec="3" data-w="4"
+ data-es="Hacer notar que el periodo 2(M − m)/d ≈ 12;22 meses sinódicos es la duración del año: la función zigzag 'codifica' la anomalía solar sin ningún modelo geométrico. Comparar con la sinusoide: el zigzag es una aproximación lineal a trozos.">
+<h2 class="ft">Laboratorio: la función zigzag del Sistema B</h2>
+<div class="two n">
+<div class="col">
+ <p class="sm">Columna A del Sistema B lunar: avance mensual del Sol. Sube o baja $d$ cada mes y "rebota" entre un máximo $M$ y un mínimo $m$.</p>
+ <div class="eq">\[M=30;1,59^\circ,\quad m=28;10,39,40^\circ,\quad d=0;18^\circ\]</div>
+ <div class="out" id="azPer"></div>
+ <div class="ctl" style="margin-top:8px"><label for="azM">$M$</label><input type="text" id="azM" value="30;1,59" style="width:100px"><label for="azm">$m$</label><input type="text" id="azm" value="28;10,39,40" style="width:120px"><label for="azd">$d$</label><input type="text" id="azd" value="0;18" style="width:70px"></div>
+ <div class="ctl" style="margin-top:8px"><label><input type="checkbox" id="azSin" checked> Superponer la sinusoide del mismo periodo</label></div>
+</div>
+<div class="col"><div class="figbox"><svg id="azSvg" viewBox="0 0 560 330" aria-label="Función zigzag mensual"></svg></div></div>
+</div>
+</section>
+<!-- 15 JUPITER -->
+<section class="slide" data-sec="3" data-w="4"
+ data-es="Ossendrijver (Science, 2016): cuatro tablillas del British Museum calculan el desplazamiento de Júpiter en 60 días como el área de un trapecio en un gráfico velocidad–tiempo, y el tiempo en que se recorre la mitad. Conexión directa con el teorema de la velocidad media de los calculadores de Oxford y Oresme (s. XIV), Unidad 4/5.">
+<h2 class="ft">Laboratorio: Júpiter y el área bajo la velocidad</h2>
+<div class="two n">
+<div class="col">
+ <p class="sm">Tablillas de c. 350–50 a. C. calculan el desplazamiento de Júpiter como el <b>área de un trapecio</b> en un gráfico velocidad–tiempo: unos 14 siglos antes de Oresme.</p>
+ <div class="eq">\[v_0=0;12^\circ/\text{día},\qquad v_{60}=0;9,30^\circ/\text{día}\]</div>
+ <div class="eq">\[\Delta=60\cdot\frac{v_0+v_{60}}{2}=10;45^\circ\]</div>
+ <p class="sm f">También buscan el instante que divide el trapecio en dos partes de igual área: unos <b>28;15 días</b>.</p>
+ <div class="ctl"><label for="jpT">Días transcurridos</label><input type="range" id="jpT" min="0" max="60" step="0.25" value="28.25"><b id="jpTv"></b></div>
+</div>
+<div class="col"><div class="figbox"><svg id="jpSvg" viewBox="0 0 520 280" aria-label="Trapecio velocidad-tiempo de Júpiter"></svg><div class="out" id="jpOut"></div></div></div>
+</div>
+</section>
+
+<!-- CLASE 3 -->
+<section class="slide clslide" data-cls="3" data-sec="4" data-w="2" data-ct="Egipto: números, fracciones y problemas" data-cd="Papiros, jeroglíficos, duplicación, fracciones unitarias y falsa posición"
+ data-es="Respuestas: 3/4 = 1/2 + 1/4; también 1/2 + 1/5 + 1/20, 1/3 + 1/4 + 1/6, etc.: infinitas. Los egipcios escribían 2/3 con signo propio y preferían descomposiciones cortas con denominadores pares.">
+ <div class="cbig"><div class="esc2"></div><div class="k">Clase</div><div class="cn">3</div><div class="cof"></div><div class="ct">Egipto: números, fracciones y problemas</div></div>
+ <div class="cmain">
+  <h3 class="bl">Objetivos de hoy</h3><ul class="obj"><li>Conocer los papiros de Rhind y de Moscú y su contexto escolar y administrativo.</li><li>Operar como un escriba: duplicación, fracciones unitarias y falsa posición.</li></ul>
+  <h3 class="bl">Plan de la sesión</h3><ol class="agenda"></ol>
+  <div class="warm f"><h3>Para empezar.</h3> <span class="sm">Escriba \(\tfrac34\) como suma de fracciones unitarias distintas. ¿Hay una sola manera?</span></div>
+ </div>
+</section>
+<!-- 19 PAPIROS -->
+<section class="slide" data-sec="4" data-w="4"
+ data-es="Imhausen insiste en leer estos textos como procedimientos administrativos. Rhind 79 recuerda la adivinanza 'camino a St. Ives': la forma del problema viaja durante milenios. El problema 10 de Moscú: ¿semiesfera o semicilindro? Struve y Peet discreparon y la cuestión sigue abierta.">
+<h2 class="ft">Los papiros de Rhind y de Moscú</h2>
+<div class="two">
+<div class="col"><div class="box" style="height:100%">
+ <h3 class="bl">Papiro de Rhind (British Museum)</h3>
+ <p class="big" style="margin:6px 0">c. 1550 a. C.</p>
+ <p class="sm">Copiado por el escriba <b>Ahmes</b> en el año 33 del rey hicso Apofis, de un original del tiempo de Amenemhat III (c. 1850 a. C.). Comprado en Luxor por A. H. Rhind en 1858. Unos 5 m de largo.</p>
+ <p class="sm"><b>84 problemas</b>: tabla 2/n, reparto de panes, problemas "aha", volúmenes de graneros, áreas, el <i>seked</i>, progresiones.</p>
+ <p class="q sm">Promete el "método correcto de investigar la naturaleza, para conocer todo lo que existe".</p>
+</div></div>
+<div class="col"><div class="box" style="height:100%">
+ <h3 class="bl">Papiro de Moscú (Museo Pushkin)</h3>
+ <p class="big" style="margin:6px 0">c. 1850 a. C.</p>
+ <p class="sm">Adquirido por V. Golenishchev en 1892–93; en Moscú desde 1912. Largo y angosto (≈ 5,4 m × 8 cm). <b>25 problemas</b>, muchos dañados.</p>
+ <p class="sm">Destacan el <b>problema 14</b> (tronco de pirámide) y el <b>10</b> (área de una superficie curva).</p>
+ <h3 class="bl">Rhind 79: una progresión</h3>
+ <p class="sm">7 casas, 49 gatos, 343 ratones, 2401 espigas, 16807 hekat: $\sum_{k=1}^{5}7^k=19\,607=7\cdot 2801$.</p>
+</div></div></div>
+</section>
+<!-- 16 EGIPTO NUM -->
+<section class="slide" data-sec="4" data-w="4"
+ data-es="Comparar el costo de escritura: 999 requiere 27 signos jeroglíficos y solo 3 hieráticos; en cuneiforme es 16,39 (dos posiciones, 19 cuñas). Los signos miran hacia el inicio de la línea: al escribir de derecha a izquierda se reflejan.">
+<h2 class="ft">Egipto: numeración jeroglífica decimal y aditiva</h2>
+<div class="two n">
+<div class="col">
+ <p class="sm">Un signo por potencia de 10, repetido hasta nueve veces. <b>No es posicional</b>: el orden no altera el valor y no hace falta cero.</p>
+ <table id="egT"><tbody></tbody></table>
+ <p class="sm f" style="margin-top:8px">En los papiros se usaba el <b>hierático</b>, cursivo, con un signo propio para cada 1–9, 10–90, 100–900…: un sistema "cifrado", más compacto.</p>
+</div>
+<div class="col"><div class="figbox">
+ <div class="ctl"><label for="egIn">Número</label><input type="number" id="egIn" value="1996" min="0" max="9999999" style="width:130px"><label><input type="checkbox" id="egRtl"> De derecha a izquierda</label></div>
+ <div class="eg" id="egOut" style="min-height:120px"></div>
+ <p class="xs" style="margin:0">Sume signos tocándolos:</p>
+ <div class="ctl" id="egBtns"></div>
+ <div class="ctl"><button id="egZero">Borrar</button></div>
+</div></div></div>
+</section>
+<!-- 17 DUPLICACION -->
+<section class="slide" data-sec="4" data-w="4"
+ data-es="El método sobrevivió como 'multiplicación del campesino ruso'. Ejercicio: rehacer el problema 79 del papiro de Rhind (casas, gatos, ratones...) con duplicaciones: 2801 × 7.">
+<h2 class="ft">Egipto: multiplicar duplicando</h2>
+<div class="two n">
+<div class="col">
+ <p class="sm">El escriba solo necesita <b>duplicar y sumar</b>. Para $a\times b$ forma la columna $1,2,4,8,\dots$ frente a $a,2a,4a,\dots$ y marca con "\" las filas que suman $b$:</p>
+ <div class="eq">\[b=\sum_i \varepsilon_i 2^i,\ \varepsilon_i\in\{0,1\}\ \Longrightarrow\ a\,b=\sum_i \varepsilon_i\,(2^i a)\]</div>
+ <p class="sm f">La existencia y unicidad de esa descomposición es, en lenguaje moderno, la <b>escritura binaria</b> de $b$. La <b>división</b> es la misma tabla leída al revés, completando con fracciones unitarias.</p>
+ <div class="ctl" id="duPre"></div>
+</div>
+<div class="col"><div class="figbox">
+ <div class="ctl"><label for="duA">$a$</label><input type="number" id="duA" value="13" min="1" max="9999" style="width:90px"><label for="duB">$\times\ b$</label><input type="number" id="duB" value="21" min="1" max="9999" style="width:90px"></div>
+ <table id="duT"><thead><tr><th style="text-align:left"></th><th>potencia</th><th>múltiplo</th></tr></thead><tbody></tbody></table>
+ <div class="out" id="duOut"></div>
+</div></div></div>
+</section>
+<!-- 18 FRACCIONES -->
+<section class="slide" data-sec="4" data-w="5"
+ data-es="El caso 2/101 = 1/101 + 1/202 + 1/303 + 1/606 sigue la regla general 2/n = 1/n + 1/2n + 1/3n + 1/6n. Discutir por qué el escriba no usa 1/51 + 1/5151 (algoritmo voraz). Patrones observados: denominadores pares, pocos términos, denominadores menores que 1000, primer término con muchos divisores.">
+<h2 class="ft">Fracciones unitarias y la tabla 2/n del papiro de Rhind</h2>
+<div class="two n">
+<div class="col">
+ <p class="sm">Salvo $\tfrac23$ (con signo propio), toda fracción se expresaba como <b>suma de fracciones unitarias distintas</b>, escribiendo el número con la "boca" <span class="ef">𓂋</span> encima. Al duplicar $\tfrac1n$ aparece $\tfrac2n$: por eso el papiro abre con la tabla de $\tfrac2n$, $n$ impar de 5 a 101.</p>
+ <div class="ctl"><label for="frN">Elija</label><select id="frN"></select></div>
+ <div class="out" id="frOut"></div>
+</div>
+<div class="col"><div class="figbox">
+ <h3 class="bl">Número de términos en la tabla de Rhind</h3>
+ <svg id="frBars" viewBox="0 0 520 170" aria-label="Número de términos para cada 2/n"></svg>
+ <p class="xs" style="margin:0">Toque una barra. Comparamos con el algoritmo voraz (Fibonacci, 1202): tomar siempre la mayor fracción unitaria posible.</p>
+ <div class="out" id="frG"></div>
+</div></div></div>
+</section>
+<!-- 23 FALSA POSICION -->
+<section class="slide" data-sec="4" data-w="4"
+ data-es="La falsa posición reaparece en la Edad Media (Fibonacci, Liber Abaci) y en el Renacimiento: conecta con la Unidad 4. Probar con otros supuestos g: el resultado no cambia porque el problema es lineal (homogéneo).">
+<h2 class="ft">Rhind 24: el método de falsa posición</h2>
+<div class="two n">
+<div class="col">
+ <p class="q sm">"Una cantidad y su séptima parte suman 19. ¿Cuál es la cantidad?"</p>
+ <p class="sm">El escriba <b>supone</b> un valor cómodo (7, para que la séptima parte sea entera), obtiene 8 en lugar de 19 y <b>corrige proporcionalmente</b>. Funciona porque el problema es lineal:</p>
+ <div class="eq">\[f(x)=x+\frac xk\ \text{es lineal}\ \Longrightarrow\ x=g\cdot\frac{N}{f(g)}\]</div>
+ <div class="eq f">\[x=7\cdot\frac{19}{8}=7\Bigl(2+\frac14+\frac18\Bigr)=16+\frac12+\frac18\]</div>
+</div>
+<div class="col"><div class="figbox">
+ <div class="ctl"><label for="fpK">$x+\tfrac xk$, $k=$</label><input type="number" id="fpK" value="7" min="2" max="30" style="width:70px"><label for="fpN">$=N$</label><input type="number" id="fpN" value="19" min="1" max="999" style="width:80px"><label for="fpG">supuesto $g$</label><input type="number" id="fpG" value="7" min="1" max="999" style="width:80px"></div>
+ <ol class="steps" id="fpSteps"></ol>
+</div></div></div>
+</section>
+
+<!-- CLASE 4 -->
+<section class="slide clslide" data-cls="4" data-sec="5" data-w="1.5" data-ct="Geometría egipcia, síntesis y taller" data-cd="Círculo, seked y tronco de pirámide; comparación Egipto–Babilonia; taller"
+ data-es="Diámetro 9: circunferencia (con pi = 3) c = 27, A = 729/12 = 60,75; Egipto: A = 8² = 64; valor real 63,62. La regla egipcia equivale a pi = 256/81 ≈ 3,1605.">
+ <div class="cbig"><div class="esc2"></div><div class="k">Clase</div><div class="cn">4</div><div class="cof"></div><div class="ct">Geometría egipcia, síntesis y taller</div></div>
+ <div class="cmain">
+  <h3 class="bl">Objetivos de hoy</h3><ul class="obj"><li>Analizar las reglas egipcias para el círculo, las pendientes y el tronco de pirámide.</li><li>Comparar ambas tradiciones y practicar con el taller de la unidad.</li></ul>
+  <h3 class="bl">Plan de la sesión</h3><ol class="agenda"></ol>
+  <div class="warm f"><h3>Para empezar.</h3> <span class="sm">Con la regla babilonia \(A=c^2/12\) y la egipcia \(A=(8d/9)^2\), calcule el área de un círculo de diámetro 9. ¿Cuál se acerca más?</span></div>
+ </div>
+</section>
+<!-- 20 CIRCULO -->
+<section class="slide" data-sec="5" data-w="5"
+ data-es="Los egipcios no hablan de π: comparan áreas mediante una regla. Calcular con los estudiantes el error relativo y compararlo con 22/7 (Arquímedes, Unidad 2). En Babilonia lo habitual era A = c²/12, es decir π = 3; una tablilla de Susa usa 3;7,30 = 3,125.">
+<h2 class="ft">Rhind 50: el círculo como cuadrado de lado 8/9 del diámetro</h2>
+<div class="two n">
+<div class="col">
+ <p class="q sm">"Un campo redondo de diámetro 9 khet. ¿Cuál es su área? Quita 1/9 del diámetro: queda 8. Multiplica 8 por 8: 64. Su área es 64 setat."</p>
+ <div class="eq">\[A=\Bigl(\frac89\,d\Bigr)^2\ \Longrightarrow\ \pi_{\text{Eg}}=4\cdot\frac{64}{81}=\frac{256}{81}\approx 3.1605\]</div>
+ <p class="sm f">Error de <b>0,6 %</b>. El problema 48 sugiere el origen: un <b>octógono</b> en un cuadrado de lado 9 tiene área $81-4\cdot\tfrac92=63\approx 64$.</p>
+ <div class="ctl"><label for="ciD">Diámetro $d$</label><input type="range" id="ciD" min="1" max="18" step="1" value="9"><b id="ciDv"></b><label><input type="checkbox" id="ciOct" checked> Octógono de Rhind 48</label></div>
+</div>
+<div class="col"><div class="figbox" style="align-items:center"><svg id="ciSvg" viewBox="0 0 360 360" style="width:100%;height:400px" aria-label="Círculo, cuadrado de lado 8/9 del diámetro y octógono"></svg><div class="out" id="ciOut"></div></div></div>
+</div>
+</section>
+<!-- 21 SEKED -->
+<section class="slide" data-sec="5" data-w="4"
+ data-es="Rhind 56 a 60 tratan el seked. Ventaja práctica: el cantero talla cada bloque con la misma relación palmos/codo. Ejercicio: Rhind 58, seked 5 1/4 y base 140, hallar la altura (93 1/3).">
+<h2 class="ft">El <i>seked</i>: la pendiente de una pirámide</h2>
+<div class="two n">
+<div class="col">
+ <p class="sm">El <i>seked</i> es el avance horizontal, en <b>palmos</b>, por cada <b>codo</b> de altura (1 codo real = 7 palmos ≈ 52,4 cm). Es una cotangente en unidades de obra:</p>
+ <div class="eq">\[\text{seked}=7\cdot\frac{b/2}{h},\qquad \cot\alpha=\frac{\text{seked}}{7}\]</div>
+ <p class="sm f"><b>Rhind 56:</b> base 360, altura 250: $\tfrac{180}{250}\cdot7=5\tfrac1{25}$ palmos. La <b>Gran Pirámide</b> usa $5\tfrac12$.</p>
+ <div class="ctl"><label for="skS">Seked</label><input type="range" id="skS" min="3" max="9" step="0.04" value="5.04"><b id="skSv"></b><span>palmos</span></div>
+ <div class="ctl" style="margin-top:6px"><label for="skB">Base (codos)</label><input type="number" id="skB" value="360" min="1" max="2000" style="width:90px"></div>
+ <div class="ctl" id="skPre" style="margin-top:6px"></div>
+</div>
+<div class="col"><div class="figbox"><svg id="skSvg" viewBox="0 0 460 280" aria-label="Perfil de la pirámide"></svg><div class="out" id="skOut"></div></div></div>
+</div>
+</section>
+<!-- 22 TRONCO -->
+<section class="slide" data-sec="5" data-w="5"
+ data-es="Con b = 0 se recupera la pirámide, V = a²h/3, y con b = a el prisma. Buena verificación para los estudiantes. Cómo obtuvieron los egipcios esta regla exacta es una de las preguntas abiertas de la historia de la matemática egipcia.">
+<h2 class="ft">Moscú 14: el volumen del tronco de pirámide</h2>
+<div class="two">
+<div class="col">
+ <p class="q sm">"Una pirámide truncada de 6 de altura, 4 en la base y 2 arriba. Eleva 4 al cuadrado: 16. Duplica 4: 8. Eleva 2 al cuadrado: 4. Suma 16, 8 y 4: 28. Toma un tercio de 6: 2. Toma 28 dos veces: 56. Lo has encontrado bien."</p>
+ <div class="eq">\[V=\frac h3\bigl(a^2+ab+b^2\bigr)\]</div>
+ <p class="sm f">Fórmula exacta: restando dos pirámides semejantes de alturas $H=\tfrac{ah}{a-b}$ y $H-h$,</p>
+ <div class="eq f">\[\frac{a^2H-b^2(H-h)}{3}=\frac h3\cdot\frac{a^3-b^3}{a-b}=\frac h3(a^2+ab+b^2).\]</div>
+</div>
+<div class="col"><div class="figbox">
+ <div class="ctl"><label for="trA">$a$</label><input type="range" id="trA" min="1" max="10" step="1" value="4" style="width:90px"><b id="trAv"></b><label for="trB">$b$</label><input type="range" id="trB" min="0" max="10" step="1" value="2" style="width:90px"><b id="trBv"></b><label for="trH">$h$</label><input type="range" id="trH" min="1" max="12" step="1" value="6" style="width:90px"><b id="trHv"></b></div>
+ <svg id="trSvg" viewBox="0 0 400 230" style="max-height:230px" aria-label="Tronco de pirámide"></svg>
+ <ol class="steps" id="trSteps"></ol>
+</div></div></div>
+</section>
+<!-- 24 COMPARACION -->
+<section class="slide" data-sec="6" data-w="4"
+ data-es="Evitar el relato del 'progreso' en el que Egipto es 'primitivo': el sistema egipcio era muy eficaz para administrar, y sus fracciones unitarias tienen ventajas para repartir. Pedir a los estudiantes que completen la tabla antes de mostrarla.">
+<h2 class="ft">Síntesis: Babilonia y Egipto frente a frente</h2>
+<div class="cmp" id="cmp"></div>
+</section>
+
+<!-- TALLER -->
+<section class="slide" data-sec="7" data-w="10"
+ data-es="Parte A del taller (clase 4). Sugerencia: parejas; cada pareja resuelve dos ejercicios y presenta uno en el tablero o en la pizarra digital (tecla B). Las soluciones aparecen solo al pulsar el botón, para mostrarlas después de la discusión.">
+<h2 class="ft">Taller · Parte A: Babilonia</h2>
+<div class="tall">
+  <div class="tc" data-n="1"><div class="th"><span class="tn">1</span><span class="tt">Leer base 60</span><span class="lv">★</span></div><div class="te">Convierta \(1;12\) y \(0;7,30\) a decimal, y escriba \(2{,}75\) en base 60.</div><button>Solución</button><template><p>\(1;12=1+\tfrac{12}{60}=1{,}2\).</p><p>\(0;7,30=\tfrac{7}{60}+\tfrac{30}{3600}=\tfrac{450}{3600}=\tfrac18=0{,}125\).</p><p>\(2{,}75=2+\tfrac34=2+\tfrac{45}{60}=2;45\).</p></template></div>
+  <div class="tc" data-n="2"><div class="th"><span class="tn">2</span><span class="tt">Inversos</span><span class="lv">★</span></div><div class="te">Calcule el inverso de 45 en base 60. ¿Por qué no aparece el inverso de 7 en las tablas?</div><button>Solución</button><template><p>\(\tfrac1{45}=\tfrac{80}{3600}=\tfrac{1\cdot 60+20}{60^2}=0;1,20\). Comprobación: \(45\times 0;1,20=0;45+0;15=1\).</p><p>\(\tfrac17=0;\overline{8,34,17}\) es periódico: 7 no divide ninguna potencia de 60. Solo los <b>números regulares</b> \(2^a3^b5^c\) tienen inverso finito.</p></template></div>
+  <div class="tc" data-n="3"><div class="th"><span class="tn">3</span><span class="tt">Dividir como un escriba</span><span class="lv">★</span></div><div class="te">Calcule \(25\div 18\) multiplicando por el inverso: \(\overline{18}=0;3,20\).</div><button>Solución</button><template><p>\(25\times 0;3,20=25\times\tfrac{3}{60}+25\times\tfrac{20}{3600}=1;15+0;8,20=1;23,20\).</p><p>Decimal: \(1+\tfrac{23}{60}+\tfrac{20}{3600}=1{,}3\overline{8}=\tfrac{25}{18}\) ✓.</p></template></div>
+  <div class="tc" data-n="4"><div class="th"><span class="tn">4</span><span class="tt">Raíz de 3</span><span class="lv">★★</span></div><div class="te">Aplique dos veces \(a_{n+1}=\tfrac12\bigl(a_n+\tfrac{3}{a_n}\bigr)\) desde \(a_0=2\). Exprese el resultado en base 60 y estime el error.</div><button>Solución</button><template><p>\(a_1=\tfrac12(2+\tfrac32)=\tfrac74=1;45\).</p><p>\(a_2=\tfrac12(\tfrac74+\tfrac{12}7)=\tfrac{97}{56}=1;43,55,42,51,\ldots\)</p><p>\(\tfrac{97}{56}-\sqrt3\approx 9{,}2\times10^{-5}\). El error se eleva al cuadrado en cada paso (convergencia cuadrática), como en YBC 7289.</p></template></div>
+  <div class="tc" data-n="5"><div class="th"><span class="tn">5</span><span class="tt">BM 13901, problema 2</span><span class="lv">★★</span></div><div class="te">«Del área quité el lado de mi cuadrado: 14,30». Resuelva \(x^2-x=14,30\) con el método del escriba.</div><button>Solución</button><template><p>\(14,30=870\). Mitad de 1: \(0;30\); su cuadrado \(0;15\); se suma: \(14,30;15\).</p><p>Lado de ese cuadrado: \(29;30\). Se suma la mitad quitada: \(29;30+0;30=30\).</p><p>Hoy: \(x=\sqrt{870+\tfrac14}+\tfrac12=30\). Comprobación: \(900-30=870\) ✓.</p></template></div>
+  <div class="tc" data-n="6"><div class="th"><span class="tn">6</span><span class="tt">Plimpton 322, fila 5</span><span class="lv">★★</span></div><div class="te">Con \(p=9,\ q=4\) forme \(l=2pq\), \(s=p^2-q^2\), \(d=p^2+q^2\). Compare \((d/l)^2\) con \(1;48,54,1,40\).</div><button>Solución</button><template><p>\(l=72,\ s=65,\ d=97\) y \(65^2+72^2=4225+5184=9409=97^2\) ✓.</p><p>\(\left(\tfrac{97}{72}\right)^2=\tfrac{9409}{5184}=1;48,54,1,40\) exactamente: 72 es regular, así que la expresión es finita.</p><p>Las columnas II y III de la tablilla dan \(s=1,5\) y \(d=1,37\).</p></template></div>
+  <div class="tsol"><p class="ph">Toque <b>Solución</b> en un ejercicio para verla aquí. Trabajo sugerido: en parejas, 10–15 minutos por ejercicio.</p></div>
+</div>
+</section>
+
+<!-- TALLER -->
+<section class="slide" data-sec="7" data-w="10"
+ data-es="Parte B del taller. El ejercicio 12 es de profundización: la prueba moderna usa semejanza y la fórmula de la pirámide, que los egipcios no enuncian. Pregunta abierta: ¿cómo llegaron a la regla exacta?">
+<h2 class="ft">Taller · Parte B: Egipto</h2>
+<div class="tall">
+  <div class="tc" data-n="7"><div class="th"><span class="tn">7</span><span class="tt">Duplicación</span><span class="lv">★</span></div><div class="te">Calcule \(23\times13\) por duplicación. Luego haga \(299\div13\) «buscando» el 299 en la misma tabla.</div><button>Solución</button><template><p>Tabla: \(1\to13,\ 2\to26,\ 4\to52,\ 8\to104,\ 16\to208\).</p><p>\(23=1+2+4+16\Rightarrow 13+26+52+208=299\).</p><p>División: se buscan las filas cuya columna derecha suma 299; la izquierda da \(1+2+4+16=23\).</p></template></div>
+  <div class="tc" data-n="8"><div class="th"><span class="tn">8</span><span class="tt">Fracciones de la tabla 2/n</span><span class="lv">★</span></div><div class="te">Verifique \(\tfrac29=\tfrac16+\tfrac1{18}\) (Rhind) y \(\tfrac29=\tfrac15+\tfrac1{45}\) (algoritmo voraz). ¿Por qué prefiere el escriba la primera?</div><button>Solución</button><template><p>\(\tfrac16+\tfrac1{18}=\tfrac{3+1}{18}=\tfrac29\) ✓ y \(\tfrac15+\tfrac1{45}=\tfrac{9+1}{45}=\tfrac29\) ✓.</p><p>La primera usa denominadores pares y pequeños, fáciles de partir por duplicación; el voraz produce denominadores grandes (en casos como \(2/101\) se disparan).</p></template></div>
+  <div class="tc" data-n="9"><div class="th"><span class="tn">9</span><span class="tt">Falsa posición</span><span class="lv">★</span></div><div class="te">«Una cantidad, sus \(\tfrac23\) y su mitad suman 26». Resuelva suponiendo primero \(x=6\).</div><button>Solución</button><template><p>Con 6: \(6+4+3=13\). Se quería 26: factor \(26\div13=2\).</p><p>Respuesta: \(x=6\times2=12\). Comprobación: \(12+8+6=26\) ✓.</p><p>Funciona porque la ecuación es lineal y homogénea: \(\tfrac{13}{6}x=26\).</p></template></div>
+  <div class="tc" data-n="10"><div class="th"><span class="tn">10</span><span class="tt">El círculo de Rhind 50</span><span class="lv">★★</span></div><div class="te">Campo redondo de diámetro 9: \(A=(9-\tfrac19\cdot9)^2=64\). ¿Qué valor de \(\pi\) está implícito? ¿Error relativo?</div><button>Solución</button><template><p>\(\pi\cdot\left(\tfrac92\right)^2=64\Rightarrow \pi=\tfrac{256}{81}=3;9,37,46,40\approx3{,}1605\).</p><p>Error relativo \(\approx0{,}60\,\%\). Babilonia con \(\pi=3\): \(-4{,}5\,\%\). Arquímedes (\(22/7\)): \(0{,}04\,\%\).</p></template></div>
+  <div class="tc" data-n="11"><div class="th"><span class="tn">11</span><span class="tt">Seked: Rhind 56</span><span class="lv">★★</span></div><div class="te">Pirámide de base 360 codos y altura 250 codos. Halle el seked (palmos de retroceso por codo de altura; 1 codo = 7 palmos).</div><button>Solución</button><template><p>Media base: 180. Retroceso por codo: \(\tfrac{180}{250}\) codos \(=\tfrac{180}{250}\cdot7=5\tfrac1{25}\) palmos.</p><p>El escriba escribe \(5\ \overline{25}\). Pendiente moderna: \(\arctan\tfrac{250}{180}\approx54{,}2^\circ\).</p></template></div>
+  <div class="tc" data-n="12"><div class="th"><span class="tn">12</span><span class="tt">Moscú 14 y su prueba</span><span class="lv">★★★</span></div><div class="te">Calcule el tronco con \(a=4,\ b=2,\ h=6\) y demuestre \(V=\tfrac h3(a^2+ab+b^2)\) como diferencia de dos pirámides.</div><button>Solución</button><template><p>\(V=\tfrac63(16+8+4)=56\), como en el papiro.</p><p>Prueba: la pirámide completa tiene altura \(H=\tfrac{ha}{a-b}\) (semejanza). \(V=\tfrac13\bigl(a^2H-b^2(H-h)\bigr)=\tfrac{h}{3}\cdot\tfrac{a^3-b^3}{a-b}=\tfrac h3(a^2+ab+b^2)\).</p><p>Con \(b=0\): pirámide; con \(b=a\): prisma.</p></template></div>
+  <div class="tsol"><p class="ph">Toque <b>Solución</b> en un ejercicio para verla aquí. Trabajo sugerido: en parejas, 10–15 minutos por ejercicio.</p></div>
+</div>
+</section>
+
+<!-- TALLER C -->
+<section class="slide" data-sec="7" data-w="5"
+ data-es="Parte C: actividad con fuentes y entrega escrita. La traducción de BM 13901 n.º 1 que aparece aquí es una paráfrasis docente que sigue la lectura geométrica de Høyrup (2002); conviene contrastarla con la traducción aritmética de Neugebauer y Thureau-Dangin. La rúbrica puede ajustarse al sistema de evaluación del curso.">
+<h2 class="ft">Taller · Parte C: leer una fuente y escribir</h2>
+<div class="two">
+<div class="col">
+ <div class="box"><h3>Actividad en grupos (20 min).</h3> <span class="sm">Paráfrasis de BM 13901, problema 1:</span>
+ <p class="sm" style="font-style:italic;margin:6px 0">«Sumé el área y el lado de mi cuadrado: 0;45. Pones 1, la proyección. Partes en dos 1: 0;30. Haces que 0;30 y 0;30 se sostengan: 0;15. Agregas 0;15 a 0;45: 1. Es el cuadrado de 1. Restas 0;30 de 1: 0;30 es el lado del cuadrado.»</p>
+ <ol class="sm" style="margin:0"><li>Dibuje cada paso como una operación con rectángulos («cortar y pegar»).</li><li>Escriba la versión algebraica moderna y compare.</li><li>¿Qué palabras del texto revelan que el escriba piensa en figuras y no en números abstractos?</li></ol></div>
+ <div class="box f"><h3>Para profundizar.</h3> <span class="sm">Construya un problema «a la babilonia» con solución 0;20 y redáctelo en el estilo del escriba.</span></div>
+</div>
+<div class="col">
+ <div class="box"><h3>Ensayo corto (para la próxima unidad).</h3> <span class="sm">1–2 páginas: <i>¿Había álgebra en Babilonia?</i> Contraste la lectura de Neugebauer (aritmético-algebraica) con la de Høyrup (geometría de «cortar y pegar»), usando al menos un texto concreto.</span></div>
+ <div class="rub f">
+  <div class="h">Criterio</div><div class="h">Básico</div><div class="h">Bueno</div><div class="h">Excelente</div>
+  <div class="t">Fuentes</div><div>Cita la tablilla de segunda mano</div><div>Analiza un texto concreto</div><div>Compara dos traducciones</div>
+  <div class="t">Matemática</div><div>Resuelve el problema</div><div>Explica el método del escriba</div><div>Relaciona método y lectura</div>
+  <div class="t">Historiografía</div><div>Expone una lectura</div><div>Contrasta dos lecturas</div><div>Evalúa el anacronismo</div>
+  <div class="t">Escritura</div><div>Claro</div><div>Argumentado</div><div>Argumentado y conciso</div>
+ </div>
+ <p class="xs f" style="margin-top:8px">Solución del problema 1: \(x^2+x=0;45\Rightarrow x=\sqrt{0;45+0;15}-0;30=0;30\).</p>
+</div></div>
+</section>
+<!-- 25 PREGUNTAS Y BIBLIOGRAFIA -->
+<section class="slide" data-sec="7" data-w="4"
+ data-es="Preguntas para discutir en clase o como taller escrito. La bibliografía básica para el curso: Katz como texto general; Robson e Imhausen para los contextos; Høyrup para la lectura de los textos babilonios.">
+<h2 class="ft">Preguntas para discutir y bibliografía</h2>
+<div class="two">
+<div class="col"><div class="box" style="height:100%">
+ <h3 class="bl">Para discutir</h3>
+ <ol class="sm">
+  <li class="f">¿Puede hablarse de "álgebra babilonia" o es un anacronismo? Compare las lecturas de Neugebauer y Høyrup sobre BM 13901.</li>
+  <li class="f">¿Qué evidencia necesitaríamos para afirmar que los babilonios "conocían el teorema de Pitágoras"?</li>
+  <li class="f">¿Por qué un sistema posicional sin cero funciona bien en la práctica de los escribas?</li>
+  <li class="f">La regla egipcia del círculo, ¿es una aproximación o una definición operativa?</li>
+  <li class="f">¿En qué se parecen el trapecio de Júpiter y el teorema de la velocidad media de Oresme?</li>
+ </ol>
+</div></div>
+<div class="col">
+ <h3 class="bl">Bibliografía</h3>
+ <ul class="refs">
+  <li>Neugebauer, O. (1957). <i>The Exact Sciences in Antiquity</i>, 2.ª ed. Brown Univ. Press.</li>
+  <li>Neugebauer, O. y Sachs, A. (1945). <i>Mathematical Cuneiform Texts</i>. AOS.</li>
+  <li>Høyrup, J. (2002). <i>Lengths, Widths, Surfaces</i>. Springer.</li>
+  <li>Robson, E. (2001). Neither Sherlock Holmes nor Babylon. <i>Hist. Math.</i> 28, 167–206.</li>
+  <li>Robson, E. (2008). <i>Mathematics in Ancient Iraq: A Social History</i>. Princeton.</li>
+  <li>Fowler, D. y Robson, E. (1998). Square root approximations in Old Babylonian mathematics. <i>Hist. Math.</i> 25, 366–378.</li>
+  <li>Ossendrijver, M. (2016). Ancient Babylonian astronomers calculated Jupiter's position from the area under a time-velocity graph. <i>Science</i> 351, 482–484.</li>
+  <li>Imhausen, A. (2016). <i>Mathematics in Ancient Egypt: A Contextual History</i>. Princeton.</li>
+  <li>Clagett, M. (1999). <i>Ancient Egyptian Science</i>, vol. III. APS.</li>
+  <li>Katz, V. (2009). <i>A History of Mathematics</i>, 3.ª ed. Addison-Wesley.</li>
+ </ul>
+</div></div>
+</section>
+<!-- 26 CIERRE -->
+<section class="slide closing" data-sec="7" data-w="1"
+ data-es="Cierre. Próxima sesión: Unidad 2, la matemática griega, donde aparecen por primera vez la demostración deductiva y los inconmensurables.">
+  <img class="esc" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEkAAABjCAYAAADXRC2MAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmM4OWFlNTEzLTQ2MjItNDgzYS1hZWYyLTE0YjBjM2IxNzc3NwAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoVG1T6OGtUUHUFyk+l9RF2gAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6NTljODhkNGQtZmJjZS00MWIyLWI0MjEtZjU3MzFkMWFlZTUwbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaPKmLW7ASqU72Z7FiD096ocAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIBVfWuDlZnzNhgrq2ktctELlutE6g07AxkBmgywV+ci7pGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2gepBZNPrqbyGYgPGM6ItyUAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggk/pRwvjnmNDSpVE5qsjCIpfKUg3Q5KFY8teM+udv/XdkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTpjODlhZTUxMy00NjIyLTQ4M2EtYWVmMi0xNGIwYzNiMTc3NzcvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDplZmZkZWUzMy05ZTNhLTQ2ZWMtOGE3OC04NTQ2MGIzZmExN2JyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggFV9a4OVmfM2GCuraS1y0QuW60TqDTsDGQGaDLBX5yLuiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIN7qxyoUXd1r5VcsP0omYVmdwhaOLONRe8VUrMDMxflmomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYICLBTF9UcSX0HyA5y4fxcP/q412z98gT2trtJA376liMdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt="Escudo de la Universidad de Antioquia">
+  <div class="quote">"Método correcto de investigar la naturaleza, para conocer todo lo que existe"</div>
+  <div class="by">Encabezado del papiro de Rhind, c. 1550 a. C.</div>
+  <div class="bigc">Preguntas y discusión</div>
+  <div class="hab">Próxima sesión: Unidad 2 · la antigüedad clásica griega</div>
+</section>
+
+
+<div id="notes"></div>
+<footer id="foot"><span>S. Alzate &nbsp;|&nbsp; Historia de las Matemáticas · Unidad 1: Egipto y Babilonia</span><span class="sp"></span>
+<button id="pzb" title="B: pizarra · D: escribir sobre la diapositiva">Pizarra</button><button id="nb" title="N">Notas</button><button id="hb" title="?">?</button><button id="fs">Pantalla completa</button><button id="pv" aria-label="Anterior">←</button><span id="num"></span><button id="nx" aria-label="Siguiente">→</button></footer>
+<div id="help"><kbd>→</kbd> <kbd>Espacio</kbd> siguiente paso · <kbd>←</kbd> anterior<br><kbd>S</kbd> o <b>Iniciar</b>: reloj de la clase actual · <kbd>R</kbd> dos veces: reiniciar<br>La unidad está planeada para 4 clases: cada una tiene su propio reloj y plan de tiempo<br><kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>4</kbd> saltar al inicio de la clase<br><kbd>N</kbd> notas del docente · <kbd>F</kbd> pantalla completa<br><kbd>D</kbd> escribir sobre la diapositiva · <kbd>B</kbd> pizarra en blanco · <kbd>E</kbd> borrador<br>Los controles de cada laboratorio se usan con el ratón o el dedo.</div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+/* ---------- MathJax para contenido dinámico ---------- */
+let mjq=Promise.resolve();
+const mj=el=>{if(window.MathJax&&MathJax.typesetPromise&&document.body.classList.contains('mj')){mjq=mjq.then(()=>{try{MathJax.typesetClear&&MathJax.typesetClear([el])}catch(e){}return MathJax.typesetPromise([el])}).catch(()=>{})}};
+const T=(s,d)=>d?`\\[${s}\\]`:`\\(${s}\\)`;
+const H=(el,h)=>{el.innerHTML=h;mj(el)};
+
+/* ---------- aritmética sexagesimal exacta (BigInt) ---------- */
+const bgcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b]}return a};
+function sexa(num,den,max=8){num=BigInt(num);den=BigInt(den);
+ let q=num/den,r=num%den,ip=[];
+ if(q===0n)ip=[0];while(q>0n){ip.unshift(Number(q%60n));q/=60n}
+ const fd=[],seen=new Map();let rep=-1;
+ while(r!==0n&&fd.length<max){if(seen.has(r)){rep=seen.get(r);break}seen.set(r,fd.length);r*=60n;fd.push(Number(r/den));r%=den}
+ return{ip,fd,rep,trunc:r!==0n&&rep<0,exact:r===0n}}
+function fmt(o){let s=o.ip.join(',');if(o.fd.length){s+=';'+o.fd.map((d,i)=>(i===o.rep?'(':'')+d).join(',')+(o.rep>=0?')':'')+(o.trunc?'…':'')}return s}
+const fmtT=o=>fmt(o).replace('(','\\overline{').replace(')','}').replace('…','\\ldots');
+const fmtQ=(n,d,m=6)=>fmt(sexa(n,d,m));
+function parseSex(s){s=s.trim().replace(/\s+/g,'');if(s===''||!/^[\d,]*(;[\d,]*)?$/.test(s))return null;
+ const [a,b='']=s.split(';');const ia=a?a.split(',').filter(x=>x!=='').map(Number):[0];const fb=b?b.split(',').filter(x=>x!=='').map(Number):[];
+ let num=0n;for(const x of ia)num=num*60n+BigInt(x);let den=1n;for(const x of fb){num=num*60n+BigInt(x);den*=60n}
+ const g=bgcd(num,den)||1n;return[num/g,den/g]}
+function parseDec(s){s=s.trim().replace(',','.');let m=s.match(/^(\d+)\s*\/\s*(\d+)$/);if(m&&+m[2]>0)return[BigInt(m[1]),BigInt(m[2])];
+ m=s.match(/^(\d*)(?:\.(\d*))?$/);if(!m||s==='')return null;const f=m[2]||'';const num=BigInt((m[1]||'0')+f);const den=10n**BigInt(f.length);const g=bgcd(num,den)||1n;return[num/g,den/g]}
+const qv=(n,d)=>Number(n)/Number(d);
+const fS=v=>{const r=parseDec(String(+v.toFixed(9)));return r?fmt(sexa(r[0],r[1],4)):String(v)};
+
+/* ---------- cuneiforme en SVG ---------- */
+const UL={1:[1],2:[2],3:[3],4:[2,2],5:[3,2],6:[3,3],7:[4,3],8:[4,4],9:[3,3,3]},TL={1:[1],2:[2],3:[3],4:[2,2],5:[3,2]};
+const wV=(x,y,h)=>{const w=Math.min(9,h*.5+3),hh=Math.min(8,h*.42+1.5);return`<path d="M${x-w/2} ${y}L${x+w/2} ${y}L${x} ${y+hh}Z"/><line x1="${x}" y1="${y+hh-1}" x2="${x}" y2="${y+h}"/>`};
+const wW=(x,y,s)=>`<path fill="none" d="M${x+s} ${y}L${x+1} ${y+s*.62}L${x+s} ${y+s*1.24}"/><path d="M${x} ${y+s*.62}L${x+s*.5} ${y+s*.26}L${x+s*.5} ${y+s*.98}Z"/>`;
+function digit(n,x0){let g='',x=x0;const t=Math.floor(n/10),u=n%10;if(n===0)return{g:'',w:22};
+ if(t){const r=TL[t],s=r.length===1?13:10.5;r.forEach((c,i)=>{const y=r.length===1?12:3+i*(s*1.24+5);for(let j=0;j<c;j++)g+=wW(x+j*(s+2),y,s)});x+=Math.max(...r)*(s+2)+3}
+ if(u){const r=UL[u],h=r.length===1?36:r.length===2?17:10.5;r.forEach((c,i)=>{for(let j=0;j<c;j++)g+=wV(x+5+j*9,2+i*(h+2),h)});x+=Math.max(...r)*9+3}
+ return{g,w:x-x0}}
+function cune(digs,opt={}){let x=4,g='';digs.forEach((d,i)=>{if(opt.mark!=null&&i===opt.mark&&i>0){g+=`<text x="${x-2}" y="38" font-size="22" stroke="none" fill="var(--c)">;</text>`;x+=10}const o=digit(d,x);g+=o.g;x+=o.w+(i<digs.length-1?12:0)});
+ const W=Math.max(x+4,30),h=opt.h||56;return`<svg class="cun" viewBox="0 0 ${W} 42" height="${h}" width="${W*h/42}" role="img" aria-label="numeral cuneiforme" style="display:inline-block">${g}</svg>`}
+
+/* ---------- portada ---------- */
+{const sub=(digs,x,y,w)=>`<foreignObject x="${x}" y="${y}" width="${w}" height="40"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#4a2510">${cune(digs,{h:30}).replace('class="cun"','class="cun" style="color:#4a2510;display:inline-block"')}</div></foreignObject>`;
+ $('#coverArt').innerHTML=`<svg viewBox="0 0 520 440" style="width:100%">
+ <defs><radialGradient id="cl" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#e3b27f"/><stop offset="1" stop-color="#a9693a"/></radialGradient>
+ <linearGradient id="pp" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f1e1b4"/><stop offset="1" stop-color="#d9c28c"/></linearGradient></defs>
+ <ellipse cx="250" cy="405" rx="165" ry="18" fill="#01482a" opacity=".18"/>
+ <circle cx="250" cy="205" r="185" fill="url(#cl)"/>
+ <path d="M90 290A185 185 0 0 0 410 290A200 200 0 0 1 90 290Z" fill="#8c522a" opacity=".45"/>
+ <g transform="rotate(45 250 205)" stroke="#5a2f12" stroke-width="3" fill="none"><rect x="155" y="110" width="190" height="190"/><line x1="155" y1="110" x2="345" y2="300"/><line x1="345" y1="110" x2="155" y2="300"/></g>
+ ${sub([30],150,130,60)}${sub([1,24,51,10],205,170,170)}${sub([42,25,35],200,230,140)}
+ <g transform="translate(300 345) rotate(-6)"><rect width="210" height="80" rx="4" fill="url(#pp)"/>
+ ${[12,24,36,48,60].map(y=>`<line x1="6" x2="204" y1="${y}" y2="${y}" stroke="#c4a86a" stroke-width="1"/>`).join('')}
+ <text x="105" y="56" text-anchor="middle" font-family="Noto Sans Egyptian Hieroglyphs" font-size="34" fill="#173a8a">𓆼𓍢𓍢𓎆𓏤𓏤</text></g>
+ <text x="20" y="438" fill="var(--mut)" font-size="14" font-family="IBM Plex Sans">YBC 7289 (recreación) · 1 221 en jeroglíficos</text></svg>`}
+
+/* ---------- cronología ---------- */
+{const lo=-3500,hi=0,P=y=>((y-lo)/(hi-lo)*100).toFixed(2)+'%';
+ const per=[['m',-3500,-3100,'Uruk tardío','#c98b55'],['m',-2112,-2004,'Ur III','#2b63c9'],['m',-2000,-1595,'Paleobabilónico','#026937'],['m',-312,-63,'Seléucida','#2b63c9'],
+  ['e',-2686,-2181,'Imperio Antiguo','#c98b55'],['e',-2055,-1650,'Imperio Medio','#026937'],['e',-1550,-1069,'Imperio Nuevo','#2b63c9']];
+ const ev=[['m',-3300,'c. 3300–3100 a. C.','Tablillas proto-cuneiformes de Uruk IV: contabilidad de templos con sistemas numéricos distintos para cada bien.'],
+  ['e',-3250,'c. 3250 a. C.','Primeras etiquetas con signos jeroglíficos (tumba U-j de Abidos), algunas con numerales.'],
+  ['e',-3000,'c. 3000 a. C.','Unificación de Egipto. La maza de Narmer registra botines con numerales de hasta 1 000 000.'],
+  ['e',-2560,'c. 2560 a. C.','Gran Pirámide de Guiza: seked de 5½ palmos.'],
+  ['m',-2100,'c. 2100 a. C.','Ur III: se estandariza el sistema posicional sexagesimal para cálculos administrativos.'],
+  ['m',-1800,'c. 1800 a. C.','Auge de los textos matemáticos escolares: Plimpton 322, YBC 7289, BM 13901, tablas de inversos y de multiplicar.'],
+  ['e',-1850,'c. 1850 a. C.','Papiro de Moscú (Imperio Medio). Original del papiro de Rhind en tiempos de Amenemhat III.'],
+  ['m',-1640,'s. XVII a. C.','Observaciones de Venus bajo Ammisaduqa (conservadas en copias del primer milenio).'],
+  ['e',-1550,'c. 1550 a. C.','Ahmes copia el papiro de Rhind.'],
+  ['m',-1000,'c. 1000 a. C.','Compilación de MUL.APIN, catálogo de estrellas y calendario.'],
+  ['m',-652,'652–61 a. C.','Diarios astronómicos babilonios.'],
+  ['m',-300,'s. IV–I a. C.','Astronomía matemática seléucida (Sistemas A y B), separador para posiciones vacías y tablillas del trapecio de Júpiter.']];
+ const lane=(k,n)=>`<div class="lane"><b>${n}</b>${per.filter(p=>p[0]===k).map(p=>`<div class="per" title="${p[3]}" style="left:${P(p[1])};width:calc(${P(p[2])} - ${P(p[1])});background:${p[4]}"></div>`).join('')}${ev.map((e,i)=>e[0]===k?`<button class="dot" data-i="${i}" style="left:${P(e[1])}" aria-label="${e[2]}"></button>`:'').join('')}</div>`;
+ const ax=[-3500,-3000,-2500,-2000,-1500,-1000,-500,0].map(y=>`<span style="left:${P(y)}">${y?-y+' a. C.':'0'}</span>`).join('');
+ $('#tl').innerHTML=lane('m','Mesopotamia')+lane('e','Egipto')+`<div class="axis" style="margin:0 24px">${ax}</div><div class="leg">${per.map(p=>`<span style="--c0:${p[4]}">${p[3]}</span>`).join('')}</div>`;
+ const show=i=>{$$('#tl .dot').forEach(d=>d.classList.toggle('cur',+d.dataset.i===i));const e=ev[i];$('#tlInfo').innerHTML=`<b style="color:var(--gd)">${e[2]} · ${e[0]==='m'?'Mesopotamia':'Egipto'}</b><br><span class="sm">${e[3]}</span>`};
+ $('#tl').addEventListener('click',e=>{const b=e.target.closest('.dot');if(b)show(+b.dataset.i)});show(5)}
+
+/* ---------- signos ---------- */
+$('#sgUnit').innerHTML=cune([1],{h:44});$('#sgTen').innerHTML=cune([10],{h:44});
+$('#sgEx').innerHTML='<div style="display:flex;gap:18px;justify-content:center;align-items:flex-end">'+[[1],[24],[51],[10]].map((d,i)=>`<div style="text-align:center">${cune(d,{h:46})}<div class="xs">${['1','24/60','51/60²','10/60³'][i]}</div></div>`).join('')+'</div>';
+
+/* ---------- conversor ---------- */
+{const dec=$('#cvDec'),sx=$('#cvSex');let cur=[1n,1n];
+ const pres=[['√2 (YBC 7289)','s','1;24,51,10'],['1/7','d','1/7'],['1/8','d','1/8'],['1/81','d','1/81'],['60','d','60'],['8000','d','8000'],['π = 3;7,30','s','3;7,30'],['Mes sinódico','s','29;31,50,8,20']];
+ $('#cvPre').innerHTML=pres.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+ function render(){const [n,d]=cur;const o=sexa(n,d,8);const ip=(o.ip.length===1&&o.ip[0]===0&&o.fd.length)?[]:o.ip;
+  const digs=[...ip,...o.fd];$('#cvCun').innerHTML=cune(digs.length?digs:[0],{h:58,mark:$('#cvMark').checked&&o.fd.length?ip.length:null});
+  const terms=[];o.ip.forEach((a,i)=>{const p=o.ip.length-1-i;if(a)terms.push(p===0?`${a}`:p===1?`${a}\\cdot 60`:`${a}\\cdot 60^{${p}}`)});
+  o.fd.forEach((a,i)=>{if(a)terms.push(`\\frac{${a}}{60${i?'^{'+(i+1)+'}':''}}`)});
+  H($('#cvExp'),T(fmtT(o)+'='+(terms.join('+')||'0')+(o.trunc||o.rep>=0?'+\\cdots':''),true));
+  const v=qv(n,d);$('#cvRead').innerHTML=[-1,0,1].map(k=>`<div style="margin:3px 0"><span class="pill">${k<0?'÷ 60':k>0?'× 60':'tal cual'}</span>${(v*60**k).toLocaleString('es',{maximumFractionDigits:8})}</div>`).join('')+(o.exact?'<p class="ok" style="margin:6px 0 0">Desarrollo finito: el denominador es regular.</p>':o.rep>=0?'<p class="warn" style="margin:6px 0 0">Desarrollo periódico: el denominador tiene primos distintos de 2, 3 y 5.</p>':'<p class="xs" style="margin:6px 0 0">Se muestran 8 lugares sexagesimales.</p>')}
+ dec.addEventListener('input',()=>{const r=parseDec(dec.value);if(r){cur=r;sx.value=fmt(sexa(r[0],r[1],8));render()}});
+ sx.addEventListener('input',()=>{const r=parseSex(sx.value);if(r){cur=r;dec.value=(qv(r[0],r[1])).toPrecision(12).replace(/\.?0+$/,'');render()}});
+ $('#cvMark').addEventListener('change',render);
+ $('#cvPre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=pres[+b.dataset.i];if(p[1]==='s'){sx.value=p[2];sx.dispatchEvent(new Event('input'))}else{dec.value=p[2];dec.dispatchEvent(new Event('input'))}});
+ sx.dispatchEvent(new Event('input'))}
+
+/* ---------- regulares ---------- */
+{const fac=n=>{const f={};let m=n;for(let p=2;p*p<=m;p++)while(m%p===0){f[p]=(f[p]||0)+1;m/=p}if(m>1)f[m]=(f[m]||0)+1;return f};
+ const isReg=n=>{for(const p of[2,3,5])while(n%p===0)n/=p;return n===1};
+ $('#rgGrid').innerHTML=Array.from({length:99},(_,i)=>i+2).map(n=>`<button data-n="${n}" class="${isReg(n)?'reg':''}">${n}</button>`).join('');
+ function show(n){if(!(n>=1))return;const f=fac(n);const ft=Object.entries(f).map(([p,e])=>e>1?`${p}^{${e}}`:p).join('\\cdot ')||'1';const o=sexa(1,n,10);
+  H($('#rgOut'),`<div class="sm">${T(`${n}=${ft}`)}</div>${T(`\\frac1{${n}}=${fmtT(o)}`,true)}<div class="sm">${isReg(n)?'<span class="ok">Regular</span>: inverso finito con '+o.fd.length+' lugar(es).':o.rep>=0?'<span class="warn">No regular</span>: periodo de '+(o.fd.length-o.rep)+' cifra(s).':'<span class="warn">No regular</span>: el periodo supera 10 cifras.'}</div>`);
+  $$('#rgGrid button').forEach(b=>b.classList.toggle('cur',+b.dataset.n===n))}
+ $('#rgGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#rgN').value=b.dataset.n;show(+b.dataset.n)}});
+ $('#rgN').addEventListener('input',()=>show(Math.floor(+$('#rgN').value)));show(81)}
+
+/* ---------- recíprocos y tablas ---------- */
+{const igi=[2,3,4,5,6,8,9,10,12,15,16,18,20,24,25,27,30,32,36,40,45,48,50,54,60,64,72,75,80,81];
+ const sx=n=>fmt(sexa(n,1)),rc=n=>{const o=sexa(1,n,8);return o.fd.join(',')||'1'};
+ const rows=[];for(let i=0;i<10;i++)rows.push('<tr>'+[0,10,20].map(k=>{const n=igi[i+k];return`<td>${sx(n)}</td><td><b>${rc(n)}</b></td>`}).join('')+'</tr>');
+ $('#igiT tbody').innerHTML=rows.join('');
+ $('#dvB').innerHTML=igi.map(n=>`<option value="${n}">${sx(n)} (igi ${rc(n)})</option>`).join('');$('#dvB').value='8';
+ function dv(){const a=parseSex($('#dvA').value)||parseDec($('#dvA').value);const b=+$('#dvB').value;if(!a){$('#dvOut').textContent='Escriba a en sexagesimal, p. ej. 50 o 1,40';return}
+  const ib=sexa(1,b,8),rn=a[0],rd=a[1]*BigInt(b),A=fmt(sexa(a[0],a[1]));
+  H($('#dvOut'),T(`${A}\\div ${sx(b)}=${A}\\times 0;${ib.fd.join(',')}=${fmtQ(rn,rd,8)}`,true)+`<div class="xs">En decimal: ${qv(rn,rd).toLocaleString('es',{maximumFractionDigits:8})}. El escriba no escribe "0;".</div>`)}
+ $('#dvA').addEventListener('input',dv);$('#dvB').addEventListener('change',dv);dv();
+ const heads=[['7',[7n,1n]],['9',[9n,1n]],['12',[12n,1n]],['16;40',[50n,3n]],['44;26,40',[400n,9n]],['7;30',[15n,2n]],['1;15',[5n,4n]],['3;20',[10n,3n]]];
+ $('#mtH').innerHTML=heads.map((h,i)=>`<option value="${i}">${h[0]}</option>`).join('');
+ function mt(){const [nm,[n,d]]=heads[+$('#mtH').value];const ks=[...Array(20).keys()].map(i=>i+1).concat([30,40,50]);
+  const cells=ks.map(k=>`<td>× ${k}</td><td><b>${fmtQ(n*BigInt(k),d)}</b></td>`);let h='';for(let i=0;i<cells.length;i+=3)h+=`<tr>${cells[i]}${cells[i+1]||'<td></td><td></td>'}${cells[i+2]||'<td></td><td></td>'}</tr>`;
+  $('#mtT tbody').innerHTML=h}
+ $('#mtH').addEventListener('change',mt);mt()}
+
+/* ---------- raíces ---------- */
+{let step=2;
+ function run(){const N=Math.max(2,Math.floor(+$('#sqN').value||2));let a=parseSex($('#sqA').value)||parseDec($('#sqA').value)||[3n,2n];
+  if(a[0]===0n)a=[1n,1n];const r=Math.sqrt(N);let p=a[0],q=a[1];const rows=[],vals=[];
+  for(let k=0;k<5;k++){vals.push([p,q]);const v=qv(p,q),ps=p.toString(),qs=q.toString();
+   rows.push(`<tr class="grow ${k===step?'on':''}" data-k="${k}"><td>${k}</td><td>${ps.length+qs.length>20?'≈ '+v.toFixed(12):(q===1n?ps:ps+'/'+qs)}</td><td>${fmt(sexa(p,q,3)).replace('…','')}</td><td>${Math.abs(v-r).toExponential(2)}</td></tr>`);
+   const np=p*p+BigInt(N)*q*q,nq=2n*p*q,g=bgcd(np,nq);p=np/g;q=nq/g}
+  $('#sqT tbody').innerHTML=rows.join('');
+  $('#sqSteps').innerHTML=[0,1,2,3,4].map(k=>`<button class="${k===step?'on':''}" data-k="${k}">a${'₀₁₂₃₄'[k]}</button>`).join('');
+  const v=qv(...vals[step]),w=N/v,S=160/Math.max(v,w,r);
+  $('#sqSvg').innerHTML=`<rect x="20" y="22" width="${v*S}" height="${w*S}" fill="var(--b)" opacity=".2" stroke="var(--b)" stroke-width="2"/>
+  <rect x="20" y="22" width="${r*S}" height="${r*S}" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="${20+v*S/2}" y="15" text-anchor="middle" fill="var(--ink)" font-size="14" font-family="IBM Plex Sans">a = ${v.toFixed(7)}</text>
+  <text x="${28+v*S}" y="${22+w*S/2}" fill="var(--ink)" font-size="14" font-family="IBM Plex Sans">N/a = ${w.toFixed(7)}</text>
+  <text x="${36+Math.max(v,r)*S}" y="${30+w*S/2+20}" fill="var(--c)" font-size="14" font-family="IBM Plex Sans">cuadrado de área N</text>
+  <text x="${36+Math.max(v,r)*S}" y="${30+w*S/2+40}" fill="var(--c)" font-size="14" font-family="IBM Plex Sans">√N = ${r.toFixed(7)}</text>`}
+ $('#sqSteps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){step=+b.dataset.k;run()}});
+ $('#sqT').addEventListener('click',e=>{const t=e.target.closest('tr[data-k]');if(t){step=+t.dataset.k;run()}});
+ $('#sqN').addEventListener('input',run);$('#sqA').addEventListener('input',run);run()}
+
+/* ---------- BM 13901 ---------- */
+{let st=0;const lis=$$('#alSteps li');
+ function draw(){const b=qv(...(parseSex($('#alB').value)||[1n,1n])),c=qv(...(parseSex($('#alC').value)||[3n,4n]));
+  if(!(b>0&&c>0)){$('#alOut').textContent='b y c deben ser positivos';return}
+  const x=Math.sqrt(c+b*b/4)-b/2,h=b/2,S=270/(x+b),X=x*S,Hh=h*S,o=25,R=(x0,y0,w,hh,col,op)=>`<rect x="${x0}" y="${y0}" width="${w}" height="${hh}" fill="${col}" opacity="${op}" stroke="${col}" stroke-width="2"/>`,L=(x0,y0,t,sz=15)=>`<text x="${x0}" y="${y0}" text-anchor="middle" fill="var(--ink)" font-size="${sz}" font-family="IBM Plex Sans">${t}</text>`;
+  let g=R(o,o,X,X,'var(--b)',.3)+L(o+X/2,o+X/2+5,'x²');
+  if(st===0)g+=R(o+X,o,2*Hh,X,'var(--c)',.3)+L(o+X+Hh,o+X/2+5,'b·x');
+  if(st===1)g+=R(o+X,o,Hh,X,'var(--c)',.3)+R(o+X+Hh+6,o,Hh,X,'var(--c)',.3)+L(o+X+Hh,o+X+22,'dos mitades b/2',14);
+  if(st>=2)g+=R(o+X,o,Hh,X,'var(--c)',.3)+R(o,o+X,X,Hh,'var(--c)',.3);
+  if(st>=3)g+=R(o+X,o+X,Hh,Hh,'var(--g)',st===3?.6:.35)+L(o+X+Hh/2,o+X+Hh/2+5,'(b/2)²',13);
+  if(st>=4)g+=`<rect x="${o}" y="${o}" width="${X+Hh}" height="${X+Hh}" fill="none" stroke="var(--ink)" stroke-width="3"/>`+L(o+(X+Hh)/2,o-8,'x + b/2',14);
+  $('#alSvg').innerHTML=g;lis.forEach((l,i)=>l.classList.toggle('on',i<=st));
+  const outs=[`x^2+${fS(b)}\\,x=${fS(c)}`,`\\tfrac b2=${fS(h)}`,`\\text{gnomon}=${fS(c)}`,`${fS(c)}+${fS(h*h)}=${fS(c+h*h)}`,`x=\\sqrt{${fS(c+h*h)}}-${fS(h)}=${fS(x)}`];
+  H($('#alOut'),T(outs[st],true))}
+ $('#alNext').addEventListener('click',()=>{st=Math.min(4,st+1);draw()});$('#alPrev').addEventListener('click',()=>{st=Math.max(0,st-1);draw()});
+ $('#alB').addEventListener('input',draw);$('#alC').addEventListener('input',draw);draw()}
+
+/* ---------- Plimpton 322 ---------- */
+{const PQ=[[12,5],[64,27],[75,32],[125,54],[9,4],[20,9],[54,25],[32,15],[25,12],[81,40],[2,1],[48,25],[15,8],[50,27],[9,5]];
+ const R=PQ.map(([p,q],i)=>{let l=2*p*q,s=p*p-q*q,d=p*p+q*q;if(i===10){l=60;s=45;d=75}return{p,q,l,s,d}});
+ const err={'1-d':'3,12,1','8-s':'9,1','12-s':'7,12,1','14-d':'53','7-I':'1;41,33,45,14,3,45'};
+ let tab=true,sel=0;const sx=n=>fmt(sexa(n,1));
+ function table(){$('#plTab tbody').innerHTML=R.map((r,i)=>{const I=fmt(sexa(BigInt(r.d)**2n,BigInt(r.l)**2n,10));
+  const c=(k,v)=>tab&&err[i+'-'+k]?`<td class="err" title="Correcto: ${v}">${err[i+'-'+k]}</td>`:`<td>${v}</td>`;
+  return`<tr data-i="${i}" class="grow ${i===sel?'on':''}">${c('I',I)}${c('s',sx(r.s))}${c('d',sx(r.d))}<td>${i+1}</td><td>${r.p}</td><td>${r.q}</td><td>${sx(r.l)}</td></tr>`}).join('')}
+ function info(){const r=R[sel],L=Math.min(330,190*r.l/r.s),S=L*r.s/r.l,ang=Math.atan(r.s/r.l)*180/Math.PI,F='font-family="IBM Plex Sans" font-size="14"';
+  $('#plSvg').innerHTML=`<polygon points="40,205 ${40+L},205 ${40+L},${205-S}" fill="var(--g)" opacity=".18" stroke="var(--g)" stroke-width="2.5"/>
+  <text x="${40+L/2}" y="224" text-anchor="middle" fill="var(--ink)" ${F}>l = ${sx(r.l)} (${r.l})</text>
+  <text x="${46+L}" y="${205-S/2}" fill="var(--ink)" ${F}>s = ${sx(r.s)} (${r.s})</text>
+  <text x="${40+L/2-14}" y="${205-S/2-10}" fill="var(--c)" ${F} text-anchor="end">d = ${sx(r.d)} (${r.d})</text>
+  <text x="72" y="199" fill="var(--ink)" ${F}>${ang.toFixed(2)}°</text>`;
+  H($('#plInfo'),T(`\\text{Fila }${sel+1}:\\ ${r.s}^2+${r.l}^2=${r.d}^2`,true)+`<div class="sm">${T(`x=\\tfrac{${r.p}}{${r.q}}=${fmtQ(BigInt(r.p),BigInt(r.q),5)},\\ \\ \\bar x=${fmtQ(BigInt(r.q),BigInt(r.p),5)},\\ \\ \\tfrac{x+\\bar x}2=${fmtQ(BigInt(r.d),BigInt(r.l),6)}=\\tfrac dl`)}</div>`);
+  $('#plBars').innerHTML=R.map((q,i)=>{const a=Math.atan(q.s/q.l)*180/Math.PI,h=a/45*62,x=12+i*30;return`<rect x="${x}" y="${70-h}" width="22" height="${h}" rx="2" fill="${i===sel?'var(--c)':'var(--g)'}" opacity="${i===sel?1:.7}"/><text x="${x+11}" y="86" text-anchor="middle" font-size="11" font-family="IBM Plex Sans" fill="var(--mut)">${i+1}</text>`}).join('')+`<text x="465" y="12" text-anchor="end" font-size="12" font-family="IBM Plex Sans" fill="var(--mut)">ángulo por fila: de 44,8° a 31,9°</text>`}
+ $('#plTab').addEventListener('click',e=>{const t=e.target.closest('tr[data-i]');if(t){sel=+t.dataset.i;table();info()}});
+ $('#plT').addEventListener('click',()=>{tab=true;$('#plT').classList.add('on');$('#plC').classList.remove('on');table()});
+ $('#plC').addEventListener('click',()=>{tab=false;$('#plC').classList.add('on');$('#plT').classList.remove('on');table()});
+ table();info()}
+
+/* ---------- zigzag ---------- */
+{function zz(){const M=qv(...(parseSex($('#azM').value)||[1n,1n])),m=qv(...(parseSex($('#azm').value)||[1n,1n])),d=qv(...(parseSex($('#azd').value)||[1n,1n]));
+  if(!(M>m&&d>0)){$('#azPer').textContent='Se necesita M > m y d > 0';return}
+  const P=2*(M-m)/d;H($('#azPer'),T(`P=\\frac{2(M-m)}{d}=${P.toFixed(4)}\\text{ meses}\\quad(\\text{año}\\approx 12.368)`,true));
+  const n=40,vs=[];let v=m+(M-m)*.3,dir=1;for(let i=0;i<=n;i++){vs.push(v);v+=dir*d;if(v>M){v=2*M-v;dir=-1}if(v<m){v=2*m-v;dir=1}}
+  const lo=m-(M-m)*.15,hi=M+(M-m)*.15,X=i=>40+i*500/n,Y=y=>290-(y-lo)/(hi-lo)*270,mean=(M+m)/2,A=(M-m)/2,ph=Math.asin(cl((vs[0]-mean)/A,-1,1)),F='font-family="IBM Plex Sans" font-size="13" fill="var(--ink)"';
+  let sin='';if($('#azSin').checked){const pts=[];for(let t=0;t<=n;t+=.25)pts.push(`${X(t).toFixed(1)},${Y(mean+A*Math.sin(2*Math.PI*t/P+ph)).toFixed(1)}`);sin=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--c)" stroke-width="2" stroke-dasharray="5 4"/>`}
+  $('#azSvg').innerHTML=`<line x1="40" x2="540" y1="${Y(M)}" y2="${Y(M)}" stroke="var(--mut)" stroke-dasharray="2 3"/><line x1="40" x2="540" y1="${Y(m)}" y2="${Y(m)}" stroke="var(--mut)" stroke-dasharray="2 3"/>
+  <text x="8" y="${Y(M)+4}" ${F}>M</text><text x="8" y="${Y(m)+4}" ${F}>m</text>${sin}
+  <polyline points="${vs.map((y,i)=>X(i).toFixed(1)+','+Y(y).toFixed(1)).join(' ')}" fill="none" stroke="var(--g)" stroke-width="2.5"/>
+  ${vs.map((y,i)=>`<circle cx="${X(i)}" cy="${Y(y)}" r="3" fill="var(--g)"/>`).join('')}
+  <text x="290" y="322" text-anchor="middle" ${F}>meses sinódicos</text>`}
+ ['#azM','#azm','#azd'].forEach(s=>$(s).addEventListener('input',zz));$('#azSin').addEventListener('change',zz);zz()}
+
+/* ---------- Júpiter ---------- */
+{function jp(){const t=+$('#jpT').value,v0=0.2,v1=9.5/60,v=x=>v0+(v1-v0)*x/60,X=x=>60+x*420/60,Y=y=>240-y/.22*215,F='font-family="IBM Plex Sans" font-size="13"';
+  const area=t*(v0+v(t))/2,half=10.75/2,a=(v1-v0)/120,ts=(-v0+Math.sqrt(v0*v0+4*a*half))/(2*a);
+  $('#jpTv').textContent=t+' d';
+  $('#jpSvg').innerHTML=`<polygon points="${X(0)},${Y(0)} ${X(0)},${Y(v0)} ${X(60)},${Y(v1)} ${X(60)},${Y(0)}" fill="var(--g)" opacity=".15" stroke="var(--g)" stroke-width="2"/>
+  <polygon points="${X(0)},${Y(0)} ${X(0)},${Y(v0)} ${X(t)},${Y(v(t))} ${X(t)},${Y(0)}" fill="var(--c)" opacity=".4"/>
+  <line x1="${X(ts)}" x2="${X(ts)}" y1="${Y(0)}" y2="${Y(v(ts))}" stroke="var(--b)" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="${X(ts)+5}" y="${Y(0)-10}" ${F} fill="var(--b)">mitad: ${ts.toFixed(2)} d</text>
+  <text x="${X(0)}" y="${Y(v0)-8}" ${F} fill="var(--ink)">0;12°/día</text><text x="${X(60)-76}" y="${Y(v1)-8}" ${F} fill="var(--ink)">0;9,30°/día</text>
+  <line x1="${X(0)}" x2="${X(60)+12}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)"/>${[0,15,30,45,60].map(d=>`<text x="${X(d)}" y="${Y(0)+18}" text-anchor="middle" ${F} fill="var(--mut)">${d}</text>`).join('')}<text x="${X(60)+16}" y="${Y(0)+4}" ${F} fill="var(--mut)">días</text>`;
+  const as=parseDec(String(+area.toFixed(6)));
+  H($('#jpOut'),`Tras <b>${t}</b> días, Júpiter avanzó <b>${area.toFixed(4)}°</b> = ${T(fmt(sexa(as[0],as[1],3))+'^\\circ')} de un total de ${T('10;45^\\circ')}.`)}
+ $('#jpT').addEventListener('input',jp);jp()}
+
+/* ---------- Egipto: numeración ---------- */
+const EG=[[1e6,'𓁨','1 000 000','dios Heh'],[1e5,'𓆐','100 000','renacuajo'],[1e4,'𓂭','10 000','dedo'],[1e3,'𓆼','1 000','flor de loto'],[100,'𓍢','100','cuerda enrollada'],[10,'𓎆','10','traba de ganado'],[1,'𓏤','1','trazo']];
+function egHTML(n,cls=''){let h='';for(const [v,g] of EG){const c=v===1e6?Math.floor(n/v):Math.floor(n/v)%10;if(!c)continue;const cols=c<=4?c:c===9?3:Math.ceil(c/2);h+=`<span class="eg-g" style="grid-template-columns:repeat(${cols},auto)">${g.repeat(c)}</span>`}return`<span class="eg ${cls}">${h||'·'}</span>`}
+{$('#egT tbody').innerHTML=EG.slice().reverse().map(e=>`<tr><td style="text-align:left;font-family:'Noto Sans Egyptian Hieroglyphs';font-size:25px;color:var(--b);padding:1px 8px">${e[1]}</td><td>${e[2]}</td><td style="text-align:left">${e[3]}</td></tr>`).join('');
+ $('#egBtns').innerHTML=EG.slice().reverse().map(e=>`<button data-v="${e[0]}" style="font-family:'Noto Sans Egyptian Hieroglyphs';font-size:22px;min-width:44px" aria-label="sumar ${e[2]}">${e[1]}</button>`).join('');
+ function eg(){const n=cl(Math.floor(+$('#egIn').value||0),0,9999999);const o=$('#egOut');o.className='eg'+($('#egRtl').checked?' rtl':'');o.innerHTML=egHTML(n).replace(/^<span class="eg ">/,'').replace(/<\/span>$/,'')}
+ $('#egIn').addEventListener('input',eg);$('#egRtl').addEventListener('change',eg);
+ $('#egBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#egIn').value=Math.min(9999999,(+$('#egIn').value||0)+ +b.dataset.v);eg()}});
+ $('#egZero').addEventListener('click',()=>{$('#egIn').value=0;eg()});eg()}
+
+/* ---------- duplicación ---------- */
+{const pre=[[13,21],[12,12],[70,13],[2801,7]];$('#duPre').innerHTML=pre.map(p=>`<button data-a="${p[0]}" data-b="${p[1]}">${p[0]} × ${p[1]}</button>`).join('');
+ function du(){const a=Math.max(1,Math.floor(+$('#duA').value||1)),b=Math.max(1,Math.floor(+$('#duB').value||1));let h='',k=1,m=a,sum=0;const used=[];
+  while(k<=b){const on=(b&k)!==0;if(on){sum+=m;used.push([k,m])}h+=`<tr class="grow ${on?'on':''}"><td style="text-align:left;color:var(--c);font-weight:700">${on?'\\':''}</td><td>${k}</td><td>${m}</td></tr>`;k*=2;m*=2}
+  $('#duT tbody').innerHTML=h;
+  H($('#duOut'),T(`${b}=${used.map(u=>u[0]).join('+')}\\ \\Rightarrow\\ ${a}\\times${b}=${used.map(u=>u[1]).join('+')}=${sum}`,true)+`<div style="font-size:.8em">${egHTML(sum)}</div>`)}
+ $('#duA').addEventListener('input',du);$('#duB').addEventListener('input',du);
+ $('#duPre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#duA').value=b.dataset.a;$('#duB').value=b.dataset.b;du()}});du()}
+
+/* ---------- fracciones 2/n ---------- */
+{const RH={5:[3,15],7:[4,28],9:[6,18],11:[6,66],13:[8,52,104],15:[10,30],17:[12,51,68],19:[12,76,114],21:[14,42],23:[12,276],25:[15,75],27:[18,54],29:[24,58,174,232],31:[20,124,155],33:[22,66],35:[30,42],37:[24,111,296],39:[26,78],41:[24,246,328],43:[42,86,129,301],45:[30,90],47:[30,141,470],49:[28,196],51:[34,102],53:[30,318,795],55:[30,330],57:[38,114],59:[36,236,531],61:[40,244,488,610],63:[42,126],65:[39,195],67:[40,335,536],69:[46,138],71:[40,568,710],73:[60,219,292,365],75:[50,150],77:[44,308],79:[60,237,316,790],81:[54,162],83:[60,332,415,498],85:[51,255],87:[58,174],89:[60,356,534,890],91:[70,130],93:[62,186],95:[60,380,570],97:[56,679,776],99:[66,198],101:[101,202,303,606]};
+ const ns=Object.keys(RH).map(Number);
+ for(const n of ns){let num=0n,den=1n;for(const d of RH[n]){num=num*BigInt(d)+den;den*=BigInt(d)}if(num*BigInt(n)!==2n*den)console.warn('2/'+n)}
+ const greedy=(p,q)=>{const r=[];let P=BigInt(p),Q=BigInt(q);while(P>0n&&r.length<6){const c=(Q+P-1n)/P;r.push(c);P=P*c-Q;Q=Q*c;const g=bgcd(P,Q)||1n;P/=g;Q/=g}return r};
+ $('#frN').innerHTML=ns.map(n=>`<option value="${n}">2/${n}</option>`).join('');$('#frN').value='13';
+ const ef=d=>`<span class="ef"><span>𓂋</span>${egHTML(d)}</span>`;
+ function fr(){const n=+$('#frN').value,r=RH[n],g=greedy(2,n);
+  H($('#frOut'),`<h3 class="bl">Papiro de Rhind</h3>`+T(`\\frac{2}{${n}}=${r.map(d=>`\\frac1{${d}}`).join('+')}`,true)+`<div style="display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px">${r.map(ef).join('<span>+</span>')}</div>`);
+  H($('#frG'),`<b>Voraz:</b> `+T(`\\frac{2}{${n}}=${g.map(d=>`\\frac1{${d}}`).join('+')}`)+(g.join()===r.join()?' <span class="ok">coincide</span>':' <span class="xs">(el escriba eligió otra)</span>'));
+  bars(n)}
+ function bars(sel){$('#frBars').innerHTML=ns.map((n,i)=>{const k=RH[n].length,x=8+i*10.4,h=k*32;return`<rect data-n="${n}" x="${x}" y="${140-h}" width="8" height="${h}" rx="1.5" fill="${n===sel?'var(--c)':'var(--g)'}" opacity="${n===sel?1:.7}" style="cursor:pointer"><title>2/${n}: ${k} términos</title></rect>`}).join('')+
+  [5,25,51,75,101].map(n=>`<text x="${12+ns.indexOf(n)*10.4}" y="158" text-anchor="middle" font-size="11" font-family="IBM Plex Sans" fill="var(--mut)">${n}</text>`).join('')+[2,3,4].map(k=>`<text x="516" y="${144-k*32}" text-anchor="end" font-size="11" font-family="IBM Plex Sans" fill="var(--mut)">${k}</text>`).join('')}
+ $('#frBars').addEventListener('click',e=>{const d=e.target.closest('[data-n]');if(d){$('#frN').value=d.dataset.n;fr()}});
+ $('#frN').addEventListener('change',fr);fr()}
+
+/* ---------- círculo ---------- */
+{function ci(){const d=+$('#ciD').value;$('#ciDv').textContent=d;const S=300/18,c=180,R=d*S/2,s=8*d/9*S,o=$('#ciOct').checked,L=c-d*S/2,t=d*S/3;
+  const oct=o?`<rect x="${L}" y="${L}" width="${d*S}" height="${d*S}" fill="none" stroke="var(--mut)" stroke-width="1"/>${[1,2].map(i=>`<line x1="${L+i*t}" x2="${L+i*t}" y1="${L}" y2="${L+d*S}" stroke="var(--line)"/><line y1="${L+i*t}" y2="${L+i*t}" x1="${L}" x2="${L+d*S}" stroke="var(--line)"/>`).join('')}
+  <polygon points="${L+t},${L} ${L+2*t},${L} ${L+3*t},${L+t} ${L+3*t},${L+2*t} ${L+2*t},${L+3*t} ${L+t},${L+3*t} ${L},${L+2*t} ${L},${L+t}" fill="var(--c)" opacity=".15" stroke="var(--c)" stroke-width="2"/>`:'';
+  $('#ciSvg').innerHTML=`${oct}<circle cx="${c}" cy="${c}" r="${R}" fill="var(--g)" opacity=".22" stroke="var(--g)" stroke-width="2.5"/>
+  <rect x="${c-s/2}" y="${c-s/2}" width="${s}" height="${s}" fill="none" stroke="var(--b)" stroke-width="2.5"/>
+  <text x="${c}" y="${Math.min(352,c+Math.max(s,d*S)/2+18)}" text-anchor="middle" font-size="14" font-family="IBM Plex Sans" fill="var(--b)">lado 8d/9 = ${(8*d/9).toFixed(3)}</text>`;
+  const Ae=(8*d/9)**2,Ar=Math.PI*d*d/4;$('#ciOut').innerHTML=`<span class="ro">Regla egipcia <b>${Ae.toFixed(3)}</b> · valor real <b>${Ar.toFixed(3)}</b> · error <b>${((Ae-Ar)/Ar*100).toFixed(2)} %</b>${o?` · octógono <b>${(7*d*d/9).toFixed(2)}</b>`:''}</span>`}
+ $('#ciD').addEventListener('input',ci);$('#ciOct').addEventListener('change',ci);ci()}
+
+/* ---------- seked ---------- */
+{const pre=[['Rhind 56',5.04,360],['Gran Pirámide',5.5,440],['Rhind 58',5.25,140]];
+ $('#skPre').innerHTML=pre.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+ const frac=s=>{const w=Math.floor(s+1e-9),f=s-w;const c=[[1/25,'1/25'],[.25,'1/4'],[.5,'1/2'],[.75,'1/2 1/4']].find(x=>Math.abs(x[0]-f)<.005);return f<.005?String(w):c?`${w} ${c[1]}`:s.toFixed(2)};
+ function sk(){const s=+$('#skS').value,B=Math.max(1,+$('#skB').value||1),h=B/2*7/s,a=Math.atan(7/s)*180/Math.PI;$('#skSv').textContent=frac(s);
+  const sc=Math.min(380/B,220/h),bw=B*sc,hh=h*sc,x0=230-bw/2,y0=255,F='font-family="IBM Plex Sans" font-size="14"';
+  $('#skSvg').innerHTML=`<polygon points="${x0},${y0} ${x0+bw},${y0} 230,${y0-hh}" fill="#d9b27a" stroke="#8c5a2b" stroke-width="2"/><polygon points="230,${y0} ${x0+bw},${y0} 230,${y0-hh}" fill="#b98550" opacity=".7"/>
+  <line x1="230" x2="230" y1="${y0}" y2="${y0-hh}" stroke="var(--gd)" stroke-dasharray="5 4" stroke-width="2"/>
+  <text x="236" y="${y0-hh/2}" ${F} fill="var(--gd)">h = ${h.toFixed(2)}</text><text x="230" y="${y0+18}" text-anchor="middle" ${F} fill="var(--ink)">base ${B} codos</text>
+  <text x="${x0+bw-66}" y="${y0-8}" ${F} fill="#fff">${a.toFixed(2)}°</text>`;
+  H($('#skOut'),T(`h=\\frac b2\\cdot\\frac{7}{\\text{seked}}=${B/2}\\cdot\\frac{7}{${s.toFixed(2)}}=${h.toFixed(3)}\\text{ codos},\\quad \\alpha=${a.toFixed(2)}^\\circ`,true))}
+ $('#skS').addEventListener('input',sk);$('#skB').addEventListener('input',sk);
+ $('#skPre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const p=pre[+b.dataset.i];$('#skS').value=p[1];$('#skB').value=p[2];sk()}});sk()}
+
+/* ---------- tronco ---------- */
+{function tr(){let a=+$('#trA').value,b=+$('#trB').value;const h=+$('#trH').value;if(b>a){b=a;$('#trB').value=a}
+  $('#trAv').textContent=a;$('#trBv').textContent=b;$('#trHv').textContent=h;
+  const S=Math.min(22,190/(a*1.45)),hs=Math.min(14,160/h),cx=180,by=200,dx=.45,dy=.3;
+  const P=(x,y,z)=>[cx+(x+y*dx)*S,by-z*hs-y*dy*S],sq=(s,z)=>[[-s/2,-s/2],[s/2,-s/2],[s/2,s/2],[-s/2,s/2]].map(([x,y])=>P(x,y,z));
+  const B=sq(a,0),U=sq(b,h),pt=q=>q.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' '),faces=[[B[0],B[1],U[1],U[0]],[B[1],B[2],U[2],U[1]]],F='font-family="IBM Plex Sans" font-size="14" fill="var(--ink)"';
+  $('#trSvg').innerHTML=`<polygon points="${pt(B)}" fill="#c98b55" opacity=".35" stroke="#8c5a2b"/>${faces.map((f,i)=>`<polygon points="${pt(f)}" fill="${i?'#b98550':'#d9b27a'}" stroke="#8c5a2b" stroke-width="1.5"/>`).join('')}<polygon points="${pt(U)}" fill="#e8c79a" stroke="#8c5a2b" stroke-width="1.5"/>
+  <text x="${(B[0][0]+B[1][0])/2}" y="${B[0][1]+18}" text-anchor="middle" ${F}>a = ${a}</text><text x="${(U[2][0]+U[3][0])/2}" y="${U[3][1]-8}" text-anchor="middle" ${F}>b = ${b}</text><text x="${B[1][0]+30}" y="${by-h*hs/2}" ${F}>h = ${h}</text>`;
+  const V=h*(a*a+a*b+b*b)/3,st=[`Eleva ${a} al cuadrado: ${a*a}.`,`Multiplica ${a} por ${b}: ${a*b}.`,`Eleva ${b} al cuadrado: ${b*b}.`,`Suma: ${a*a} + ${a*b} + ${b*b} = ${a*a+a*b+b*b}.`,`Toma un tercio de ${h}: ${+(h/3).toFixed(4)}.`,`Multiplica: V = <b>${+V.toFixed(4)}</b>.`];
+  $('#trSteps').innerHTML=st.map(s=>`<li class="on">${s}</li>`).join('')}
+ ['#trA','#trB','#trH'].forEach(s=>$(s).addEventListener('input',tr));tr()}
+
+/* ---------- falsa posición ---------- */
+{function fp(){const k=Math.max(2,Math.floor(+$('#fpK').value||7)),N=Math.max(1,+$('#fpN').value||19),g=Math.max(1,+$('#fpG').value||k);
+  const fg=g+g/k,x=g*N/fg,num=g*N*k,den=g*(k+1),gg=Number(bgcd(BigInt(Math.round(num)),BigInt(Math.round(den))))||1;
+  const st=[`Supón ${T('x='+g)}.`,`Entonces ${T(`${g}+\\tfrac{${g}}{${k}}=${+fg.toFixed(6)}`)}, pero se quería ${N}.`,`Factor de corrección: ${T(`\\tfrac{${N}}{${+fg.toFixed(6)}}`)}.`,`Respuesta: ${T(`x=${g}\\cdot\\tfrac{${N}}{${+fg.toFixed(6)}}=\\tfrac{${num/gg}}{${den/gg}}\\approx ${+x.toFixed(6)}`)}.`,`Comprobación: ${T(`x+\\tfrac{x}{${k}}=${+(x+x/k).toFixed(6)}`)} <span class="ok">✓</span>`];
+  H($('#fpSteps'),st.map(s=>`<li class="on">${s}</li>`).join(''))}
+ ['#fpK','#fpN','#fpG'].forEach(s=>$(s).addEventListener('input',fp));fp()}
+
+/* ---------- comparación ---------- */
+{const C=[['Soporte','Tablillas de arcilla; corpus enorme','Papiro, cuero, ostraca; pocos textos'],['Base','60 (con subagrupación de 10)','10'],['Principio','Posicional, sin cero ni coma','Aditivo; hierático cifrado'],['Fracciones','Sexagesimales; inversos de regulares','Unitarias, más 2/3'],['Multiplicar','Tablas memorizadas de productos','Duplicar y sumar'],['Dividir','Multiplicar por el inverso (igi)','Duplicación inversa y fracciones'],['Raíces y ecuaciones','√2 con seis decimales; cuadráticas "cortando y pegando"','Raíces simples; lineales por falsa posición'],['Círculo','A = c²/12 (π = 3); a veces 3;7,30','A = (8d/9)² (π ≈ 3,16)'],['Volúmenes','Tronco de pirámide aproximado','Tronco de pirámide exacto (Moscú 14)'],['Astronomía','Observación sistemática y predicción aritmética','Calendario civil de 365 días; decanos']];
+ $('#cmp').innerHTML='<div class="h"></div><div class="h">Babilonia</div><div class="h">Egipto</div>'+C.map(r=>`<div class="t">${r[0]}</div><div>${r[1]}</div><div>${r[2]}</div>`).join('')}
+
+/* ---------- talleres: soluciones bajo demanda ---------- */
+$$('.tall').forEach(t=>{const sol=t.querySelector('.tsol');t.addEventListener('click',e=>{const b=e.target.closest('.tc button');if(!b)return;const c=b.closest('.tc');
+ const was=c.classList.contains('on');t.querySelectorAll('.tc').forEach(x=>x.classList.remove('on'));
+ if(was){H(sol,sol.dataset.empty||'');return}c.classList.add('on');H(sol,`<h3 class="bl">Solución ${c.dataset.n}</h3>`+c.querySelector('template').innerHTML)});
+ sol.dataset.empty=sol.innerHTML});
+
+/* ---------- presentación (motor del deck de la propuesta doctoral, con clases) ---------- */
+const slides=$$('.slide'),NS=slides.length;
+const SECN=["Contexto", "Babilonia: números y cálculo", "Babilonia: Plimpton 322", "Babilonia: astronomía", "Egipto: papiros, números y problemas", "Egipto: geometría", "Síntesis", "Taller y cierre"],KEY='hm-u1';
+const CLS=[];{let c=1;slides.forEach(s=>{if(s.dataset.cls)c=+s.dataset.cls;CLS.push(c)})}
+const NC=Math.max(...CLS),OPEN=[];slides.forEach((s,i)=>{if(s.dataset.cls)OPEN[+s.dataset.cls]=i});
+let TOTAL=110*60;try{const d=+localStorage.getItem(KEY+'-dur');if(d)TOTAL=d*60}catch(e){}
+$('#dur').value=String(TOTAL/60);
+const W=slides.map(s=>+s.dataset.w||1);let plan=[],cum=[];
+const fmin=m=>Math.round(m);
+function agendas(){for(let c=1;c<=NC;c++){const s=slides[OPEN[c]];if(!s)continue;const ag=s.querySelector('.agenda');if(!ag)continue;
+  const rows=[];slides.forEach((x,i)=>{if(CLS[i]!==c)return;const k=+x.dataset.sec,last=rows[rows.length-1];if(last&&last.k===k)last.b=cum[i]+plan[i];else rows.push({k,a:cum[i],b:cum[i]+plan[i]})});
+  ag.innerHTML=rows.map(r=>`<li><span class="am">${fmin(r.a)}–${fmin(r.b)} min</span><span>${SECN[r.k]}</span></li>`).join('')}}
+function drawTicks(){$$('#track i').forEach(x=>x.remove());const c=CLS[cur];slides.forEach((s,i)=>{if(i&&CLS[i]===c&&CLS[i-1]===c&&s.dataset.sec!==slides[i-1].dataset.sec){const t=document.createElement('i');t.style.left=(cum[i]/(TOTAL/60)*100)+'%';$('#track').appendChild(t)}})}
+function mkPlan(){const WS={};W.forEach((w,i)=>WS[CLS[i]]=(WS[CLS[i]]||0)+w);plan=W.map((w,i)=>w/WS[CLS[i]]*TOTAL/60);
+ const acc={};cum=plan.map((m,i)=>{const c=CLS[i],a=acc[c]||0;acc[c]=a+m;return a});agendas()}
+mkPlan();
+/* ruta automática: un botón por clase */
+if($('#road')){$('#road').innerHTML=Array.from({length:NC},(_,j)=>{const c=j+1,s=slides[OPEN[c]];return s?`<button data-go="${OPEN[c]}"><span class="n">${c}</span><span><span class="t">Clase ${c} · ${s.dataset.ct||''}</span><br><span class="d">${s.dataset.cd||''}</span></span></button>`:''}).join('');
+ $('#road').addEventListener('click',e=>{const b=e.target.closest('button');if(b)dispatchEvent(new CustomEvent('goto',{detail:+b.dataset.go}))})}
+$$('.clslide').forEach(s=>{const n=s.querySelector('.cof');if(n)n.textContent=`de ${NC}`});
+let cur=0,EL=Array(NC+1).fill(0),ec=1,running=false,armR=0,t0=Date.now(),wasRun=false;
+try{const sv=JSON.parse(localStorage.getItem(KEY+'-deck')||'{}');if(sv.cur>=0&&sv.cur<NS)cur=sv.cur;if(Array.isArray(sv.EL)&&sv.EL.length===NC+1)EL=sv.EL.map(x=>x>0&&x<5*3600?x:0);ec=CLS[cur];if(sv.run&&sv.t0&&sv.ec===ec){EL[ec]=(Date.now()-sv.t0)/1000;wasRun=true}if(EL[ec]>5*3600)EL[ec]=0}catch(e){}
+let elapsed=EL[ec];
+const frags=i=>[...slides[i].querySelectorAll('.f')];
+function setClockClass(c){if(c===ec)return;if(running){elapsed=(Date.now()-t0)/1000;running=false;$('#hud').classList.add('paused')}EL[ec]=elapsed;ec=c;elapsed=EL[c];setRun(false)}
+function show(i,all){cur=cl(i,0,NS-1);setClockClass(CLS[cur]);slides.forEach((s,k)=>s.classList.toggle('on',k===cur));frags(cur).forEach(f=>f.classList.toggle('shown',!!all));
+ $('#num').textContent=`${cur+1} / ${NS}`;$('#sec').innerHTML=`<span class="ck">Clase ${CLS[cur]}</span> <b>${cur+1}</b> · ${SECN[+slides[cur].dataset.sec]}`;
+ const TM=TOTAL/60;$('#win').style.left=Math.min(99,cum[cur]/TM*100)+'%';$('#win').style.width=Math.max(.6,plan[cur]/TM*100)+'%';drawTicks();notes();save()}
+function next(){const h=frags(cur).find(f=>!f.classList.contains('shown'));if(h){h.classList.add('shown');return}if(cur<NS-1)show(cur+1,false)}
+function prev(){const s=frags(cur).filter(f=>f.classList.contains('shown'));if(s.length){s[s.length-1].classList.remove('shown');return}if(cur>0)show(cur-1,true)}
+function save(){try{if(running)elapsed=(Date.now()-t0)/1000;EL[ec]=elapsed;localStorage.setItem(KEY+'-deck',JSON.stringify({cur,EL,ec,run:running,t0}))}catch(e){}}
+function setRun(v){if(v&&!running)t0=Date.now()-elapsed*1000;if(!v&&running)elapsed=(Date.now()-t0)/1000;running=v;save();$('#hud').classList.toggle('paused',!v);const ic=v?'<svg viewBox="0 0 14 14"><path d="M3 2h3v10H3zM8 2h3v10H8z"/></svg>':'<svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z"/></svg>';$('#pp').innerHTML=ic+(v?'Pausa':elapsed>0?'Reanudar':'Iniciar')}
+function reset(){if(Date.now()-armR<3000){elapsed=0;t0=Date.now();armR=0;setRun(false);$('#pace').textContent=`reloj clase ${ec} en cero`;save()}else{armR=Date.now();$('#pace').textContent='pulse otra vez para reiniciar'}}
+const mmss=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(s%60).padStart(2,'0')};
+function hud(){if(running)elapsed=(Date.now()-t0)/1000;const rem=TOTAL-elapsed,h=$('#hud');$('#el').textContent=mmss(elapsed);$('#rem').textContent=rem>=0?`${mmss(rem)} restan`:`+${mmss(-rem)} extra`;
+ $('#fill').style.width=Math.min(100,elapsed/TOTAL*100)+'%';h.classList.toggle('warn',rem<600&&rem>=300);h.classList.toggle('late',rem<300&&rem>=0);h.classList.toggle('over',rem<0);
+ if(Date.now()-armR>3000){const m=elapsed/60,a=cum[cur],b=cum[cur]+plan[cur];let p;if(!running&&elapsed===0)p='pulse Iniciar (S)';else if(m<a-.5)p=`adelantado ${mmss((a-m)*60)}`;else if(m>b+.5)p=`atrasado ${mmss((m-b)*60)}`;else p='a tiempo';if(!running&&elapsed>0)p='en pausa';$('#pace').textContent=p}}
+setInterval(()=>{hud()},250);setInterval(save,2000);
+function fit(){const vw=(window.visualViewport&&visualViewport.width)||document.documentElement.clientWidth||innerWidth,vh=(window.visualViewport&&visualViewport.height)||document.documentElement.clientHeight||innerHeight;const k=Math.min(vw/1280,vh/720);const st=$('#stage');
+ const tf=()=>{st.style.zoom='';st.style.transform='';st.style.left='';st.style.top='';st.style.setProperty('--k',k)};
+ if(window._ZOOM!==false&&window.CSS&&CSS.supports&&CSS.supports('zoom','2')){st.style.transform='none';st.style.zoom=k;st.style.left=((vw-1280*k)/2/k)+'px';st.style.top=((vh-720*k)/2/k)+'px';const r=st.getBoundingClientRect();if(Math.abs(r.width-1280*k)>2||Math.abs(r.left-(vw-1280*k)/2)>2){window._ZOOM=false;tf()}}else tf()}
+addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));if(window.visualViewport)visualViewport.addEventListener('resize',fit);fit();
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;const k=e.key;
+ if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(k)){e.preventDefault();next()}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+ else if(k==='s'||k==='S')setRun(!running);else if(k==='r'||k==='R')reset();else if(k==='f'||k==='F')fsT();else if(k==='n'||k==='N')$('#notes').classList.toggle('on');else if(k==='Home')show(0,false);else if(k==='End')show(NS-1,true);else if(k==='?')$('#help').classList.toggle('on');
+ else if(/^[1-9]$/.test(k)&&OPEN[+k]!=null&&e.altKey){e.preventDefault();show(OPEN[+k],false)}});
+document.addEventListener('pointerup',e=>{const t=e.target;if(t.matches&&t.matches('button')&&!t.closest('#hud,#foot'))setTimeout(()=>t.blur(),0)});
+function fsT(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+$('#pp').onclick=()=>setRun(!running);$('#rs').onclick=reset;$('#nx').onclick=next;$('#pv').onclick=prev;$('#fs').onclick=fsT;$('#hb').onclick=()=>$('#help').classList.toggle('on');
+$('#dur').onchange=()=>{TOTAL=+$('#dur').value*60;try{localStorage.setItem(KEY+'-dur',$('#dur').value)}catch(e){}mkPlan();show(cur,true);hud()};
+let tsx=null,tsy=0;document.addEventListener('touchstart',e=>{const t=e.target;if(t.closest('button,input,select,svg,table,.figbox,.ctl'))return tsx=null;tsx=e.touches[0].clientX;tsy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(tsx===null)return;const dx=e.changedTouches[0].clientX-tsx,dy=e.changedTouches[0].clientY-tsy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?next():prev()}tsx=null},{passive:true});
+function notes(){const s=slides[cur];$('#notes').innerHTML=`<b>Notas · clase ${CLS[cur]} · ${cur+1}</b> &nbsp;${s.dataset.es||''}`}
+$('#nb').onclick=()=>$('#notes').classList.toggle('on');addEventListener('goto',e=>{const d=e.detail;show(typeof d==='string'?slides.findIndex(s=>s.id===d):d,false)});
+show(cur,cur>0);setRun(wasRun);hud();document.addEventListener('visibilitychange',save);addEventListener('pagehide',save);
+
+/* ---------- pizarra: B = pizarra en blanco, D = escribir sobre la diapositiva ---------- */
+(()=>{
+const stage=document.getElementById('stage');
+const pz=document.createElement('div');pz.id='pz';
+pz.innerHTML=`<div id="pzt">Pizarra</div><canvas width="2560" height="1440"></canvas>
+<div id="pzbar">
+<button class="sw sel" data-c="#1f2a26" style="background:#1f2a26" title="Negro"></button>
+<button class="sw" data-c="#026937" style="background:#026937" title="Verde"></button>
+<button class="sw" data-c="#1f5fae" style="background:#1f5fae" title="Azul"></button>
+<button class="sw" data-c="#c0392b" style="background:#c0392b" title="Rojo"></button>
+<button class="sw" data-c="#d68a00" style="background:#d68a00" title="Ámbar"></button>
+<span class="sep"></span>
+<button data-w="2.5" title="Fino"><span class="w" style="width:4px;height:4px"></span></button>
+<button data-w="5" class="sel" title="Medio"><span class="w" style="width:7px;height:7px"></span></button>
+<button data-w="10" title="Grueso"><span class="w" style="width:11px;height:11px"></span></button>
+<span class="sep"></span>
+<button id="pzer" title="Borrador (E)">Borrador</button>
+<button id="pzun" title="Deshacer (Ctrl+Z)">↶</button>
+<button id="pzcl" title="Borrar todo">Limpiar</button>
+<span id="pzpages"><span class="sep"></span><button id="pzpv" title="Hoja anterior">‹</button><span id="pzpg">1/1</span><button id="pznx" title="Hoja siguiente o nueva">›</button></span>
+<span class="sep"></span>
+<button id="pzmode" title="B: pizarra en blanco · D: sobre la diapositiva">Sobre la diapositiva</button>
+<button id="pzx" title="Cerrar (Esc)">✕</button>
+</div>`;
+stage.appendChild(pz);
+const cv=pz.querySelector('canvas'),cx=cv.getContext('2d');cx.scale(2,2);
+const Q=s=>pz.querySelector(s);
+let mode=null,col='#1f2a26',wd=5,er=false,page=0,pages=[[]],ann={},cur_s=null,armC=0;
+const strokes=()=>mode==='board'?pages[page]:(ann[cur]=ann[cur]||[]);
+function draw(){cx.clearRect(0,0,1280,720);for(const s of strokes())stroke(s)}
+function stroke(s){if(!s.p.length)return;cx.save();cx.lineCap=cx.lineJoin='round';
+ if(s.er){cx.globalCompositeOperation='destination-out';cx.strokeStyle='#000'}else cx.strokeStyle=s.c;
+ const p=s.p;if(p.length===1){cx.fillStyle=s.er?'#000':s.c;cx.beginPath();cx.arc(p[0][0],p[0][1],s.w*p[0][2]/2,0,7);cx.fill();cx.restore();return}
+ for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],c=p[i+1];cx.lineWidth=s.w*(a[2]+b[2])/2;cx.beginPath();
+  if(i===1)cx.moveTo(a[0],a[1]);else cx.moveTo((p[i-2][0]+a[0])/2,(p[i-2][1]+a[1])/2);
+  cx.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2);if(!c)cx.lineTo(b[0],b[1]);cx.stroke()}
+ cx.restore()}
+function pt(e){const r=cv.getBoundingClientRect();const pr=e.pointerType==='pen'&&e.pressure>0?.4+e.pressure*1.2:1;
+ return[(e.clientX-r.left)*1280/r.width,(e.clientY-r.top)*720/r.height,pr]}
+cv.addEventListener('pointerdown',e=>{if(e.button>0&&e.pointerType==='mouse')return;e.preventDefault();cv.setPointerCapture(e.pointerId);
+ const eras=er||e.button===5||(e.buttons&32);cur_s={c:col,w:eras?wd*5:wd,er:eras,p:[pt(e)]};strokes().push(cur_s);draw()});
+cv.addEventListener('pointermove',e=>{if(!cur_s)return;e.preventDefault();const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const q of ev)cur_s.p.push(pt(q));draw()});
+const end=()=>{cur_s=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+pz.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{col=b.dataset.c;er=false;pz.querySelectorAll('[data-c],#pzer').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')});
+pz.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{wd=+b.dataset.w;pz.querySelectorAll('[data-w]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')});
+Q('#pzer').onclick=()=>{er=!er;Q('#pzer').classList.toggle('sel',er);pz.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('sel',!er&&x.dataset.c===col))};
+const undo=()=>{strokes().pop();draw()};Q('#pzun').onclick=undo;
+Q('#pzcl').onclick=()=>{const s=strokes();if(!s.length)return;if(Date.now()-armC<3000){s.length=0;armC=0;Q('#pzcl').textContent='Limpiar';draw()}else{armC=Date.now();Q('#pzcl').textContent='¿Seguro? pulse otra vez';setTimeout(()=>{Q('#pzcl').textContent='Limpiar'},3000)}};
+const pg=()=>{Q('#pzpg').textContent=(page+1)+'/'+pages.length;draw()};
+Q('#pzpv').onclick=()=>{if(page>0){page--;pg()}};
+Q('#pznx').onclick=()=>{page++;if(page===pages.length)pages.push([]);pg()};
+function open(m){mode=m;pz.className='on'+(m==='board'?' board':'');Q('#pzmode').textContent=m==='board'?'Sobre la diapositiva':'Pizarra en blanco';pg()}
+function close(){mode=null;pz.className=''}
+window.pizarra=m=>{mode===m?close():open(m)};
+Q('#pzmode').onclick=()=>open(mode==='board'?'over':'board');Q('#pzx').onclick=close;
+['pointerdown','touchstart','wheel','click'].forEach(t=>pz.addEventListener(t,e=>e.stopPropagation()));
+addEventListener('goto',()=>{if(mode==='over')setTimeout(draw,0)});
+let last=-1;setInterval(()=>{if(mode==='over'&&cur!==last){last=cur;draw()}},150);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')return;const k=e.key;
+ if(k==='b'||k==='B'){e.preventDefault();e.stopImmediatePropagation();window.pizarra('board');return}
+ if(k==='d'||k==='D'){e.preventDefault();e.stopImmediatePropagation();window.pizarra('over');return}
+ if(!mode)return;
+ if(k==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();return}
+ if((e.ctrlKey||e.metaKey)&&(k==='z'||k==='Z')){e.preventDefault();e.stopImmediatePropagation();undo();return}
+ if(k==='e'||k==='E'){e.stopImmediatePropagation();Q('#pzer').click();return}
+ if(k==='f'||k==='F')return;
+ if(mode==='board'){e.stopImmediatePropagation();if(k==='ArrowRight'||k==='PageDown')Q('#pznx').click();if(k==='ArrowLeft'||k==='PageUp')Q('#pzpv').click()}
+},true);
+})();
+document.getElementById('pzb').onclick=()=>window.pizarra('board');
+}
+</script>
+</body>
+</html>
