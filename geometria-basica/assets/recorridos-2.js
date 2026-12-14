@@ -103,10 +103,8 @@
       var i, j, gr;
       if (tipo === 'papel') {
         g.fillStyle = '#fbf6ea'; g.fillRect(0, 0, W, H);
-        g.strokeStyle = 'rgba(60,110,190,.13)'; g.lineWidth = 1;
-        for (i = 24; i < H; i += 24) { g.beginPath(); g.moveTo(0, i + .5); g.lineTo(W, i + .5); g.stroke(); }
-        for (i = 24; i < W; i += 24) { g.beginPath(); g.moveTo(i + .5, 0); g.lineTo(i + .5, H); g.stroke(); }
-        g.strokeStyle = 'rgba(220,80,80,.35)'; g.beginPath(); g.moveTo(54.5, 0); g.lineTo(54.5, H); g.stroke();
+        var luzp = g.createRadialGradient(W * .35, H * .3, 20, W * .5, H * .5, Math.max(W, H) * .8); luzp.addColorStop(0, '#fffdf6'); luzp.addColorStop(1, '#f3e8d0'); g.fillStyle = luzp; g.fillRect(0, 0, W, H);
+        for (i = 0; i < 900; i++) { g.fillStyle = 'rgba(140,110,60,' + (rnd(i) * .07) + ')'; g.fillRect(rnd(i + 3) * W, rnd(i + 7) * H, 1 + rnd(i + 11) * 2, 1); }
       } else if (tipo === 'mapa') {
         g.fillStyle = '#ece5d3'; g.fillRect(0, 0, W, H);
         for (i = 0; i < 150; i++) {

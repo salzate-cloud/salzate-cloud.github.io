@@ -238,7 +238,6 @@ details.pv-idea summary{cursor:pointer;font:700 14px var(--sans);color:#8a5600}
 .applet .ahead{background:linear-gradient(90deg,#fbf3df,#fffdf7);color:#5c4210;border-bottom:1px solid #eadfc4}
 .applet .ahead .tag{background:#8a5600}
 .applet svg:not(.s3d):not(.katex svg){background:
-  linear-gradient(#f1e8d2 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#f1e8d2 1px,transparent 1px) 0 0/24px 24px,
   radial-gradient(ellipse at 38% 28%,#fffefa 0%,#fdf8ec 60%,#f7efdc 100%)}
 .applet svg:not(.katex svg) path[fill-opacity="0.08"],.applet svg:not(.katex svg) path[fill-opacity="0.1"],.applet svg:not(.katex svg) path[fill-opacity="0.12"]{fill-opacity:.16;filter:drop-shadow(2px 3px 3px rgba(43,32,16,.20))}
 .applet svg:not(.katex svg) circle[r="6.5"]{stroke-width:2.6;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));transition:r .15s}
@@ -314,3 +313,24 @@ details.pv-idea summary{cursor:pointer;font:700 14px var(--sans);color:#8a5600}
 .rc2-texto{min-height:150px}
 
 .applet .katex svg{background:none!important;border:0!important;box-shadow:none!important;filter:none!important;border-radius:0!important}
+
+/* Modo Explorar: lo interactivo primero */
+.applet[hidden]{display:none!important}
+.ex-bloque{margin:1.1em 0 1.3em}
+.ex-tit{display:flex;align-items:center;gap:.45em;font:700 12.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#7a5a1a;margin:0 0 .55em}
+.ex-tit::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#e6d6b0,transparent)}
+.ex-tit span{font-size:15px;letter-spacing:0}
+.ex-esencial{background:linear-gradient(180deg,#fffaf0,#fffdf8);border:1px solid #efe1c2;border-radius:14px;padding:12px 14px 6px}
+.ex-ficha{margin:0 0 .8em}
+.ex-ficha>.caja{margin:.2em 0 .35em}
+.ex-ficha>details.prueba{margin:.2em 0 .4em}
+button.ex-vdemo{font:600 13px var(--sans);color:var(--verdeO);background:#fff;border:1.5px solid #cfe0d5;border-radius:999px;padding:5px 14px;cursor:pointer;margin:.1em 0 .5em}
+button.ex-vdemo:hover,button.ex-vdemo.abierto{background:#f0f7f2;border-color:var(--verde)}
+details.ex-teoria{margin:1.4em 0 1.6em;border:1.5px dashed #d9c9a3;border-radius:14px;background:#fffdf7;padding:0 16px}
+details.ex-teoria>summary{cursor:pointer;list-style:none;padding:13px 2px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+details.ex-teoria>summary::-webkit-details-marker{display:none}
+details.ex-teoria>summary .ex-tt{font:700 15px var(--sans);color:#5a4520}
+details.ex-teoria>summary small{font:400 12.5px var(--sans);color:var(--gris)}
+details.ex-teoria>summary::after{content:"▾";margin-left:auto;color:#a08a5a}
+details.ex-teoria[open]>summary::after{content:"▴"}
+details.ex-teoria[open]{padding-bottom:12px;background:#fff}
