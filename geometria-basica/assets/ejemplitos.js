@@ -64,7 +64,7 @@
   ];
   M['el-teorema-del-angulo-exterior'] = [
     function () { var a = ent(30, 80), b = ent(30, 80); if (a + b > 160) b = 160 - a; var T = triAng(b, 180 - a - b, 150), F = triFig(T[0], T[1], T[2]); var D = [T[2][0] + 70, 0]; F.seg(T[2], D); F.vert('D', D, [D[0] - 10, -10]); F.ang(T[0], T[1], T[2], a + '°'); F.ang(T[1], T[2], T[0], b + '°'); F.ang(T[2], D, T[0], v('x'), { inc: true, r: 26 });
-      return { t: 'En el ' + TRI + 'ABC se prolonga ' + v('BC') + ' hasta ' + v('D') + '. Si m(' + ANG + 'A) = ' + a + '° y m(' + ANG + 'B) = ' + b + '°, ¿cuánto mide el ángulo exterior ' + v('x') + ' = ' + ANG + 'ACD?', fig: F, r: a + b, u: '°', pista: 'El ángulo exterior es igual a la suma de los dos interiores no adyacentes.', pasos: ['El ángulo exterior en C mide lo que suman los ángulos interiores en A y en B.', v('x') + ' = ' + a + '° + ' + b + '° = ' + (a + b) + '°.'] }; }
+      return { errores: [[180 - a - b, 'Ese es el ángulo interior en C. El exterior es su suplemento… o, más rápido, la suma de los dos interiores lejanos.']], t: 'En el ' + TRI + 'ABC se prolonga ' + v('BC') + ' hasta ' + v('D') + '. Si m(' + ANG + 'A) = ' + a + '° y m(' + ANG + 'B) = ' + b + '°, ¿cuánto mide el ángulo exterior ' + v('x') + ' = ' + ANG + 'ACD?', fig: F, r: a + b, u: '°', pista: 'El ángulo exterior es igual a la suma de los dos interiores no adyacentes.', pasos: ['El ángulo exterior en C mide lo que suman los ángulos interiores en A y en B.', v('x') + ' = ' + a + '° + ' + b + '° = ' + (a + b) + '°.'] }; }
   ];
   M['rectas-paralelas'] = [
     function () { var x = ent(35, 145), tipo = elige(['alterno interno', 'correspondiente', 'conjugado interno']); var r = tipo === 'conjugado interno' ? 180 - x : x;
@@ -82,11 +82,11 @@
     function () { var a = ent(25, 90), b = ent(25, 150 - a); var T = triAng(b, 180 - a - b, 150), F = triFig(T[0], T[1], T[2]); F.ang(T[0], T[1], T[2], a + '°'); F.ang(T[1], T[2], T[0], b + '°'); F.ang(T[2], T[0], T[1], v('x'), { inc: true });
       return { t: 'En el ' + TRI + 'ABC, m(' + ANG + 'A) = ' + a + '° y m(' + ANG + 'B) = ' + b + '°. ¿Cuánto mide ' + ANG + 'C?', fig: F, r: 180 - a - b, u: '°', pista: 'Los tres ángulos de un triángulo suman 180°.', pasos: ['m(' + ANG + 'A) + m(' + ANG + 'B) + m(' + ANG + 'C) = 180°.', 'm(' + ANG + 'C) = 180° − ' + a + '° − ' + b + '° = ' + (180 - a - b) + '°.'] }; },
     function () { var a = 2 * ent(10, 60); var r = (180 - a) / 2; var T = triAng(r, r, 150), F = triFig(T[0], T[1], T[2]); F.marca(T[0], T[1]); F.marca(T[0], T[2]); F.ang(T[0], T[1], T[2], a + '°'); F.ang(T[1], T[2], T[0], v('x'), { inc: true });
-      return { t: 'El ' + TRI + 'ABC es isósceles con ' + v('AB') + ' = ' + v('AC') + ' y m(' + ANG + 'A) = ' + a + '°. ¿Cuánto mide cada ángulo de la base?', fig: F, r: r, u: '°', pista: 'Los ángulos de la base de un isósceles son iguales, y los tres suman 180°.', pasos: ['' + ANG + 'B ≅ ' + ANG + 'C por ser isósceles.', '2·' + v('x') + ' + ' + a + '° = 180°.', v('x') + ' = ' + r + '°.'] }; }
+      return { errores: [[180 - a, 'Eso es lo que suman los DOS ángulos de la base. Cada uno es la mitad.'], [a, 'Los ángulos iguales son los de la base, no el del vértice.']], t: 'El ' + TRI + 'ABC es isósceles con ' + v('AB') + ' = ' + v('AC') + ' y m(' + ANG + 'A) = ' + a + '°. ¿Cuánto mide cada ángulo de la base?', fig: F, r: r, u: '°', pista: 'Los ángulos de la base de un isósceles son iguales, y los tres suman 180°.', pasos: ['' + ANG + 'B ≅ ' + ANG + 'C por ser isósceles.', '2·' + v('x') + ' + ' + a + '° = 180°.', v('x') + ' = ' + r + '°.'] }; }
   ];
   M['desigualdades-en-el-triangulo'] = [
     function () { var a = ent(3, 12), b = ent(3, 12); var T = triAng(50, 60, 150), F = triFig(T[0], T[1], T[2]); F.lado(a + ' cm', T[0], T[1], T[2]); F.lado(b + ' cm', T[0], T[2], T[1]); F.lado('?', T[1], T[2], T[0], { inc: true });
-      return { t: 'Dos lados de un triángulo miden ' + a + ' cm y ' + b + ' cm, y el tercero mide un número entero de centímetros. ¿Cuál es el mayor valor posible del tercer lado?', fig: F, r: a + b - 1, u: 'cm', pista: 'Desigualdad triangular: cada lado es menor que la suma de los otros dos.', pasos: ['El tercer lado ' + v('c') + ' cumple ' + v('c') + ' < ' + a + ' + ' + b + ' = ' + (a + b) + '.', 'El mayor entero menor que ' + (a + b) + ' es ' + (a + b - 1) + '.'] }; }
+      return { errores: [[a + b, 'Con ' + (a + b) + ' el triángulo se aplasta en un segmento: la desigualdad es estricta.']], t: 'Dos lados de un triángulo miden ' + a + ' cm y ' + b + ' cm, y el tercero mide un número entero de centímetros. ¿Cuál es el mayor valor posible del tercer lado?', fig: F, r: a + b - 1, u: 'cm', pista: 'Desigualdad triangular: cada lado es menor que la suma de los otros dos.', pasos: ['El tercer lado ' + v('c') + ' cumple ' + v('c') + ' < ' + a + ' + ' + b + ' = ' + (a + b) + '.', 'El mayor entero menor que ' + (a + b) + ' es ' + (a + b - 1) + '.'] }; }
   ];
   M['distancia-de-un-punto-a-una-recta'] = [
     function () { var d = ent(3, 9), k = ent(1, 3); var F = new Fig(), P = [100, -d * 12], H = [100, 0], Q = [100 + k * 40, 0]; F.seg([0, 0], [240, 0]); F.seg(P, H, { col: '#006633', w: 2.5 }); F.seg(P, Q, { dash: '5 4' }); F.recto(H, Q, P); F.pt(P); F.pt(H); F.pt(Q); F.lbl(v('P'), [P[0] - 14, P[1]]); F.lbl(v('H'), [H[0] - 12, 14]); F.lbl(v('Q'), [Q[0] + 2, 14]); F.lado(d + ' cm', P, H, Q);
@@ -147,7 +147,7 @@
   ];
   M['rectangulos-triangulos-y-paralelogramos'] = [
     function () { var b = ent(4, 16), h = ent(3, 12); var T = [[60 + ent(-40, 60), -h * 10], [0, 0], [b * 12, 0]], F = triFig(T[0], T[1], T[2]), H = [T[0][0], 0]; F.seg(T[0], H, { dash: '5 4', col: '#c47800' }); if (H[0] < 0 || H[0] > b * 12) F.seg([Math.min(0, H[0]), 0], [Math.max(b * 12, H[0]), 0], { dash: '3 3' }); F.recto(H, T[2], T[0]); F.lado('b = ' + b, T[1], T[2], T[0]); F.lbl('h = ' + h, [H[0] + 22, -h * 5], { dato: true });
-      return { t: 'Un triángulo tiene base ' + b + ' y altura ' + h + '. ¿Cuál es su área?', fig: F, r: b * h / 2, u: '', pista: 'Área del triángulo = base · altura / 2.', pasos: ['A = (1/2)·' + b + '·' + h + '.', 'A = ' + f(b * h / 2) + '.'] }; },
+      return { errores: [[b * h, 'Eso es base por altura: el área del paralelogramo. El triángulo es la mitad.']], t: 'Un triángulo tiene base ' + b + ' y altura ' + h + '. ¿Cuál es su área?', fig: F, r: b * h / 2, u: '', pista: 'Área del triángulo = base · altura / 2.', pasos: ['A = (1/2)·' + b + '·' + h + '.', 'A = ' + f(b * h / 2) + '.'] }; },
     function () { var b = ent(5, 15), h = ent(3, 10), k = ent(2, 5); var Q = paralelogramo(90 - k * 6, b * 11, h * 11 / Math.sin((90 - k * 6) * Math.PI / 180)), F = new Fig(), c = centro(Q); F.poly(Q); var H = [Q[3][0], 0]; F.seg(Q[3], H, { dash: '5 4', col: '#c47800' }); F.recto(H, Q[1], Q[3]); F.lado('b = ' + b, Q[0], Q[1], c); F.lbl('h = ' + h, [H[0] + 24, Q[3][1] / 2], { dato: true });
       return { t: 'Un paralelogramo tiene base ' + b + ' y altura ' + h + '. ¿Cuál es su área?', fig: F, r: b * h, u: '', pista: 'Área del paralelogramo = base · altura (no base · lado oblicuo).', pasos: ['A = ' + b + ' · ' + h + ' = ' + b * h + '.'] }; },
     function () { var a = ent(4, 10), b = ent(a + 2, 18), h = ent(3, 9); var s = 10, F = new Fig(), A = [0, 0], B = [b * s, 0], D = [ent(5, (b - a) * s - 5), -h * s], C = [D[0] + a * s, -h * s]; F.poly([A, B, C, D]); F.seg(D, [D[0], 0], { dash: '5 4', col: '#c47800' }); F.lado(b + '', A, B, [0, -40]); F.lado(a + '', D, C, [0, 40]); F.lbl('h = ' + h, [D[0] + 24, -h * s / 2], { dato: true });
@@ -187,7 +187,7 @@
   M['semejanza-de-triangulos'] = [
     function () { var k = elige([2, 3, 1.5, 2.5]), a = ent(3, 9), b = ent(3, 9); var T = triAng(55, 50, 110), F = triFig(T[0], T[1], T[2]), T2 = T.map(function (q) { return [q[0] * k * .6 + 160, q[1] * k * .6]; }), c = centro(T2); F.poly(T2); F.vert(v('D'), T2[0], c); F.vert(v('E'), T2[1], c); F.vert(v('F'), T2[2], c); F.lado(a + '', T[1], T[2], T[0]); F.lado(b + '', T[0], T[1], T[2]); F.lado(f(a * k), T2[1], T2[2], T2[0]); F.lado(v('x'), T2[0], T2[1], T2[2], { inc: true });
       return { t: TRI + 'ABC ∼ ' + TRI + 'DEF, con ' + v('BC') + ' = ' + a + ', ' + v('AB') + ' = ' + b + ' y ' + v('EF') + ' = ' + f(a * k) + '. ¿Cuánto mide ' + v('DE') + '?', fig: F, r: b * k, u: '', pista: 'En triángulos semejantes los lados correspondientes son proporcionales.', pasos: ['Razón de semejanza: ' + v('EF') + '/' + v('BC') + ' = ' + f(a * k) + '/' + a + ' = ' + f(k) + '.', v('DE') + ' = ' + f(k) + '·' + v('AB') + ' = ' + f(b * k) + '.'] }; },
-    function () { var k = ent(2, 4), A1 = ent(3, 15); return { t: 'Dos triángulos semejantes tienen razón de semejanza ' + k + '. Si el área del pequeño es ' + A1 + ' cm², ¿cuál es el área del grande?', fig: null, r: A1 * k * k, u: 'cm²', pista: 'Las áreas de figuras semejantes están en la razón del cuadrado de la razón de semejanza.', pasos: ['Razón de áreas = ' + k + '² = ' + k * k + '.', 'Área grande = ' + A1 + '·' + k * k + ' = ' + A1 * k * k + ' cm².'] }; }
+    function () { var k = ent(2, 4), A1 = ent(3, 15); return { errores: [[A1 * k, 'Las longitudes se multiplican por ' + k + ', pero las áreas por ' + k + '²: piense en un cuadrado que duplica su lado.']], t: 'Dos triángulos semejantes tienen razón de semejanza ' + k + '. Si el área del pequeño es ' + A1 + ' cm², ¿cuál es el área del grande?', fig: null, r: A1 * k * k, u: 'cm²', pista: 'Las áreas de figuras semejantes están en la razón del cuadrado de la razón de semejanza.', pasos: ['Razón de áreas = ' + k + '² = ' + k * k + '.', 'Área grande = ' + A1 + '·' + k * k + ' = ' + A1 * k * k + ' cm².'] }; }
   ];
   M['el-teorema-de-la-bisectriz'] = [
     function () { var c = ent(4, 12), b = ent(4, 12); while (b === c) b = ent(4, 12); var a = ent(Math.abs(b - c) + 1, b + c - 1); var T = triAng(60, 50, 180), F = triFig(T[0], T[1], T[2]), D = [180 * c / (b + c), 0]; F.seg(T[0], D, { col: '#006e78' }); F.pt(D); F.lbl(v('D'), [D[0], 14]); F.lado(c + '', T[0], T[1], T[2]); F.lado(b + '', T[0], T[2], T[1]); F.ang(T[0], T[1], D, '', { r: 22 }); F.ang(T[0], D, T[2], '', { r: 26 });
@@ -231,7 +231,7 @@
   M['angulos-en-la-circunferencia'] = [
     function () { var c = 2 * ent(20, 80); var F = new Fig(), O = [0, 0], R = 75, a0 = -Math.PI / 2 - c / 2 * Math.PI / 180, a1 = -Math.PI / 2 + c / 2 * Math.PI / 180, A = [R * Math.cos(a0), R * Math.sin(a0)], B = [R * Math.cos(a1), R * Math.sin(a1)], P = [R * Math.cos(Math.PI / 2 + .5), R * Math.sin(Math.PI / 2 + .5)];
       F.circ(O, R); F.seg(O, A, { col: '#006e78' }); F.seg(O, B, { col: '#006e78' }); F.seg(P, A); F.seg(P, B); F.ang(O, A, B, c + '°', { r: 18 }); F.ang(P, A, B, v('x'), { inc: true, r: 26 }); [A, B, P].forEach(function (q) { F.pt(q); }); F.pt(O); F.lbl(v('A'), [A[0] - 12, A[1] - 8]); F.lbl(v('B'), [B[0] + 12, B[1] - 8]); F.lbl(v('P'), [P[0] - 8, P[1] + 14]);
-      return { t: 'El ángulo central ' + ANG + 'AOB mide ' + c + '°. ¿Cuánto mide el ángulo inscrito ' + ANG + 'APB que abarca el mismo arco?', fig: F, r: c / 2, u: '°', pista: 'Un ángulo inscrito mide la mitad del central que abarca el mismo arco.', pasos: ['m(' + ANG + 'APB) = m(' + ANG + 'AOB)/2.', '= ' + c / 2 + '°.'] }; }
+      return { errores: [[c, 'Ese es el central. El inscrito, con el vértice en la circunferencia, mide la mitad.'], [2 * c, 'Al revés: el inscrito es la mitad del central, no el doble.']], t: 'El ángulo central ' + ANG + 'AOB mide ' + c + '°. ¿Cuánto mide el ángulo inscrito ' + ANG + 'APB que abarca el mismo arco?', fig: F, r: c / 2, u: '°', pista: 'Un ángulo inscrito mide la mitad del central que abarca el mismo arco.', pasos: ['m(' + ANG + 'APB) = m(' + ANG + 'AOB)/2.', '= ' + c / 2 + '°.'] }; }
   ];
   M['cuadrilateros-ciclicos'] = [
     function () { var x = ent(50, 130); var F = new Fig(), R = 75, ang = [200, 290, 350, 110].map(function (g) { return g * Math.PI / 180; }), P = ang.map(function (t) { return [R * Math.cos(t), R * Math.sin(t)]; }); F.circ([0, 0], R, { fill: 'rgba(0,110,120,.04)' }); F.poly(P); ['A', 'B', 'C', 'D'].forEach(function (n, i) { F.vert(v(n), P[i], [0, 0]); }); F.ang(P[0], P[1], P[3], x + '°', { r: 22 }); F.ang(P[2], P[3], P[1], v('y'), { inc: true, r: 22 });
@@ -260,8 +260,8 @@
     var cuerpo = h('div', 'ej-cuerpo');
     var enun = h('div', 'ej-enun'), fig = h('div', 'ej-fig'), resp = h('div', 'ej-resp');
     resp.innerHTML = '<input type="text" inputmode="decimal" placeholder="Su respuesta"><em></em><button type="button" class="ej-btn">Comprobar</button><button type="button" class="ej-sec ej-pista">Pista</button><button type="button" class="ej-sec ej-sol">Ver la solución</button><button type="button" class="ej-sec ej-otro">Otro ↻</button>';
-    var fb = h('div', 'ej-fb'), pasos = h('ol', 'ej-pasos');
-    var izq = h('div', 'ej-izq'); izq.appendChild(enun); izq.appendChild(resp); izq.appendChild(fb); izq.appendChild(pasos);
+    var fb = h('div', 'ej-fb'), pasos = h('ol', 'ej-pasos'), opc = h('div', 'ej-opc');
+    var izq = h('div', 'ej-izq'); izq.appendChild(enun); izq.appendChild(opc); izq.appendChild(resp); izq.appendChild(fb); izq.appendChild(pasos);
     cuerpo.appendChild(izq); cuerpo.appendChild(fig);
     cont.appendChild(cab); cont.appendChild(cuerpo);
     var inp = resp.querySelector('input'), uni = resp.querySelector('em');
@@ -273,6 +273,20 @@
       fig.hidden = !actual.fig;
       uni.textContent = actual.u || '';
       inp.value = ''; inp.className = ''; fb.innerHTML = ''; fb.className = 'ej-fb'; pasos.innerHTML = '';
+      opc.innerHTML = '';
+      var conOp = !!actual.op;
+      inp.hidden = conOp; uni.hidden = conOp; resp.querySelector('.ej-btn').hidden = conOp;
+      if (conOp) actual.op.forEach(function (t, i) {
+        var b = h('button', 'ej-op', t); b.type = 'button';
+        b.addEventListener('click', function () {
+          if (opc.dataset.fin) return;
+          intentos++;
+          if (i === actual.r) { b.classList.add('ok'); opc.dataset.fin = '1'; acierto(); }
+          else { b.classList.add('mal'); fallo(actual.opx && actual.opx[i]); }
+        });
+        opc.appendChild(b);
+      });
+      delete opc.dataset.fin;
       marcador();
     }
     function marcador() { cab.querySelector('.ej-racha').textContent = (racha >= 3 || mejor >= 3 ? '★ dominado · ' : '') + 'racha ' + racha; cont.classList.toggle('dominado', racha >= 3 || mejor >= 3); }
@@ -281,12 +295,20 @@
       if (!isFinite(x)) { fb.textContent = 'Escriba un número.'; fb.className = 'ej-fb mal'; return; }
       var tol = actual.tol != null ? actual.tol : Math.max(0.011, Math.abs(actual.r) * 0.001);
       intentos++;
-      if (Math.abs(x - actual.r) <= tol) {
-        racha = intentos === 1 ? racha + 1 : racha; if (racha > mejor) { mejor = racha; try { localStorage.setItem('ej-' + clave, mejor); } catch (e) {} }
-        inp.className = 'ok'; fb.innerHTML = intentos === 1 ? '¡Correcto! ' + (racha >= 3 ? '¡Tres seguidos: dominado!' : 'Pida otro para seguir la racha.') : 'Correcto. (La racha cuenta solo los aciertos al primer intento.)'; fb.className = 'ej-fb ok';
-      } else {
-        racha = 0; inp.className = 'mal'; fb.innerHTML = intentos === 1 ? 'No es eso. Pida una pista o inténtelo otra vez.' : 'Todavía no. Puede ver la solución paso a paso.'; fb.className = 'ej-fb mal';
-      }
+      if (Math.abs(x - actual.r) <= tol) { inp.className = 'ok'; acierto(); return; }
+      inp.className = 'mal';
+      var tipico = (actual.errores || []).filter(function (e) { return Math.abs(x - e[0]) <= tol; })[0];
+      fallo(tipico && tipico[1]);
+    }
+    function acierto() {
+      racha = intentos === 1 ? racha + 1 : racha; if (racha > mejor) { mejor = racha; try { localStorage.setItem('ej-' + clave, mejor); } catch (e) {} }
+      fb.innerHTML = intentos === 1 ? '¡Correcto! ' + (racha >= 3 ? '¡Tres seguidos: dominado!' : 'Pida otro para seguir la racha.') : 'Correcto. (La racha cuenta solo los aciertos al primer intento.)'; fb.className = 'ej-fb ok';
+      marcador();
+    }
+    function fallo(msg) {
+      racha = 0;
+      fb.innerHTML = msg ? '🔎 ' + msg : (intentos === 1 ? 'No es eso. Pida una pista o inténtelo otra vez.' : 'Todavía no. Puede ver la solución paso a paso.');
+      fb.className = 'ej-fb mal';
       marcador();
     }
     resp.querySelector('.ej-btn').addEventListener('click', comprobar);
@@ -309,5 +331,6 @@
     });
   }
   window.EJEMPLITOS = M;
+  window.EJ = { Fig: Fig, ent: ent, elige: elige, f: f, fr: fr, v: v, ANG: ANG, TRI: TRI, triAng: triAng, centro: centro, triFig: triFig, regular: regular, paralelogramo: paralelogramo, TERNAS: TERNAS, mcd: mcd };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();

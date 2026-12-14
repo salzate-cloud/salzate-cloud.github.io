@@ -252,3 +252,9 @@ details.pv-idea summary{cursor:pointer;font:700 14px var(--sans);color:#8a5600}
 .applet .afoot .lect>span{display:inline-block;background:#fff;border:1px solid #eadfc4;border-radius:999px;padding:2px 10px;font-family:var(--sans);font-size:13px;box-shadow:0 1px 2px rgba(60,40,0,.06)}
 .applet .afoot .instr{font-size:.9em;color:#6b5a3a}
 .applet .afoot .instr::before{content:"✋ ";}
+.ej-opc{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.ej-opc:empty{display:none}
+.ej-op{text-align:left;font:14px var(--sans);color:#24302a;background:#fff;border:1.5px solid #cfe0d5;border-radius:8px;padding:7px 12px;cursor:pointer}
+.ej-op:hover{border-color:var(--verde);background:#f5faf6}
+.ej-op.ok{border-color:#2e9a5a;background:#effaf3;font-weight:600}
+.ej-op.mal{border-color:#e0a0a0;background:#fdf1f1;color:#8b1a1a}
