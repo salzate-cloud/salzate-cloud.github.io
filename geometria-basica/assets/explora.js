@@ -286,7 +286,7 @@
       L.linea(A[0], A[1], 0, 0, COL.teal, 2); L.linea(B[0], B[1], 0, 0, COL.teal, 2);
       [[A, 'A'], [B, 'B'], [P, 'P'], [O, 'O']].forEach(function (q) { L.punto(q[0][0], q[0][1], q[1] === 'P' ? COL.rojo : COL.tinta, q[1] === 'P' ? 7 : 4); L.texto(q[1], q[0][0] * 1.12 - .04, q[0][1] * 1.12 - .04); });
       var cen = ang(A, O, B), ins = ang(A, P, B);
-      lec.innerHTML = 'Central ∠AOB = <b style="color:' + COL.teal + '">' + Math.round(cen) + '°</b> · inscrito ∠APB = <b style="color:' + COL.ambar + '">' + Math.round(ins) + '°</b>';
+      lec.innerHTML = 'Central ∡AOB = <b style="color:' + COL.teal + '">' + Math.round(cen) + '°</b> · inscrito ∡APB = <b style="color:' + COL.ambar + '">' + Math.round(ins) + '°</b>';
     }
     L.arrastre(function () { return [pt(tP)]; }, function (i, x, y) { tP = Math.atan2(y, x); dib(); });
     L.redibuja = dib; dib();
