@@ -1488,3 +1488,11 @@ html[lang="en"] .cursos-v2 .nl-desc{display:none}
 
 /* auditoría 2026-11: las celdas de las rejillas pueden encogerse (fórmulas largas no empujan la página en el celular) */
 .def-row > *, .tl-item > *, .talk > *, .home-links .row > *{ min-width:0; }
+
+/* Cursos agrupados por semestre */
+.semestre-titulo{display:flex;align-items:center;gap:12px;margin:10px 0 0;font-family:var(--ui);font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.semestre-titulo::after{content:"";flex:1;height:1px;background:var(--rule)}
+.semestre-titulo:first-child{margin-top:0}
+.semestre-titulo[data-i18n="courses.sem.next"]{color:var(--accent-ink)}
+.semestre-titulo[data-i18n="courses.sem.next"]::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.semestre-titulo[hidden]{display:none!important}

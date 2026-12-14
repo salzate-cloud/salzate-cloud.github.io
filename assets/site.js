@@ -300,6 +300,11 @@
     "courses.notes.calcvec.interactivo": "Interactive book",
     "courses.material.date.20261125": "Nov 25, 2026",
     "courses.histmat": "History of Mathematics",
+    "courses.sem.next": "Next semester · 2027-1",
+    "courses.sem.current": "Current semester · 2026-2",
+    "courses.status.next": "Upcoming",
+    "courses.next1": "Semester 2027-1",
+    "courses.index.next": "Next: 2027-1",
     "courses.material.date.20261213": "Dec 13, 2026",
     "courses.notes.hm.u1": "Unit 1 · Egypt and Babylon",
     "courses.notes.hm.u2": "Unit 2 · Classical Greece",
@@ -1037,7 +1042,7 @@
     if(!tabs.length||!cards.length) return;
     var status=document.querySelector("[data-course-search-status]");
     var indexLinks=document.querySelectorAll(".course-index a[href^='#course-']");
-    var activeId="course-iue";
+    var activeId="course-udea";
     if(location.hash){
       var hashId=location.hash.slice(1);
       if(cards.some(function(card){return card.id===hashId;})) activeId=hashId;
@@ -1278,6 +1283,11 @@
       var q=input.value.trim();
       Array.prototype.forEach.call(document.querySelectorAll(".cursos-anteriores"),function(d){
         var hay=d.querySelector(".course-row:not([hidden])"); d.open=!!q&&!!hay; d.hidden=!!q&&!hay;});
+      /* títulos de semestre: se ocultan si ninguno de sus cursos coincide */
+      Array.prototype.forEach.call(document.querySelectorAll(".semestre-titulo"),function(h){
+        var n=h.nextElementSibling, hay=false;
+        while(n&&!n.classList.contains("semestre-titulo")){if(n.classList.contains("course-row")&&!n.hidden){hay=true;break;}n=n.nextElementSibling;}
+        h.hidden=!!q&&!hay;});
     });
     /* 3. la nota de los PDF pasa a un ícono de ayuda junto al buscador */
     var nota=document.querySelector(".course-download-note"), lab=document.querySelector(".course-search label");
