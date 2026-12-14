@@ -1,0 +1,92 @@
+/* Geometría Básica — estilos de los elementos que llegan del libro con tex2web.py
+   (se cargan después de libro.css; usan sus variables). */
+
+/* Fórmulas en bloque */
+.mdisp{margin:.7em 0;overflow-x:auto;overflow-y:hidden;text-align:center}
+.mdisp .katex-display{margin:0}
+
+/* Figura al lado del texto (conFigura, tramo) */
+.config{display:flex;gap:22px;align-items:flex-start;margin:.9em 0}
+.config>figure.fig{flex:0 0 34%;margin:.2em 0 0}
+.config.ancha>figure.fig{flex-basis:45%}
+.config>.ctexto{flex:1;min-width:0}
+.config>.ctexto>p:first-child{margin-top:0}
+.config.tramo{padding:12px 0 10px;border-bottom:1px solid var(--verdeM)}
+.config.tramo:last-of-type{border-bottom:0}
+.ttit strong{color:var(--verde);font-family:var(--sans);font-size:.93em}
+@media (max-width:700px){
+  .config{flex-direction:column;gap:6px}
+  .config>figure.fig{flex-basis:auto;width:100%;margin:0 auto}
+}
+figure.fig img{display:block;margin:0 auto}
+
+/* Un problema para empezar */
+.problema{margin:22px 0 26px;border:1.5px solid var(--verdeO);border-radius:10px;background:#fff;overflow:hidden}
+.problema .pbtit{background:var(--verdeO);color:#fff;font-family:var(--sans);font-weight:700;font-size:15px;padding:8px 16px}
+.problema .pbnom{font-weight:600;opacity:.92}
+.problema .pbcuerpo{display:flex;gap:20px;padding:12px 18px 10px;align-items:flex-start}
+.problema .pbtexto{flex:1;min-width:0}
+.problema figure.fig{flex:0 0 36%;margin:.3em 0}
+@media (max-width:700px){.problema .pbcuerpo{flex-direction:column}.problema figure.fig{width:100%}}
+p.haciaproblema{padding-left:1.4em;position:relative;color:var(--verdeO)}
+p.haciaproblema::before{content:"▸";position:absolute;left:0;color:var(--verde);font-weight:700}
+
+/* Idea de la prueba */
+.idea{margin:.6em 0;padding:6px 12px;background:var(--ambarC);border-left:3px solid var(--ambar);font-size:.95em}
+.idea .itit{font-family:var(--sans);font-weight:700;color:#8a5600;font-size:.92em}
+
+/* Listas con etiqueta propia: (i), (a), A1., T2. … */
+ol.et{list-style:none;padding-left:2.4em}
+ol.et>li{position:relative;margin:.25em 0}
+ol.et>li>.etq{display:inline-block;margin-left:-2.4em;width:2.1em;padding-right:.3em;text-align:right;font-weight:600;color:var(--verdeO)}
+ol.et>li>p{margin:.15em 0}
+ol.et>li>.etq+p{display:inline}
+ol.et>li>.etq+p+*{margin-top:.3em}
+
+/* Comprueba */
+.comprueba{margin:1.2em 0;padding:10px 16px 8px;background:#f2f8f8;border-left:3px solid var(--teal);border-radius:2px 8px 8px 2px;font-size:.95em}
+.comprueba .btit{font-family:var(--sans);font-weight:700;color:var(--teal);font-size:14px;margin-bottom:2px}
+.comprueba .cnota{font-size:.82em;color:var(--gris);font-style:italic;margin-top:4px}
+
+/* Para recordar / Errores frecuentes */
+.recordar,.errores{margin:1em 0;padding:10px 16px 6px;border-radius:8px;font-size:.95em}
+.recordar{background:#f3f9f5;border:1px solid #a9cdb6}
+.errores{background:#fdf5f5;border:1px solid #e7b3b3}
+.recordar .btit,.errores .btit{font-family:var(--sans);font-weight:700;font-size:14px}
+.recordar .btit{color:var(--verdeO)}
+.errores .btit{color:#8b1a1a}
+.recordar ul,.errores ul{margin:.3em 0;padding-left:1.3em}
+
+/* Ejercicios por niveles */
+.ejercicios .enota{font-style:italic;color:var(--gris);font-size:.95em}
+.ejercicios .nivel{margin:1.4em 0 .2em;font-family:var(--sans)}
+.ejercicios .nivel b{color:var(--teal);font-size:16px}
+.ejercicios .nivel span{color:var(--gris);font-style:italic;font-size:.9em;margin-left:.4em}
+.ejercicios ol.rep>li::before{content:"R" counter(ej)}
+.dificil{color:var(--ambar)}
+
+/* Talleres */
+.caja.taller{background:#fff;border:1px solid #9fcfd4;border-left:4px solid var(--teal)}
+.caja.taller .btit{color:var(--teal)}
+.fase{font-family:var(--sans);font-variant:small-caps;font-weight:700;color:var(--teal);margin:1em 0 .2em;letter-spacing:.3px}
+.borrador{margin:.4em 0 .6em;padding:6px 12px;background:#fdf6f6;border-left:2px solid #d98c8c;font-size:.94em}
+.mal-b{color:#b22222;text-decoration:underline wavy rgba(178,34,34,.45);text-underline-offset:3px}
+.mal-c{color:#8b1a1a;font-size:.85em;font-style:italic}
+.caja.construccion{background:var(--ambarC);border-color:var(--ambar)}
+.caja.construccion .btit{color:#8a5600}
+.caja.muestra{background:#fafafa}
+
+/* Tablas, varias columnas, respuestas */
+.tabla{overflow-x:auto;margin:1em 0}
+.tabla table{display:table;border-collapse:collapse;width:100%;font-size:.95em;margin:0}
+.tabla td{text-align:left}
+.tabla td:first-child{white-space:nowrap}
+.tabla td,.tabla th{padding:4px 8px;vertical-align:top;border-bottom:1px solid var(--linea)}
+.tabla td[colspan]{padding-top:12px;font-weight:600}
+.multicols{column-gap:28px}
+@media (max-width:700px){.multicols{column-count:1!important}}
+h3.resps{font-size:19px;color:var(--verdeO);margin:1.6em 0 .4em;column-span:all}
+b.resp{color:var(--verdeO);font-family:var(--sans)}
+.sc{font-variant:small-caps}
+.marca{color:var(--verde);font-size:.9em}
+.neutral{display:inline-block;font:700 10px/15px var(--sans);width:15px;height:15px;border-radius:50%;border:1px solid var(--teal);color:var(--teal);text-align:center;vertical-align:2px;margin-left:3px}
