@@ -546,10 +546,10 @@
       L.punto(O); L.texto(O, 'O', { dx: 6, dy: 18 });
       L.punto(B); L.punto(Dd); L.texto(A, 'A', { dx: 22, dy: 6 }); L.texto(B, 'B', { dx: -14 }); L.texto(Cc, 'C', { dx: 20, dy: -6 }); L.texto(Dd, 'D', { dx: -12, dy: 10 });
       var a = G.angEn(A, O, Cc), b = G.angEn(Cc, O, B), d = G.angEn(B, O, Dd);
-      var x = [['∠AOC', g(a), C.teal], ['∠BOD', g(d), C.teal]];
-      if (k >= 1) x.push(['∠COB', g(b), C.ambar]);
-      if (k === 1) x.push(['∠AOC + ∠COB', g(a + b)]);
-      if (k >= 2) x.push(['∠COB + ∠BOD', g(b + d)]);
+      var x = [['∡AOC', g(a), C.teal], ['∡BOD', g(d), C.teal]];
+      if (k >= 1) x.push(['∡COB', g(b), C.ambar]);
+      if (k === 1) x.push(['∡AOC + ∡COB', g(a + b)]);
+      if (k >= 2) x.push(['∡COB + ∡BOD', g(b + d)]);
       return H.lect(x);
     }
   };
@@ -558,7 +558,7 @@
   D['e2-3-7'] = {
     vista: [-0.5, 11.5, -0.7, 3.4], H: 280,
     puntos: {},
-    deslizadores: [{ nombre: 'a', etiqueta: '∠A = ∠B', min: 10, max: 170, valor: 55, formato: function (x) { return x + '°'; } }],
+    deslizadores: [{ nombre: 'a', etiqueta: '∡A = ∡B', min: 10, max: 170, valor: 55, formato: function (x) { return x + '°'; } }],
     dibuja: function (L, P, G, k) {
       var a = P._a || 55;
       function copia(V, rot, nom) {
@@ -569,10 +569,10 @@
         if (k >= 3 && a < 90) { L.flecha(V, Z, { c: C.morado, w: 2, dash: '5 4' }); an(L, Y, V, Z, C.morado, '', 54); }
       }
       copia([2.6, 0.2], 0, 'A'); copia([8.6, 0.5], 18, 'B');
-      var x = [['∠A = ∠B', a + '°', C.teal]];
-      if (k >= 1) x.push(["∠A′ = 180° − ∠A", (180 - a) + '°', C.ambar]);
-      if (k >= 2) x.push(["∠B′ = 180° − ∠B", (180 - a) + '°', C.ambar]);
-      if (k >= 3) x.push([H.EN ? 'complements' : 'complementos', a < 90 ? (90 - a) + '°' : (H.EN ? 'none (∠A ≥ 90°)' : 'no hay (∠A ≥ 90°)'), C.morado]);
+      var x = [['∡A = ∡B', a + '°', C.teal]];
+      if (k >= 1) x.push(["∡A′ = 180° − ∡A", (180 - a) + '°', C.ambar]);
+      if (k >= 2) x.push(["∡B′ = 180° − ∡B", (180 - a) + '°', C.ambar]);
+      if (k >= 3) x.push([H.EN ? 'complements' : 'complementos', a < 90 ? (90 - a) + '°' : (H.EN ? 'none (∡A ≥ 90°)' : 'no hay (∡A ≥ 90°)'), C.morado]);
       return H.lect(x);
     }
   };
@@ -615,7 +615,7 @@
       var pares = [[E, Q], [Q, W], [W, S], [S, E]];
       pares.forEach(function (z, i) { if (recto) L.recto(z[0], O, z[1], { r: 12, c: col[i] }); else an(L, z[0], O, z[1], col[i], '', i % 2 ? 34 : 26); var b = G.add(G.mul(z[0], 1 / G.norm(z[0])), G.mul(z[1], 1 / G.norm(z[1]))); b = G.mul(b, 0.95 / (G.norm(b) || 1)); L.texto(b, String(i + 1), { c: col[i] === C.gris ? T : col[i], it: false }); });
       L.punto(O); L.texto(O, 'O', { dx: 10, dy: 16 });
-      return H.lect([['∠1', g(m1), C.teal], ['∠2', g(180 - m1)], ['∠3', g(m1)], ['∠4', g(180 - m1)]]);
+      return H.lect([['∡1', g(m1), C.teal], ['∡2', g(180 - m1)], ['∡3', g(m1)], ['∡4', g(180 - m1)]]);
     }
   };
 
@@ -633,8 +633,8 @@
       L.punto(Pp); L.punto(A); L.texto(Pp, 'P', { dx: -10, dy: 18 }); L.texto(A, 'A', { dy: 18 });
       if (k >= 1) L.texto([-3.4, 2.6], 'H', { c: C.teal });
       this.ocultos = k >= 2 ? [] : ['R'];
-      var m = G.angEn(A, Pp, R), x = [['∠APQ', '90°', C.teal]];
-      if (k >= 2) x.push(['∠APm', g(m), C.ambar], [H.EN ? 'm = PQ?' : '¿m = PQ?', Math.abs(m - 90) < 0.6 ? (H.EN ? 'yes' : 'sí') : 'no']);
+      var m = G.angEn(A, Pp, R), x = [['∡APQ', '90°', C.teal]];
+      if (k >= 2) x.push(['∡APm', g(m), C.ambar], [H.EN ? 'm = PQ?' : '¿m = PQ?', Math.abs(m - 90) < 0.6 ? (H.EN ? 'yes' : 'sí') : 'no']);
       return H.lect(x) + (k >= 2 ? '<span class="nota">' + (H.EN ? 'Drag m: it is perpendicular only when it coincides with PQ.' : 'Arrastre m: solo es perpendicular cuando coincide con PQ.') + '</span>' : '');
     }
   };
@@ -653,9 +653,9 @@
       if (k >= 1) { L.flecha(B, Dd, { c: C.rojo, w: 2.6 }); an(L, A, B, Dd, C.rojo, '', 40); L.texto(Dd, 'D', { dx: 12, c: C.rojo }); }
       if (k >= 3) an(L, Dd, B, Cc, C.rojo, '', 50);
       L.punto(B); L.texto(B, 'B', { dx: -10, dy: 14 }); L.texto(A, 'A', { dy: 18 }); L.texto(Cc, 'C', { dx: -22 });
-      var x = [['∠ABC = r', g(r)]];
-      if (k >= 1) x.push(['∠ABD', g(G.angEn(A, B, Dd)), C.rojo]);
-      if (k >= 3) x.push(['∠DBC', g(G.angEn(Dd, B, Cc)), C.rojo]);
+      var x = [['∡ABC = r', g(r)]];
+      if (k >= 1) x.push(['∡ABD', g(G.angEn(A, B, Dd)), C.rojo]);
+      if (k >= 3) x.push(['∡DBC', g(G.angEn(Dd, B, Cc)), C.rojo]);
       return H.lect(x);
     }
   };
@@ -697,8 +697,8 @@
       if (k >= 1) { L.punto(Cp, { c: C.morado, r: 5 }); if (k < 6) L.texto(Cp, 'C′', { dx: -16, dy: -2, c: C.morado }); }
       if (k >= 6) L.circ(F, 0.22, { c: C.rojo, w: 2.4 });
       labs(L, P, ['A', 'B', 'C']); var cen = H.bar([P.D, E, F]); lab(L, P.D, 'D', cen); lab(L, E, 'E', cen); lab(L, F, k >= 6 ? 'F = C′' : 'F', cen);
-      return H.lect([['∠A', H.v(G.angEn(P.B, P.A, P.C)) + '°', C.verde], ['∠D', H.v(G.angEn(E, P.D, F)) + '°', C.verde], ['AB', H.v(c, 2)], ['DE', H.v(G.dist(P.D, E), 2)],
-        ['∠B', H.v(G.angEn(P.A, P.B, P.C)) + '°', C.ambar], ['∠E', H.v(G.angEn(P.D, E, F)) + '°', C.ambar]]);
+      return H.lect([['∡A', H.v(G.angEn(P.B, P.A, P.C)) + '°', C.verde], ['∡D', H.v(G.angEn(E, P.D, F)) + '°', C.verde], ['AB', H.v(c, 2)], ['DE', H.v(G.dist(P.D, E), 2)],
+        ['∡B', H.v(G.angEn(P.A, P.B, P.C)) + '°', C.ambar], ['∡E', H.v(G.angEn(P.D, E, F)) + '°', C.ambar]]);
     }
   };
 
@@ -727,7 +727,7 @@
         if (k === 2) { an(L, P.B, P.A, P.C, C.morado, '', 30); an(L, B2, A2, C2, C.morado, '', 30); }
       }
       labs(L, P, ['A', 'B', 'C']);
-      return H.lect([['AB', H.v(G.dist(P.A, P.B), 2)], ['AC', H.v(G.dist(P.A, P.C), 2)], ['∠B', H.v(G.angEn(P.A, P.B, P.C)) + '°', bc], ['∠C', H.v(G.angEn(P.A, P.C, P.B)) + '°', bc]]);
+      return H.lect([['AB', H.v(G.dist(P.A, P.B), 2)], ['AC', H.v(G.dist(P.A, P.C), 2)], ['∡B', H.v(G.angEn(P.A, P.B, P.C)) + '°', bc], ['∡C', H.v(G.angEn(P.A, P.C, P.B)) + '°', bc]]);
     }
   };
 
@@ -738,13 +738,13 @@
     valido: function (P, G) { return H.nd(P.A, P.B, P.C); },
     dibuja: function (L, P, G, k) {
       var M = G.mid(P.B, P.C), d = G.sub(P.C, P.B), n = [-d[1], d[0]];
-      var t = G.dot(G.sub(P.A, M), n) / G.dot(n, n); P.A = G.add(M, G.mul(n, t)); // A sobre la mediatriz: ∠B ≅ ∠C
+      var t = G.dot(G.sub(P.A, M), n) / G.dot(n, n); P.A = G.add(M, G.mul(n, t)); // A sobre la mediatriz: ∡B ≅ ∡C
       H.tri(L, P.A, P.B, P.C, C.verde, k >= 3 ? 0.2 : 0.08);
       an(L, P.A, P.B, P.C, C.ambar, 'β'); an(L, P.A, P.C, P.B, C.ambar, 'β');
       if (k >= 2) { H.res(L, P.B, P.C, C.teal, { w: 4 }); }
       if (k >= 4) { H.res(L, P.A, P.B, C.rojo, { w: 4 }); H.res(L, P.A, P.C, C.rojo, { w: 4 }); H.tic(L, P.A, P.B, 1, C.rojo); H.tic(L, P.A, P.C, 1, C.rojo); }
       labs(L, P, ['A', 'B', 'C']);
-      return H.lect([['∠B', H.v(G.angEn(P.A, P.B, P.C)) + '°', C.ambar], ['∠C', H.v(G.angEn(P.A, P.C, P.B)) + '°', C.ambar], ['AB', H.v(G.dist(P.A, P.B), 2)], ['AC', H.v(G.dist(P.A, P.C), 2)]]);
+      return H.lect([['∡B', H.v(G.angEn(P.A, P.B, P.C)) + '°', C.ambar], ['∡C', H.v(G.angEn(P.A, P.C, P.B)) + '°', C.ambar], ['AB', H.v(G.dist(P.A, P.B), 2)], ['AC', H.v(G.dist(P.A, P.C), 2)]]);
     }
   };
 
@@ -761,7 +761,7 @@
       else { H.tic(L, A, P.B, 1, k === 4 ? C.rojo : T); H.tic(L, P.B, P.C, 1, k === 4 ? C.rojo : T); H.tic(L, A, P.C, 1, k === 4 ? C.rojo : T); }
       an(L, P.C, A, P.B, k >= 3 || k === 2 ? cl : C.ambar, '60°'); an(L, A, P.B, P.C, k >= 3 || k === 2 ? cl : C.ambar, ''); an(L, A, P.C, P.B, k >= 3 || k === 2 ? cl : C.ambar, '');
       var cen = H.bar([A, P.B, P.C]); lab(L, A, 'A', cen); lab(L, P.B, 'B', cen); lab(L, P.C, 'C', cen);
-      return H.lect([['AB', H.v(G.dist(A, P.B), 2)], ['BC', H.v(G.dist(P.B, P.C), 2)], ['CA', H.v(G.dist(P.C, A), 2)], ['∠A = ∠B = ∠C', '60°']]);
+      return H.lect([['AB', H.v(G.dist(A, P.B), 2)], ['BC', H.v(G.dist(P.B, P.C), 2)], ['CA', H.v(G.dist(P.C, A), 2)], ['∡A = ∡B = ∡C', '60°']]);
     }
   };
 
@@ -782,7 +782,7 @@
       if (k >= 5) { an(L, P.A, M, P.B, C.morado, '', 22); an(L, P.A, M, P.C, C.morado, '', 28); }
       if (k >= 6) { L.recta(M, P.A, { c: C.rojo, w: 1.6, dash: '6 5' }); L.recto(P.A, M, P.C, { r: 12, c: C.rojo }); }
       labs(L, P, ['A', 'B', 'C']); if (k >= 1) lab(L, M, 'M', P.A);
-      return H.lect([['∠BAM', H.v(G.angEn(P.B, P.A, M)) + '°'], ['∠MAC', H.v(G.angEn(M, P.A, P.C)) + '°'], ['∠AMB', H.v(G.angEn(P.A, M, P.B)) + '°'], ['BM', H.v(G.dist(P.B, M), 2)], ['MC', H.v(G.dist(M, P.C), 2)]]);
+      return H.lect([['∡BAM', H.v(G.angEn(P.B, P.A, M)) + '°'], ['∡MAC', H.v(G.angEn(M, P.A, P.C)) + '°'], ['∡AMB', H.v(G.angEn(P.A, M, P.B)) + '°'], ['BM', H.v(G.dist(P.B, M), 2)], ['MC', H.v(G.dist(M, P.C), 2)]]);
     }
   };
 
@@ -857,9 +857,9 @@
       }
       labs(L, P, ['A', 'B', 'C']);
       var b = G.angEn(A, B, Cc), a = G.angEn(B, A, Cc), d = G.angEn(B, Cc, Dd);
-      var x = [['∠BCD', H.v(d) + '°', C.teal]];
-      if (!p2) { x.push(['∠B', H.v(b) + '°', C.ambar]); if (p >= 5) x.push(['∠BCE', H.v(G.angEn(B, Cc, E)) + '°', C.rojo]); if (p >= 11) x.push(['∠ECD', H.v(G.angEn(E, Cc, Dd)) + '°', C.morado]); }
-      else x.push(['∠ACF', H.v(G.angEn(A, Cc, F)) + '°', C.morado], ['∠A', H.v(a) + '°', C.morado]);
+      var x = [['∡BCD', H.v(d) + '°', C.teal]];
+      if (!p2) { x.push(['∡B', H.v(b) + '°', C.ambar]); if (p >= 5) x.push(['∡BCE', H.v(G.angEn(B, Cc, E)) + '°', C.rojo]); if (p >= 11) x.push(['∡ECD', H.v(G.angEn(E, Cc, Dd)) + '°', C.morado]); }
+      else x.push(['∡ACF', H.v(G.angEn(A, Cc, F)) + '°', C.morado], ['∡A', H.v(a) + '°', C.morado]);
       return H.lect(x);
     }
   };
@@ -908,7 +908,7 @@
       }
       L.punto(P.A); L.texto(P.A, 'A', { dx: -6, dy: 18 }); L.punto(P.B); L.texto(P.B, 'B', { dy: 18 });
       L.texto(P.P, 'P', { dy: -18 });
-      return H.lect([['∠PHA', H.v(G.angEn(P.P, Hh, P.A)) + '°'], ['AP', H.v(G.dist(P.A, P.P), 2)], ['AQ', H.v(G.dist(P.A, Q), 2)], ['PH = d(P, ℓ)', H.v(Math.abs(P.P[1]), 2)]]);
+      return H.lect([['∡PHA', H.v(G.angEn(P.P, Hh, P.A)) + '°'], ['AP', H.v(G.dist(P.A, P.P), 2)], ['AQ', H.v(G.dist(P.A, Q), 2)], ['PH = d(P, ℓ)', H.v(Math.abs(P.P[1]), 2)]]);
     }
   };
 
@@ -940,8 +940,8 @@
         if (k === 5) an(L, Dd, Fp, E, C.rojo, '', 22);
       }
       labs(L, P, ['A', 'B', 'C']); var cen = H.bar([Dd, E, F]); lab(L, Dd, 'D', cen); lab(L, E, 'E', cen); lab(L, F, (k >= 6 ? 'F = F′' : 'F'), cen);
-      var x = [['AB = DE', H.v(G.dist(P.A, P.B), 2)], ['∠A = ∠D', H.v(G.angEn(P.B, P.A, P.C)) + '°', C.verde], ['∠C = ∠F', H.v(G.angEn(P.A, P.C, P.B)) + '°', C.ambar]];
-      if (k === 4 || k === 5) x.push(['∠DF′E', H.v(G.angEn(Dd, Fp, E)) + '° ≠ ∠F', C.rojo]);
+      var x = [['AB = DE', H.v(G.dist(P.A, P.B), 2)], ['∡A = ∡D', H.v(G.angEn(P.B, P.A, P.C)) + '°', C.verde], ['∡C = ∡F', H.v(G.angEn(P.A, P.C, P.B)) + '°', C.ambar]];
+      if (k === 4 || k === 5) x.push(['∡DF′E', H.v(G.angEn(Dd, Fp, E)) + '° ≠ ∡F', C.rojo]);
       return H.lect(x);
     }
   };
@@ -1017,7 +1017,7 @@
       if (k >= 5) { L.texto([this.vista[1] - 1.2, this.vista[3] - 0.4], 'ℓ ∥ m', { c: C.rojo, size: 16, it: false, bold: true }); }
       L.punto(P.P); L.texto(P.P, 'P', { dx: 12, dy: -14 }); L.punto(P.Q); L.texto(P.Q, 'Q', { dx: -14, dy: 14 });
       L.texto(G.add(P.P, G.mul(u, -1.1)), 'ℓ', { dy: -12 }); L.texto(G.add(P.Q, G.mul(u, -1.1)), 'm', { dy: -12 });
-      return H.lect([['∠3', H.v(G.angEn(G.sub(P.P, u), P.P, P.Q)) + '°', C.ambar], ['∠5', H.v(G.angEn(G.add(P.Q, u), P.Q, P.P)) + '°', C.ambar]]);
+      return H.lect([['∡3', H.v(G.angEn(G.sub(P.P, u), P.P, P.Q)) + '°', C.ambar], ['∡5', H.v(G.angEn(G.add(P.Q, u), P.Q, P.P)) + '°', C.ambar]]);
     }
   };
 
@@ -1040,7 +1040,7 @@
       L.punto(P.P); L.texto(P.P, 'P', { dx: 12, dy: -14 }); L.punto(P.Q); L.texto(P.Q, 'Q', { dx: -14, dy: 14 });
       L.texto(G.add(P.P, G.mul(u, -1.1)), 'ℓ', { dy: -12 }); L.texto(G.add(P.Q, G.mul(u, -1.1)), 'm', { dy: -12 });
       var a = function (i) { var t = G.sub(P.P, P.Q), tt = Math.atan2(t[1], t[0]), b = Math.atan2(u[1], u[0]); var d = ((tt - b) * 180 / Math.PI + 360) % 360; if (d > 180) d -= 180; return (i % 2) ? d : 180 - d; };
-      return H.lect([['∠1 = ∠3 = ∠5 = ∠7', H.v(a(1)) + '°'], ['∠2 = ∠4 = ∠6 = ∠8', H.v(a(2)) + '°'], ['∠4 + ∠5', '180°']]);
+      return H.lect([['∡1 = ∡3 = ∡5 = ∡7', H.v(a(1)) + '°'], ['∡2 = ∡4 = ∡6 = ∡8', H.v(a(2)) + '°'], ['∡4 + ∡5', '180°']]);
     }
   };
 
@@ -1059,7 +1059,7 @@
       L.punto(P.P); L.texto(P.P, 'P', { dx: 12, dy: -14 }); L.punto(P.Q); L.texto(P.Q, 'Q', { dx: -14, dy: 14 });
       L.texto(G.add(P.P, G.mul(u, -1.1)), k >= 1 && k <= 3 ? 'ℓ = ℓ′' : 'ℓ', { dy: -12, c: k >= 1 && k <= 3 ? C.teal : T }); L.texto(G.add(P.Q, G.mul(u, -1.1)), 'm', { dy: -12 });
       var t = G.sub(P.P, P.Q), d = G.angEn(G.sub(P.P, u), P.P, P.Q);
-      return H.lect([['∠3', H.v(d) + '°', C.ambar], ['∠5', H.v(G.angEn(G.add(P.Q, u), P.Q, P.P)) + '°', C.ambar], ['∠4 + ∠5', '180°']]);
+      return H.lect([['∡3', H.v(d) + '°', C.ambar], ['∡5', H.v(G.angEn(G.add(P.Q, u), P.Q, P.P)) + '°', C.ambar], ['∡4 + ∡5', '180°']]);
     }
   };
 
@@ -1133,9 +1133,9 @@
       }
       var a = G.angEn(B, A, Cc), b = G.angEn(A, B, Cc), c = G.angEn(A, Cc, B);
       if (k <= 1) return H.lect([['δ', H.v(180 - b) + '°', C.rojo], ['α + γ', H.v(a + c) + '°']]);
-      if (k === 2) return H.lect([['∠C', '90°'], ['α + β', H.v(a + b) + '°']]);
+      if (k === 2) return H.lect([['∡C', '90°'], ['α + β', H.v(a + b) + '°']]);
       if (k === 3) return H.lect([['α = β = γ', H.v(a) + '°']]);
-      return H.lect([['∠F = 180° − ∠D − ∠E', H.v(180 - a - b) + '° = ∠C']]);
+      return H.lect([['∡F = 180° − ∡D − ∡E', H.v(180 - a - b) + '° = ∡C']]);
     }
   };
 
@@ -1154,7 +1154,7 @@
       if (k >= 2) { an(L, P.A, Dd, P.C, C.teal, '', 22); an(L, Dd, P.C, P.A, C.teal, '', 22); }
       if (k === 4) { H.sombra(L, [Dd, P.B, P.C], C.ambar, 0.18); an(L, P.A, Dd, P.C, C.rojo, '', 30); }
       labs(L, P, ['A', 'B', 'C']);
-      return H.lect([['AB', H.v(G.dist(P.A, P.B), 2), C.teal], ['AC', H.v(G.dist(P.A, P.C), 2)], ['∠C', H.v(G.angEn(P.A, P.C, P.B)) + '°', C.morado], ['∠ADC', H.v(G.angEn(P.A, Dd, P.C)) + '°', C.teal], ['∠B', H.v(G.angEn(P.A, P.B, P.C)) + '°', C.ambar]]);
+      return H.lect([['AB', H.v(G.dist(P.A, P.B), 2), C.teal], ['AC', H.v(G.dist(P.A, P.C), 2)], ['∡C', H.v(G.angEn(P.A, P.C, P.B)) + '°', C.morado], ['∡ADC', H.v(G.angEn(P.A, Dd, P.C)) + '°', C.teal], ['∡B', H.v(G.angEn(P.A, P.B, P.C)) + '°', C.ambar]]);
     }
   };
 
@@ -1170,7 +1170,7 @@
       H.res(L, P.A, P.C, C.teal, { w: 3, op: 0.5 });
       labs(L, P, ['A', 'B', 'C']);
       var ab = G.dist(P.A, P.B), ac = G.dist(P.A, P.C);
-      return H.lect([['∠C', H.v(G.angEn(P.A, P.C, P.B)) + '°', C.morado], ['∠B', H.v(G.angEn(P.A, P.B, P.C)) + '°', C.ambar], ['AB', H.v(ab, 2)], ['AC', H.v(ac, 2)], ['AB − AC', H.v(ab - ac, 2) + ' > 0']]);
+      return H.lect([['∡C', H.v(G.angEn(P.A, P.C, P.B)) + '°', C.morado], ['∡B', H.v(G.angEn(P.A, P.B, P.C)) + '°', C.ambar], ['AB', H.v(ab, 2)], ['AC', H.v(ac, 2)], ['AB − AC', H.v(ab - ac, 2) + ' > 0']]);
     }
   };
 
@@ -1246,7 +1246,7 @@
       if (k === 5 && M) { H.res(L, P.K, M, C.rojo, { w: 4 }); H.res(L, M, P.C, C.rojo, { w: 4 }); }
       if (k >= 6 && M) { H.sombra(L, [P.B, P.K, M], C.rojo, 0.16); }
       labs(L, P, ['A', 'B', 'C']); if (k >= 1) L.texto(P.K, 'K', { dx: 14, dy: -8, c: C.teal });
-      return H.lect([['∠A', H.v(G.angEn(P.B, P.A, P.C)) + '°', C.verde], ['∠D', H.v(G.angEn(P.B, P.A, P.K)) + '°', C.teal], ['BC', H.v(G.dist(P.B, P.C), 2)], ['EF = BK', H.v(G.dist(P.B, P.K), 2)]]);
+      return H.lect([['∡A', H.v(G.angEn(P.B, P.A, P.C)) + '°', C.verde], ['∡D', H.v(G.angEn(P.B, P.A, P.K)) + '°', C.teal], ['BC', H.v(G.dist(P.B, P.C), 2)], ['EF = BK', H.v(G.dist(P.B, P.K), 2)]]);
     }
   };
 
@@ -1258,13 +1258,13 @@
     dibuja: function (L, P, G, k) {
       P.K = H.sobreRayo(P.A, P.K, G.dist(P.A, P.C));
       var off = [6.6, 0], Dd = G.add(P.A, off), E = G.add(P.B, off), F = G.add(P.K, off);
-      H.tri(L, Dd, E, F, C.teal, 0.08); H.tic(L, Dd, F, 1); H.tic(L, Dd, E, 2); an(L, E, Dd, F, C.teal, '∠D', 24);
+      H.tri(L, Dd, E, F, C.teal, 0.08); H.tic(L, Dd, F, 1); H.tic(L, Dd, E, 2); an(L, E, Dd, F, C.teal, '∡D', 24);
       var cdef = H.bar([Dd, E, F]); lab(L, Dd, 'D', cdef); lab(L, E, 'E', cdef); lab(L, F, 'F', cdef);
       H.tri(L, P.A, P.B, P.C, C.verde, 0.07); H.tic(L, P.A, P.C, 1); H.tic(L, P.A, P.B, 2);
-      an(L, P.B, P.A, P.C, k >= 4 ? C.rojo : C.verde, '∠A', 30);
+      an(L, P.B, P.A, P.C, k >= 4 ? C.rojo : C.verde, '∡A', 30);
       H.res(L, P.B, P.C, C.ambar, { w: 3.4 }); H.res(L, E, F, C.ambar, { w: 3.4, op: 0.5 });
       labs(L, P, ['A', 'B', 'C']);
-      return H.lect([['BC', H.v(G.dist(P.B, P.C), 2), C.ambar], ['EF', H.v(G.dist(E, F), 2)], ['∠A', H.v(G.angEn(P.B, P.A, P.C)) + '°'], ['∠D', H.v(G.angEn(E, Dd, F)) + '°']]);
+      return H.lect([['BC', H.v(G.dist(P.B, P.C), 2), C.ambar], ['EF', H.v(G.dist(E, F), 2)], ['∡A', H.v(G.angEn(P.B, P.A, P.C)) + '°'], ['∡D', H.v(G.angEn(E, Dd, F)) + '°']]);
     }
   };
 
@@ -1355,7 +1355,7 @@
       if (k === 2 || k === 3 || k === 6) { an(L, P.A, B, Pp, C.rojo, '', 40); an(L, Pp, B, P.Cc, C.rojo, '', 46); }
       L.punto(B); L.texto(B, 'B', { dx: -12, dy: 12 }); L.texto(P.A, 'A', { dy: 18 }); L.texto(P.Cc, 'C', { dx: -14 });
       L.texto(Pp, 'P', { dx: 14, dy: -10 });
-      return H.lect([['PE = d(P, BA)', H.v(G.dist(Pp, E), 2)], ['PF = d(P, BC)', H.v(G.dist(Pp, F), 2)], ['∠PBE', H.v(G.angEn(P.A, B, Pp)) + '°'], ['∠PBF', H.v(G.angEn(Pp, B, P.Cc)) + '°']]) +
+      return H.lect([['PE = d(P, BA)', H.v(G.dist(Pp, E), 2)], ['PF = d(P, BC)', H.v(G.dist(Pp, F), 2)], ['∡PBE', H.v(G.angEn(P.A, B, Pp)) + '°'], ['∡PBF', H.v(G.angEn(Pp, B, P.Cc)) + '°']]) +
         (k >= 2 ? '<span class="nota">' + (H.EN ? 'In these steps P moves along the bisector.' : 'En estos pasos, P se mueve sobre la bisectriz.') + '</span>' : '');
     }
   };
@@ -1473,7 +1473,7 @@
       if (k >= 6) { L.seg(A, Cc, { c: C.gris, w: 1.6 }); L.seg(B, Dd, { c: C.gris, w: 1.6 }); H.sombra(L, [A, O, B], C.teal, 0.2); H.sombra(L, [Cc, O, Dd], C.ambar, 0.2); L.punto(O, { r: 4.5 }); L.texto(O, 'O', { dy: -14 }); }
       if (k >= 7) { H.tic(L, A, O, 3, C.rojo); H.tic(L, O, Cc, 3, C.rojo); H.tic(L, B, O, 4, C.rojo); H.tic(L, O, Dd, 4, C.rojo); }
       letras(L, [A, B, Cc, Dd], ['A', 'B', 'C', 'D']);
-      return H.lect([['AB', H.v(G.dist(A, B), 2)], ['CD', H.v(G.dist(Cc, Dd), 2)], ['∠A + ∠B', H.v(G.angEn(B, A, Dd) + G.angEn(A, B, Cc)) + '°'], ['AO', H.v(G.dist(A, O), 2)], ['OC', H.v(G.dist(O, Cc), 2)]]);
+      return H.lect([['AB', H.v(G.dist(A, B), 2)], ['CD', H.v(G.dist(Cc, Dd), 2)], ['∡A + ∡B', H.v(G.angEn(B, A, Dd) + G.angEn(A, B, Cc)) + '°'], ['AO', H.v(G.dist(A, O), 2)], ['OC', H.v(G.dist(O, Cc), 2)]]);
     }
   };
 
@@ -1519,7 +1519,7 @@
       L.punto(O, { r: 4 }); L.texto(O, 'O', { dx: 14, dy: -4 });
       letras(L, [A, B, Cc, Dd], ['A', 'B', 'C', 'D']);
       var tipo = k === 0 ? (H.EN ? 'parallelogram' : 'paralelogramo') : (k <= 2 ? (H.EN ? 'rectangle' : 'rectángulo') : (k <= 4 ? (H.EN ? 'rhombus' : 'rombo') : (H.EN ? 'square' : 'cuadrado')));
-      return H.lect([[H.EN ? 'figure' : 'figura', '<b>' + tipo + '</b>'], ['AC', H.v(G.dist(A, Cc), 2), C.teal], ['BD', H.v(G.dist(B, Dd), 2), C.ambar], ['∠AOB', H.v(G.angEn(A, O, B)) + '°']]);
+      return H.lect([[H.EN ? 'figure' : 'figura', '<b>' + tipo + '</b>'], ['AC', H.v(G.dist(A, Cc), 2), C.teal], ['BD', H.v(G.dist(B, Dd), 2), C.ambar], ['∡AOB', H.v(G.angEn(A, O, B)) + '°']]);
     }
   };
 
@@ -1541,7 +1541,7 @@
       if (k >= 3) { L.recto(P.C, P.B, Dd, { r: 10, c: C.ambar }); L.recto(P.B, Dd, P.A, { r: 10, c: C.ambar }); L.recto(Dd, P.A, P.C, { r: 10, c: C.ambar }); }
       L.punto(M, { r: 4.5 }); L.texto(M, 'M', { dx: 12, dy: 14 });
       var cen = H.bar([P.A, P.B, P.C]); nom(L, P.A, 'A', cen); nom(L, P.B, 'B', cen); nom(L, P.C, 'C', cen);
-      return H.lect([['CM', H.v(G.dist(P.C, M), 2), C.rojo], ['AB / 2', H.v(r, 2)], ['∠C', H.v(G.angEn(P.A, P.C, P.B)) + '°']]);
+      return H.lect([['CM', H.v(G.dist(P.C, M), 2), C.rojo], ['AB / 2', H.v(r, 2)], ['∡C', H.v(G.angEn(P.A, P.C, P.B)) + '°']]);
     }
   };
 
@@ -1566,7 +1566,7 @@
         L.texto(Hh, 'H', { dy: 18 }); L.texto(K, 'K', { dy: 18 });
       }
       letras(L, [A, B, Cc, Dd], ['A', 'B', 'C', 'D']);
-      return H.lect([['AD', H.v(G.dist(A, Dd), 2)], ['BC', H.v(G.dist(B, Cc), 2)], ['∠A', H.v(G.angEn(B, A, Dd)) + '°'], ['∠B', H.v(G.angEn(A, B, Cc)) + '°'], ['AC', H.v(G.dist(A, Cc), 2)], ['BD', H.v(G.dist(B, Dd), 2)]]);
+      return H.lect([['AD', H.v(G.dist(A, Dd), 2)], ['BC', H.v(G.dist(B, Cc), 2)], ['∡A', H.v(G.angEn(B, A, Dd)) + '°'], ['∡B', H.v(G.angEn(A, B, Cc)) + '°'], ['AC', H.v(G.dist(A, Cc), 2)], ['BD', H.v(G.dist(B, Dd), 2)]]);
     }
   };
 
@@ -2157,7 +2157,7 @@
       if (k >= 3) { L.recta(E1, F1, { c: C.rojo, w: 1.4, dash: '6 5' }); }
       if (k >= 4) { an(L, A, E1, F1, C.rojo, '', 26); an(L, A, B, Cc, C.rojo, '', 26); }
       labs(L, [A, B, Cc], ['A', 'B', 'C']); labs(L, S, ['D', 'E', 'F'], C.teal);
-      return H.lect([['DE/AB', v(G.dist(S[0], S[1]) / G.dist(A, B), 3)], ['DF/AC', v(G.dist(S[0], S[2]) / G.dist(A, Cc), 3)], ['∠A = ∠D', v(G.angEn(B, A, Cc), 1) + '°']]);
+      return H.lect([['DE/AB', v(G.dist(S[0], S[1]) / G.dist(A, B), 3)], ['DF/AC', v(G.dist(S[0], S[2]) / G.dist(A, Cc), 3)], ['∡A = ∡D', v(G.angEn(B, A, Cc), 1) + '°']]);
     }
   };
 
@@ -2235,7 +2235,7 @@
       if (k >= 1) { L.seg(A, D1, { c: C.rojo, w: 2.2, dash: '6 4' }); an(L, B, A, D1, C.rojo, '', 24); an(L, D1, A, Cc, C.rojo, '', 30); L.punto(D1, { c: C.rojo }); L.texto(D1, 'D′', { dx: -14, dy: 14, c: C.rojo }); }
       L.seg(A, Dd, { c: C.teal, w: 2.4 });
       labs(L, [A, B, Cc], ['A', 'B', 'C']); L.texto(Dd, 'D', { dx: 10, dy: 16 });
-      return H.lect([['BD/DC', v(G.dist(B, Dd) / G.dist(Dd, Cc), 3)], ['AB/AC', v(G.dist(A, B) / G.dist(A, Cc), 3)], ['∠BAD', v(G.angEn(B, A, Dd), 1) + '°'], ['∠DAC', v(G.angEn(Dd, A, Cc), 1) + '°']]);
+      return H.lect([['BD/DC', v(G.dist(B, Dd) / G.dist(Dd, Cc), 3)], ['AB/AC', v(G.dist(A, B) / G.dist(A, Cc), 3)], ['∡BAD', v(G.angEn(B, A, Dd), 1) + '°'], ['∡DAC', v(G.angEn(Dd, A, Cc), 1) + '°']]);
     }
   };
 
@@ -2333,7 +2333,7 @@
         L.texto(F, 'F', { dx: -10, dy: 12 }); L.texto(E, 'E', { dx: 10, dy: 12 }); L.texto(Dd, 'D', { dy: -14 });
       }
       labs(L, [A, B, Cc], ['A', 'B', 'C']);
-      return H.lect([['a² + b²', v(a * a + b * b)], ['c²', v(c * c)], ['∠C', v(G.angEn(A, Cc, B), 1) + '°']]) +
+      return H.lect([['a² + b²', v(a * a + b * b)], ['c²', v(c * c)], ['∡C', v(G.angEn(A, Cc, B), 1) + '°']]) +
         (k >= 1 ? '<span class="nota">' + (H.EN ? 'From step 1 on, C moves so that c² = a² + b².' : 'Desde el paso 1, C se mueve de modo que c² = a² + b².') + '</span>' : '');
     }
   };
@@ -2357,7 +2357,7 @@
       var a = G.dist(B, Cc), b = G.dist(A, Cc), c = G.dist(A, B);
       var caso = agudo ? (H.EN ? 'acute: a² = b² + c² − 2cx' : 'agudo: a² = b² + c² − 2cx') : (obtuso ? (H.EN ? 'obtuse: a² = b² + c² + 2cx' : 'obtuso: a² = b² + c² + 2cx') : (H.EN ? 'right: a² = b² + c²' : 'recto: a² = b² + c²'));
       var rhs = b * b + c * c + (agudo ? -2 : (obtuso ? 2 : 0)) * c * x;
-      return H.lect([['∠A', v(G.angEn(B, A, Cc), 1) + '°'], [H.EN ? 'case' : 'caso', '<b>' + caso + '</b>'], ['a²', v(a * a)], [H.EN ? 'formula' : 'fórmula', v(rhs)]]);
+      return H.lect([['∡A', v(G.angEn(B, A, Cc), 1) + '°'], [H.EN ? 'case' : 'caso', '<b>' + caso + '</b>'], ['a²', v(a * a)], [H.EN ? 'formula' : 'fórmula', v(rhs)]]);
     }
   };
 
@@ -2375,7 +2375,7 @@
       H.tri(L, A, B, Cc, C.verde, 0.08); an(L, A, Cc, B, col, '', 26);
       labs(L, [A, B, Cc], ['A', 'B', 'C']);
       var nomb = [H.EN ? 'acute' : 'agudo', H.EN ? 'right' : 'recto', H.EN ? 'obtuse' : 'obtuso'][tipo], rel = ['<', '=', '>'][tipo];
-      return H.lect([['∠C', v(g, 1) + '° (' + nomb + ')', col], ['c²', v(c * c)], ['a² + b²', v(a * a + b * b)], ['c² ' + rel + ' a² + b²', '']]) +
+      return H.lect([['∡C', v(g, 1) + '° (' + nomb + ')', col], ['c²', v(c * c)], ['a² + b²', v(a * a + b * b)], ['c² ' + rel + ' a² + b²', '']]) +
         '<span class="nota">' + (H.EN ? 'C outside the circle with diameter AB: acute; on it: right; inside: obtuse.' : 'C fuera de la circunferencia de diámetro AB: agudo; sobre ella: recto; dentro: obtuso.') + '</span>';
     }
   };
@@ -2521,7 +2521,7 @@
       L.recta(T0, X, { c: tang ? C.ambar : C.teal, w: 2.4 });
       if (tang) L.recto(O, T0, X, { r: 10 }); else { L.seg(O, Hh, { c: C.gris, w: 1.6, dash: '5 4' }); L.recto(O, Hh, X, { r: 8 }); L.punto(Hh); L.texto(Hh, 'H', { dx: 10, dy: -8 }); }
       L.punto(T0, { r: 5 }); etq(L, T0, 'T');
-      return H.lect([['∠(OT, ℓ)', v(G.angEn(O, T0, Math.abs(G.cross(G.sub(X, T0), G.sub(O, T0))) > 1e-9 ? X : G.add(T0, perp)), 1) + '°'], ['d(O, ℓ)', v(d)], [H.EN ? 'line' : 'recta', '<b>' + (tang ? (H.EN ? 'tangent' : 'tangente') : (H.EN ? 'secant' : 'secante')) + '</b>']]);
+      return H.lect([['∡(OT, ℓ)', v(G.angEn(O, T0, Math.abs(G.cross(G.sub(X, T0), G.sub(O, T0))) > 1e-9 ? X : G.add(T0, perp)), 1) + '°'], ['d(O, ℓ)', v(d)], [H.EN ? 'line' : 'recta', '<b>' + (tang ? (H.EN ? 'tangent' : 'tangente') : (H.EN ? 'secant' : 'secante')) + '</b>']]);
     }
   };
 
@@ -2623,7 +2623,7 @@
       L.seg(A, B, { c: C.rojo, w: 2.6 }); L.seg(Cc, Dd, { c: C.rojo, w: 2.6 });
       if (k >= 2) { H.tic(L, A, B, 1, C.rojo); H.tic(L, Cc, Dd, 1, C.rojo); }
       L.punto(Dd); [[A, 'A'], [B, 'B'], [Cc, 'C'], [Dd, 'D']].forEach(function (z) { etq(L, z[0], z[1]); });
-      return H.lect([['∠AOB = ∠COD', v(t, 1) + '°'], ['AB', v(G.dist(A, B))], ['CD', v(G.dist(Cc, Dd))]]) + '<span class="nota">' + (H.EN ? 'D is placed so that ∠COD = ∠AOB.' : 'D se coloca de modo que ∠COD = ∠AOB.') + '</span>';
+      return H.lect([['∡AOB = ∡COD', v(t, 1) + '°'], ['AB', v(G.dist(A, B))], ['CD', v(G.dist(Cc, Dd))]]) + '<span class="nota">' + (H.EN ? 'D is placed so that ∡COD = ∡AOB.' : 'D se coloca de modo que ∡COD = ∡AOB.') + '</span>';
     }
   };
 
@@ -2642,7 +2642,7 @@
       if (k >= 2) { H.tic(L, A, M, 1, C.rojo); H.tic(L, M, B, 1, C.rojo); an(L, A, O, Cc, C.rojo, '', 24); an(L, Cc, O, B, C.rojo, '', 30); }
       if (k >= 3) { arco(L, ang(A), ang(Cc), C.teal, 4); arco(L, ang(Cc), ang(B), C.ambar, 4); }
       L.punto(M); L.texto(M, 'M', { dx: 10, dy: 12 }); [[A, 'A'], [B, 'B'], [Cc, 'C']].forEach(function (z) { L.punto(z[0]); etq(L, z[0], z[1]); });
-      return H.lect([['AM', v(G.dist(A, M))], ['MB', v(G.dist(M, B))], ['∠AOC', v(G.angEn(A, O, Cc), 1) + '°'], ['∠COB', v(G.angEn(Cc, O, B), 1) + '°']]);
+      return H.lect([['AM', v(G.dist(A, M))], ['MB', v(G.dist(M, B))], ['∡AOC', v(G.angEn(A, O, Cc), 1) + '°'], ['∡COB', v(G.angEn(Cc, O, B), 1) + '°']]);
     }
   };
 
@@ -2700,8 +2700,8 @@
       an(L, A, B, Cc, C.ambar, '', 26);
       if (caso === 0) { L.seg(O, A, { c: C.morado, w: 1.4, dash: '4 4' }); L.seg(O, Cc, { c: C.morado, w: 1.4, dash: '4 4' }); }
       [[A, 'A'], [B, 'B'], [Cc, 'C']].forEach(function (z) { L.punto(z[0], { r: 4 }); etq(L, z[0], z[1]); });
-      var x = [['∠ABC', v(G.angEn(A, B, Cc), 1) + '°', C.ambar], ['arco AC', v(arc[2], 1) + '°', C.teal], ['½ arco AC', v(arc[2] / 2, 1) + '°']];
-      if (caso === 1 && p >= 3) x.push(['∠AOC', v(G.angEn(A, O, Cc), 1) + '°', C.morado]);
+      var x = [['∡ABC', v(G.angEn(A, B, Cc), 1) + '°', C.ambar], ['arco AC', v(arc[2], 1) + '°', C.teal], ['½ arco AC', v(arc[2] / 2, 1) + '°']];
+      if (caso === 1 && p >= 3) x.push(['∡AOC', v(G.angEn(A, O, Cc), 1) + '°', C.morado]);
       x.push([H.EN ? 'figure is in case' : 'la figura está en el caso', '<b>' + real + '</b>']);
       return H.lect(x) + (caso && real !== caso ? '<span class="nota">' + (H.EN ? 'You moved the figure out of this case; click the case heading to reset it.' : 'Movió la figura fuera de este caso; pulse el título del caso para recolocarla.') + '</span>' : '');
     }
@@ -2723,7 +2723,7 @@
       if (k >= 2) { L.seg(A, Cc, { c: C.morado, w: 2 }); L.recto(A, B, Cc, { r: 11, c: C.rojo }); }
       if (k >= 3) { L.seg(O, B, { c: C.rojo, w: 2, dash: '5 4' }); H.tic(L, O, A, 1, C.rojo); H.tic(L, O, Cc, 1, C.rojo); H.tic(L, O, B, 1, C.rojo); }
       [[A, 'A'], [B, 'B'], [Cc, 'C']].forEach(function (z) { etq(L, z[0], z[1]); });
-      return H.lect([['∠ABC', v(G.angEn(A, B, Cc), 1) + '°'], ["∠AB′C", v(G.angEn(A, B2, Cc), 1) + '°'], ['arco AC', v(arc[2], 1) + '°', C.teal]]);
+      return H.lect([['∡ABC', v(G.angEn(A, B, Cc), 1) + '°'], ["∡AB′C", v(G.angEn(A, B2, Cc), 1) + '°'], ['arco AC', v(arc[2], 1) + '°', C.teal]]);
     }
   };
 
@@ -2742,7 +2742,7 @@
       if (k >= 2) { L.seg(Dd, A, { c: C.morado, w: 1.4, dash: '4 4' }); an(L, A, Tt, Dd, C.morado, '', 44); }
       L.punto(Tt); L.texto(Tt, 'T', { dy: 18 }); L.texto(X, 'X', { dy: -12 }); etq(L, A, 'A');
       var m = (a2 - a1 + 360) % 360;
-      return H.lect([['∠XTA', v(G.angEn(X, Tt, A), 1) + '°', C.ambar], ['arco TA', v(m, 1) + '°', C.teal], ['arco / 2', v(m / 2, 1) + '°']]);
+      return H.lect([['∡XTA', v(G.angEn(X, Tt, A), 1) + '°', C.ambar], ['arco TA', v(m, 1) + '°', C.teal], ['arco / 2', v(m / 2, 1) + '°']]);
     }
   };
 
@@ -2764,7 +2764,7 @@
         if (k === 1) { L.seg(B, Cc, { c: C.morado, w: 1.8, dash: '5 4' }); if (Pp) L.poli([B, Pp, Cc], { f: C.morado, fo: 0.15 }); }
         [[A, 'A'], [B, 'B'], [Cc, 'C'], [Dd, 'D']].forEach(function (z) { etq(L, z[0], z[1]); });
         var mAB = (ang(B) - ang(A) + 360) % 360, mCD = (ang(Dd) - ang(Cc) + 360) % 360;
-        return H.lect([['∠APB', Pp ? v(G.angEn(A, Pp, B), 1) + '°' : '—', C.rojo], ['(AB + CD)/2', v((mAB + mCD) / 2, 1) + '°']]);
+        return H.lect([['∡APB', Pp ? v(G.angEn(A, Pp, B), 1) + '°' : '—', C.rojo], ['(AB + CD)/2', v((mAB + mCD) / 2, 1) + '°']]);
       }
       // punto exterior
       var Pe = [5.6, 0.4], s1 = A, s2 = B; // secantes desde Pe por A y por B
@@ -2776,7 +2776,7 @@
       if (k >= 3 && Dn) { L.seg(A, Dn, { c: C.morado, w: 1.8, dash: '5 4' }); L.poli([Pe, A, Dn], { f: C.morado, fo: 0.12 }); }
       L.punto(Pe); L.texto(Pe, 'P', { dx: 12 }); etq(L, A, 'A'); etq(L, B, 'B'); if (Cn) { L.punto(Cn); etq(L, Cn, 'C'); } if (Dn) { L.punto(Dn); etq(L, Dn, 'D'); }
       var mAB2 = Math.abs((ang(B) - ang(A) + 360) % 360), mCD2 = Cn && Dn ? (ang(Cn) - ang(Dn) + 360) % 360 : 0;
-      return H.lect([['∠P', v(G.angEn(A, Pe, B), 1) + '°', C.rojo], ['(AB − CD)/2', v((mAB2 - mCD2) / 2, 1) + '°']]) + '<span class="nota">' + (H.EN ? 'Move A and B on the far arc.' : 'Mueva A y B sobre el arco lejano.') + '</span>';
+      return H.lect([['∡P', v(G.angEn(A, Pe, B), 1) + '°', C.rojo], ['(AB − CD)/2', v((mAB2 - mCD2) / 2, 1) + '°']]) + '<span class="nota">' + (H.EN ? 'Move A and B on the far arc.' : 'Mueva A y B sobre el arco lejano.') + '</span>';
     }
   };
 
@@ -2796,7 +2796,7 @@
       if (k >= 3) { var Cp = enC(Cc); var Cpp = (function () { var d = G.sub(Cc, B), u = G.mul(d, 1 / G.norm(d)), b = G.dot(G.sub(B, O), u), c = G.dot(G.sub(B, O), G.sub(B, O)) - R * R, disc = b * b - c; return G.add(B, G.mul(u, -b + Math.sqrt(Math.max(0, disc)))); })(); L.seg(B, Cpp, { c: C.rojo, w: 1.6, dash: '5 4' }); L.punto(Cpp, { c: C.rojo }); L.texto(Cpp, 'C′', { dx: 12, dy: -6, c: C.rojo }); L.seg(Cpp, Dd, { c: C.rojo, w: 1.6, dash: '5 4' }); }
       [[A, 'A'], [B, 'B'], [Dd, 'D']].forEach(function (z) { etq(L, z[0], z[1]); }); L.texto(Cc, 'C', { dx: 12, dy: 10 });
       var sA = G.angEn(B, A, Dd), sC = G.angEn(B, Cc, Dd);
-      return H.lect([['∠A', v(sA, 1) + '°', C.teal], ['∠C', v(sC, 1) + '°', C.morado], ['∠A + ∠C', v(sA + sC, 1) + '°'], [H.EN ? 'C on the circle?' : '¿C en la circunferencia?', Math.abs(G.norm(Cc) - R) < 0.03 ? (H.EN ? 'yes' : 'sí') : 'no']]) +
+      return H.lect([['∡A', v(sA, 1) + '°', C.teal], ['∡C', v(sC, 1) + '°', C.morado], ['∡A + ∡C', v(sA + sC, 1) + '°'], [H.EN ? 'C on the circle?' : '¿C en la circunferencia?', Math.abs(G.norm(Cc) - R) < 0.03 ? (H.EN ? 'yes' : 'sí') : 'no']]) +
         (k >= 2 ? '<span class="nota">' + (H.EN ? 'From step 2 on, C can be dragged off the circle.' : 'Desde el paso 2, C se puede sacar de la circunferencia.') + '</span>' : '');
     }
   };
@@ -2828,7 +2828,7 @@
     dibuja: function (L, P, G, k) {
       ['A', 'B', 'C', 'D'].forEach(function (q) { P[q] = enC(P[q]); });
       var A = P.A, B = P.B, Cc = P.C, Dd = P.D;
-      // E en AC con ∠ABE = ∠DBC
+      // E en AC con ∡ABE = ∡DBC
       var th = G.angEn(Dd, B, Cc), uBA = G.sub(A, B), dir = H.rot(G.add(B, uBA), B, (G.cross(G.sub(A, B), G.sub(Cc, B)) > 0 ? 1 : -1) * th * deg);
       var E = H.corte(B, dir, A, Cc) || G.mid(A, Cc);
       circ(L);
@@ -3007,7 +3007,7 @@
       var x = [];
       if (k >= 2) x.push(['AQ = AQ′', n(E.norm(E.sub(A, Q)))], ['BQ = BQ′', n(E.norm(E.sub(B, Q)))]);
       if (k >= 3) x.push(['CQ', n(E.norm(E.sub(Cc, Q))), C.rojo], ['CQ′', n(E.norm(E.sub(Cc, Q2))), C.rojo]);
-      x.push(['∠(ℓ, r)', '90°']);
+      x.push(['∡(ℓ, r)', '90°']);
       return H.lect(x);
     }
   };
@@ -3046,7 +3046,7 @@
       var x = [];
       if (k >= 1) x.push(["P′A = P′B", n(E.norm(E.sub(P1, A)))]);
       if (k >= 2) x.push(['PA', n(E.norm(E.sub(Pp, A))), C.morado], ['PB', n(E.norm(E.sub(Pp, B))), C.morado]);
-      var w = E.sub(Pp, Hh); x.push(['∠(PH, r)', H.v(Math.acos(E.dot(w, d) / E.norm(w)) * 180 / PI, 1) + '°', C.rojo]);
+      var w = E.sub(Pp, Hh); x.push(['∡(PH, r)', H.v(Math.acos(E.dot(w, d) / E.norm(w)) * 180 / PI, 1) + '°', C.rojo]);
       return H.lect(x);
     }
   };
@@ -3108,7 +3108,7 @@
       });
       if (k >= 1) { [[f1, C.teal], [f2, C.ambar]].forEach(function (z) { S3(L, E, E.add(O, E.mul(z[0], r)), E.add(O2, E.mul(z[0], r)), z[1], 1.6, '6 4'); }); }
       var A = E.add(O, E.mul(f1, r)), B = E.add(O, E.mul(f2, r));
-      return H.lect([['∠AOB', H.v(a * 180 / PI, 1) + '°', C.rojo], ['∠A′O′B′', H.v(a * 180 / PI, 1) + '°', C.morado], ['AB = A′B′', n(E.norm(E.sub(A, B)))]]);
+      return H.lect([['∡AOB', H.v(a * 180 / PI, 1) + '°', C.rojo], ['∡A′O′B′', H.v(a * 180 / PI, 1) + '°', C.morado], ['AB = A′B′', n(E.norm(E.sub(A, B)))]]);
     }
   };
 
@@ -4446,7 +4446,7 @@
       if (k >= 2) { L.angulo(B, A, Cc, { c: C.teal, r: 22 }); L.angulo(B2, A2, C2, { c: C.ambar, r: 22 }); }
       [[A, 'A'], [B, 'B'], [Cc, 'C']].forEach(function (z) { nom(L, z[0], z[1], C.teal, -12, -10); }); [[A2, "A′"], [B2, "B′"], [C2, "C′"]].forEach(function (z) { nom(L, z[0], z[1], C.ambar); });
       var x = [['AB, BC, CA', n(G.dist(A, B)) + ', ' + n(G.dist(B, Cc)) + ', ' + n(G.dist(Cc, A))], ["A′B′, B′C′, C′A′", n(G.dist(A2, B2)) + ', ' + n(G.dist(B2, C2)) + ', ' + n(G.dist(C2, A2)), C.ambar]];
-      if (k >= 2) x.push(['∠A = ∠A′', H.v(G.angEn(B, A, Cc), 1) + '°']);
+      if (k >= 2) x.push(['∡A = ∡A′', H.v(G.angEn(B, A, Cc), 1) + '°']);
       return H.lect(x);
     }
   };

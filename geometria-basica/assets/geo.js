@@ -257,7 +257,7 @@
       ['A', 'B', 'C'].forEach(function (k) { L.etiqueta(P[k], k, G0, { k: 22 }); });
       L.etiqueta(G.mid(P.B, P.C), 'a', G0, { c: col.A, k: 14 }); L.etiqueta(G.mid(P.A, P.C), 'b', G0, { c: col.B, k: 14 }); L.etiqueta(G.mid(P.A, P.B), 'c', G0, { c: col.C, k: 14 });
       var nom = { A: 'a', B: 'b', C: 'c' };
-      return orden.map(function (k) { return '<span style="color:' + col[k] + '"><b>∠' + k + '</b> = ' + G.fmt(angs[k]) + '° &nbsp;↔&nbsp; <b>' + nom[k] + '</b> = ' + G.fmt(lados[nom[k]], 2) + '</span>'; }).join('') +
+      return orden.map(function (k) { return '<span style="color:' + col[k] + '"><b>∡' + k + '</b> = ' + G.fmt(angs[k]) + '° &nbsp;↔&nbsp; <b>' + nom[k] + '</b> = ' + G.fmt(lados[nom[k]], 2) + '</span>'; }).join('') +
         (function () { var l = [lados.a, lados.b, lados.c].sort(function (x, y) { return y - x; });
           return '<span>Desigualdad triangular: lado mayor ' + G.fmt(l[0], 2) + ' &lt; ' + G.fmt(l[1], 2) + ' + ' + G.fmt(l[2], 2) + ' = ' + G.fmt(l[1] + l[2], 2) + '</span>'; })();
     }
@@ -364,7 +364,7 @@
       L.punto(O); L.texto(O, 'O', { dy: 16, dx: 10 });
       ['A', 'B', 'P'].forEach(function (k) { L.etiqueta(P[k], k, O, { k: 20 }); });
       var th = G.angEn(P.A, P.P, P.B), cen = barr * 180 / Math.PI;
-      return '<span>inscrito <b style="color:' + C.verde + '">∠APB</b> = ' + G.fmt(th) + '°</span><span>central (arco AB) = <b style="color:' + C.ambar + '">' + G.fmt(cen) + '°</b></span><span>central ÷ 2 = <b>' + G.fmt(cen / 2) + '°</b></span>';
+      return '<span>inscrito <b style="color:' + C.verde + '">∡APB</b> = ' + G.fmt(th) + '°</span><span>central (arco AB) = <b style="color:' + C.ambar + '">' + G.fmt(cen) + '°</b></span><span>central ÷ 2 = <b>' + G.fmt(cen / 2) + '°</b></span>';
     }
   };
 
