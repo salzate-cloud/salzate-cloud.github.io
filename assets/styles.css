@@ -759,7 +759,7 @@ p .formula, dd > .formula:not(.formula-display){ padding:0; border:none; backgro
 .award-feature-content .award-thumbnail{ float:right; margin:0 0 6px 14px; }
 .award-thumbnail{
   flex:none;
-  width:clamp(44px,9vw,56px);
+  width:clamp(76px,13vw,104px);
   margin-inline-start:auto;
   border:1px solid var(--rule-strong);
   border-radius:6px;
@@ -1370,8 +1370,8 @@ html[lang="en"] .cursos-v2 .nl-desc{display:none}
 .cursos-v3 .award-note-label{display:none}
 .cursos-v3 .award-note-name{font-size:.86rem}
 .cursos-v3 .award-note-meta{font-size:.74rem}
-.cursos-v3 .award-note .award-thumbnail{width:44px}
-.cursos-v3 .award-note .award-thumbnail img{height:54px;object-fit:contain}
+.cursos-v3 .award-note .award-thumbnail{width:72px}
+.cursos-v3 .award-note .award-thumbnail img{height:auto}
 /* barra: universidades + buscador en una sola fila */
 .cursos-v3 .cursos-zona{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);column-gap:18px;align-items:end}
 .cursos-v3 .cursos-zona>*{grid-column:1/-1}
