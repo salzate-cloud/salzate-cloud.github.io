@@ -1,5 +1,5 @@
 /* Lectura sin internet: las páginas se piden primero a la red y, si no hay conexión,
-   se sirven desde la copia guardada. Versión 1294aee1 */
+   se sirven desde la copia guardada. Versión 27f6fd7d */
 var CACHE = 'libro-' + (self.registration.scope.split('/').filter(Boolean).pop() || 'libro');
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });

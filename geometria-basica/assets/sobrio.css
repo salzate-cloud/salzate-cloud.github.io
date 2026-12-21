@@ -1,0 +1,142 @@
+/* Geometría Básica — capa sobria: una sola paleta, menos cajas, una sección a la vez.
+   Fondo blanco, texto casi negro, un acento verde para lo que se toca. El color fuerte queda en las escenas. */
+:root{--papel:#ffffff;--linea:#e4e7e5;--suave:#6b736e;--acento:#006633;--acentoO:#00482a;--tinte:#f4f7f5}
+
+/* ---------- una sección a la vez ---------- */
+.paginado .vista-fuera{height:0!important;overflow:hidden!important;visibility:hidden!important;margin:0!important;padding:0!important}
+.paginado .pager{display:none}
+.vista-inicio .mapa-cap{display:none}
+.paginado .vista-inicio .mapa-cap{display:block}
+.migas{display:none}
+.paginado .migas{display:flex;justify-content:space-between;gap:12px;margin:8px 0 -26px;font:500 13px var(--sans);color:var(--suave)}
+.migas a{color:var(--suave)}
+.migas a:hover{color:var(--acento)}
+.vnav{display:none}
+.paginado .vnav{display:flex;gap:14px;margin:56px 0 10px;padding-top:22px;border-top:1px solid var(--linea);font-family:var(--sans)}
+.vnav a{flex:1;display:block;padding:14px 18px;border:1px solid var(--linea);border-radius:12px;color:var(--tinta);font-weight:600;font-size:15.5px;line-height:1.35}
+.vnav a small{display:block;font-weight:500;font-size:12.5px;color:var(--suave);margin-bottom:3px}
+.vnav a.vn-sig{text-align:right;background:var(--acento);border-color:var(--acento);color:#fff}
+.vnav a.vn-sig small{color:rgba(255,255,255,.8)}
+.vnav a:hover{text-decoration:none;border-color:var(--acento)}
+.vnav a.vn-sig:hover{background:var(--acentoO)}
+.vnav a.vn-ant:only-child{flex:0 1 50%}
+
+.mapa-cap{margin:34px 0 10px;font-family:var(--sans)}
+.mapa-cap .mc-tit{font-size:12.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--suave);margin-bottom:8px}
+.mc-lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--linea)}
+.mc-lista li{border-bottom:1px solid var(--linea)}
+.mc-lista a{display:flex;align-items:baseline;gap:14px;padding:12px 6px;color:var(--tinta)}
+.mc-lista a:hover{text-decoration:none;background:var(--tinte)}
+.mc-n{flex:0 0 44px;font-weight:700;color:var(--acento);font-variant-numeric:tabular-nums}
+.mc-t{flex:1;font-size:16px}
+.mc-m{font-size:12.5px;color:var(--suave);white-space:nowrap}
+.mc-v{flex:0 0 18px;height:18px;border-radius:50%;border:1.5px solid #cfd6d2;align-self:center}
+.mc-lista li.visto .mc-v{background:var(--acento);border-color:var(--acento);box-shadow:inset 0 0 0 3px #fff}
+.mc-empezar{display:inline-block;margin-top:18px;padding:11px 20px;border-radius:999px;background:var(--acento);color:#fff!important;font-weight:600}
+.mc-empezar:hover{text-decoration:none;background:var(--acentoO)}
+.toc .secs a.aqui{color:var(--acento);font-weight:700;background:var(--tinte)}
+
+/* ---------- selector de vista ---------- */
+.modo-barra{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 4px;padding:0;background:none;border:0;font:13px var(--sans);color:var(--suave)}
+.modo-barra>span{margin-right:4px;text-transform:none;letter-spacing:0;font-weight:500}
+.modo-barra button{flex:0 0 auto!important;font:500 13px var(--sans)!important;color:var(--suave)!important;background:none!important;border:1px solid var(--linea)!important;border-radius:999px!important;padding:5px 13px!important;box-shadow:none!important}
+.modo-barra button.activo{color:#fff!important;background:var(--tinta)!important;border-color:var(--tinta)!important}
+.modo-barra button small{display:none}
+
+/* ---------- títulos ---------- */
+h2{color:var(--tinta);border-bottom:0;font-weight:600;margin-top:52px}
+.paginado .vista h2:first-of-type{margin-top:34px}
+h2::after{content:"";display:block;width:44px;height:3px;background:var(--acento);margin-top:10px;border-radius:2px}
+h3{color:var(--tinta)}
+
+/* ---------- cajas de teoría: sin relleno, una línea a la izquierda ---------- */
+.caja,.caja.definicion,.caja.postulado,.caja.axioma,.caja.teorema,.caja.lema,.caja.corolario,.caja.proposicion,.caja.observacion,.caja.historia,.caja.construccion,.caja.taller,.caja.muestra{background:transparent!important;border:0!important;border-left:3px solid var(--acento)!important;border-radius:0!important;box-shadow:none!important;padding:4px 0 4px 18px}
+.caja.teorema,.caja.lema,.caja.corolario,.caja.proposicion{border-left-color:var(--tinta)!important}
+.caja.ejemplo,.caja.observacion,.caja.historia,.caja.muestra{border-left:2px solid #cfd6d2!important}
+.caja.cuidado{background:transparent!important;border:0!important;border-left:3px solid #c47800!important;border-radius:0!important}
+.caja .btit,.caja.definicion .btit,.caja.teorema .btit,.caja.lema .btit,.caja.corolario .btit,.caja.proposicion .btit,.caja.postulado .btit,.caja.ejemplo .btit,.caja.observacion .btit,.caja.historia .btit{color:var(--tinta);font-size:14px;letter-spacing:.1px;font-variant:normal}
+.caja.definicion .btit .bnum,.caja.postulado .btit .bnum{color:var(--acento)}
+.caja.cuidado .btit{color:#9a5c00}
+.caja.cuidado .btit::before{content:""}
+details.prueba .pbody{border-left:1px solid var(--linea)}
+details.prueba>summary:hover{background:var(--tinte)}
+
+/* ---------- lo esencial ---------- */
+.ex-esencial{background:none!important;border:0!important;padding:0!important;border-radius:0!important}
+.ex-tit{font:700 12.5px var(--sans)!important;letter-spacing:1.4px;text-transform:uppercase;color:var(--suave)!important;margin:30px 0 4px!important}
+.ex-tit::after{background:var(--linea)!important}
+.ex-tit span{display:none}
+.ex-ficha{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 6px!important}
+button.ex-vdemo{color:var(--acento);border:1px solid var(--linea);background:#fff}
+button.ex-vdemo:hover,button.ex-vdemo.abierto{background:var(--tinte);border-color:var(--acento)}
+
+/* ---------- plegables (más para explorar, teoría completa) ---------- */
+details.ex-explora,details.ex-teoria{margin:1.6em 0;border:1px solid var(--linea)!important;border-radius:12px;background:#fff!important;padding:0 16px}
+details.ex-explora>summary,details.ex-teoria>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:13px 0;font:600 15px var(--sans);color:var(--tinta)}
+details.ex-explora>summary::-webkit-details-marker,details.ex-teoria>summary::-webkit-details-marker{display:none}
+details.ex-explora>summary::before,details.ex-teoria>summary::before{content:"+";display:inline-block;width:20px;color:var(--acento);font-weight:700}
+details.ex-explora[open]>summary::before,details.ex-teoria[open]>summary::before{content:"−"}
+details.ex-explora>summary small,details.ex-teoria>summary small{font-weight:400;font-size:13px;color:var(--suave)}
+details.ex-explora[open],details.ex-teoria[open]{padding-bottom:12px}
+
+/* ---------- entrada del capítulo ---------- */
+.gancho{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:26px 0 22px!important;font-size:1.12em;color:#3a423e}
+.gancho::before{content:none!important}
+.gancho .gtit{color:var(--suave)!important;font-weight:700;font-size:12.5px}
+.progreso{background:none!important;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);border-radius:0!important;padding:8px 0!important;font-size:12.5px;color:var(--suave)}
+.progreso .barra{height:5px;background:#edf0ee}
+.progreso .barra i{background:var(--acento)!important}
+.problema{border:1px solid var(--linea)!important;border-radius:12px}
+.problema .pbtit{background:#fff!important;color:var(--tinta)!important;border-bottom:1px solid var(--linea);font-size:14.5px}
+
+/* ---------- práctica ---------- */
+.comprueba{background:none!important;border-left:3px solid #cfd6d2!important;border-radius:0!important;padding:4px 0 4px 18px!important}
+.ejemplitos{background:#fff!important;border:1px solid var(--linea)!important}
+.ej-cab{background:#fff!important;border-bottom:1px solid var(--linea)!important}
+.ej-btn,.pv-btn{background:var(--acento)}
+.ej-sec,.pv-btn.sec{border-color:var(--linea)}
+details.resp-plegada>summary{color:var(--acento);border-color:var(--linea)}
+details.resp-plegada .rp-cuerpo{background:var(--tinte);border-left-color:#cfd6d2}
+.recordar{background:none;border:0;border-left:3px solid #cfd6d2;border-radius:0}
+.errores{background:none;border:0;border-left:3px solid #c0392b;border-radius:0}
+.ojo{border:1px solid #ecc9c4!important;background:#fff!important;border-radius:12px}
+.ojo .otit{background:#fff!important;border-bottom:1px solid #f3dcd8;font-weight:700!important}
+.historia{background:none!important;border-left:2px solid #cfd6d2!important}
+.historia::before{content:none!important}
+.idea{background:none;border-left:3px solid #c47800}
+.quiz{background:#fff!important;border:1px solid var(--linea)!important;box-shadow:none!important}
+.quiz .q{border-top-color:var(--linea)}
+.quiz button.comprobar{background:var(--acento)}
+.act{box-shadow:none;border-color:var(--linea)}
+.act .ahead,.act.ordena .ahead,.act.error .ahead,.act.lab .ahead,.act.lab.explora .ahead{background:#fff!important;color:var(--tinta)!important;border-bottom:1px solid var(--linea)}
+.act .botones button.prim,.act.error .botones button.prim,.revela button.sig,.comentar .botones button.prim{background:var(--acento)!important;border-color:var(--acento)!important}
+.ejercicios>ol>li{border-color:var(--linea)}
+
+/* ---------- figuras interactivas: marco neutro ---------- */
+.applet,.applet.demo{border:1px solid var(--linea)!important;box-shadow:none!important;border-radius:12px}
+.applet .ahead,.applet.demo .ahead{background:#fff!important;color:var(--tinta)!important;border-bottom:1px solid var(--linea)!important;font-weight:600}
+.applet .ahead .tag,.applet.demo .ahead .tag,.demo.guiada .ahead .tag{background:#eef1ef!important;color:var(--suave)!important;font-weight:700}
+.applet .afoot{background:#fff!important;border-top-color:var(--linea)!important}
+.applet .afoot .lect>span{box-shadow:none;border-color:var(--linea)}
+.ctl2d,.ctl3d{background:#fff!important;border-top-color:var(--linea)!important}
+
+/* ---------- recorridos: misma cabecera para todos; la escena conserva su color ---------- */
+.recorrido{background:#1f2724!important;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.10)!important;border-radius:14px}
+.rc2-cab{background:#1f2724!important}
+.rc2-tit>span{display:none}
+.rc2-nav li.actual{color:#1f2724!important}
+.rc2-cuerpo{background:#fff!important;color:var(--tinta)!important}
+.rc2-btn.prim,.rc2-btn.activo{background:var(--acento)!important;border-color:var(--acento)!important}
+
+/* ---------- impresión: todo el capítulo ---------- */
+@media print{.paginado .vista-fuera{height:auto!important;visibility:visible!important;overflow:visible!important}.migas,.vnav,.mapa-cap,.modo-barra{display:none!important}.paginado .pager{display:flex}}
+@media (max-width:640px){.paginado .vnav{flex-direction:column}.vnav a.vn-sig{text-align:left}.mc-m{display:none}}
+
+/* ---------- portada ---------- */
+.recursos .pe{display:none}
+.recursos a{box-shadow:none!important}
+.recursos a:hover{transform:none!important;border-color:var(--acento)!important}
+.tarjeta:hover{transform:none;box-shadow:none;border-color:var(--acento)}
+.medallas .med{box-shadow:none}
+.migas .ver-todo{font:inherit;color:var(--suave);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.migas .ver-todo:hover{color:var(--acento)}
