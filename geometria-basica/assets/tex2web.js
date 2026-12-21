@@ -140,10 +140,11 @@
     s.rec = rec; s.explora = explora; s.fichas = fichas; s.practica = practica; s.teoria = teoria;
     // envolturas
     if (explora.length) {
-      s.wExp = el('div', 'ex-bloque ex-explora', '<div class="ex-tit"><span>🔍</span>' + (EN ? 'Explore' : 'Explore') + '</div>');
+      s.wExp = el('details', 'ex-explora', '<summary><span class="ex-tt">' + (EN ? 'More to explore' : 'Más para explorar') + '</span><small>' + explora.length + (EN ? (explora.length > 1 ? ' interactive figures' : ' interactive figure') : (explora.length > 1 ? ' figuras interactivas' : ' figura interactiva')) + '</small></summary>');
+      s.wExp.addEventListener('toggle', function () { if (s.wExp.open) window.dispatchEvent(new Event('resize')); });
     }
     if (fichas.length) {
-      s.wEse = el('div', 'ex-bloque ex-esencial', '<div class="ex-tit"><span>⭐</span>' + (EN ? 'The essentials' : 'Lo esencial') + '</div>');
+      s.wEse = el('div', 'ex-bloque ex-esencial', '<div class="ex-tit">' + (EN ? 'The essentials' : 'Lo esencial') + '</div>');
       fichas.forEach(function (f) {
         f.w = el('div', 'ex-ficha');
         if (f.demo) {
@@ -155,14 +156,13 @@
     }
     if (teoria.length) {
       var min = Math.max(1, Math.round(palabras(teoria) / 200));
-      s.wTeo = el('details', 'ex-teoria', '<summary><span class="ex-tt">' + (EN ? '📖 The full theory of this section, as in the book' : '📖 La teoría completa de la sección, como en el libro') + '</span><small>' + (EN ? 'explanations, examples and figures · ' : 'explicaciones, ejemplos y figuras · ') + min + ' min</small></summary>');
+      s.wTeo = el('details', 'ex-teoria', '<summary><span class="ex-tt">' + (EN ? 'The full theory of this section' : 'La teoría completa de la sección') + '</span><small>' + (EN ? 'as in the book · ' : 'como en el libro · ') + min + ' min</small></summary>');
     }
   });
 
   function armar(s) {
     var tras = s.h2, poner = function (n) { tras.parentNode.insertBefore(n, tras.nextSibling); tras = n; };
     s.rec.forEach(poner);
-    if (s.wExp) { poner(s.wExp); s.explora.forEach(function (n) { s.wExp.appendChild(n); }); }
     if (s.wEse) {
       poner(s.wEse);
       s.fichas.forEach(function (f) {
@@ -171,6 +171,7 @@
       });
     }
     s.practica.forEach(poner);
+    if (s.wExp) { poner(s.wExp); s.explora.forEach(function (n) { s.wExp.appendChild(n); }); }
     if (s.wTeo) { poner(s.wTeo); s.teoria.forEach(function (n) { s.wTeo.appendChild(n); }); }
   }
   function desarmar(s) {
@@ -182,11 +183,13 @@
     document.body.classList.toggle('modo-explorar', modo === 'explorar');
     secciones.forEach(modo === 'explorar' ? armar : desarmar);
     barra.querySelectorAll('button').forEach(function (b) { b.classList.toggle('activo', b.getAttribute('data-m') === modo); });
+    document.dispatchEvent(new CustomEvent('gb-modo', { detail: modo }));
   }
   /* un enlace a algo plegado lo abre */
   function abrirHacia(id) {
     var t = id && document.getElementById(id); if (!t) return;
     var d = t.closest('details.ex-teoria'); if (d && !d.open) d.open = true;
+    var dx = t.closest('details.ex-explora'); if (dx && !dx.open) dx.open = true;
     var dm = t.closest('.applet.demo[hidden]'); if (dm) { var f = dm.closest('.ex-ficha'), b = f && f.querySelector('.ex-vdemo'); if (b) b.click(); }
     var pr = t.closest('details.prueba'); if (pr && !pr.open) pr.open = true;
   }
@@ -194,9 +197,9 @@
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) abrirHacia(decodeURIComponent(a.getAttribute('href').slice(1))); }, true);
 
   var barra = el('div', 'modo-barra');
-  barra.innerHTML = '<span>' + (EN ? 'How do you want to study?' : '¿Cómo quiere estudiar?') + '</span>' +
-    '<button type="button" data-m="explorar">🧭 ' + (EN ? 'Explore' : 'Explorar') + ' <small>' + (EN ? 'interactive first; the theory, folded' : 'lo interactivo primero; la teoría, plegada') + '</small></button>' +
-    '<button type="button" data-m="leer">📖 ' + (EN ? 'Read everything' : 'Leer todo') + ' <small>' + (EN ? 'in the order of the book' : 'en el orden del libro') + '</small></button>';
+  barra.innerHTML = '<span>' + (EN ? 'View:' : 'Ver:') + '</span>' +
+    '<button type="button" data-m="explorar">' + (EN ? 'One section at a time' : 'Una sección a la vez') + '</button>' +
+    '<button type="button" data-m="leer">' + (EN ? 'Whole chapter, as in the book' : 'Todo el capítulo, como en el libro') + '</button>';
   var cab = document.querySelector('.cabecera');
   cab.parentNode.insertBefore(barra, cab.nextSibling);
   barra.addEventListener('click', function (e) {
