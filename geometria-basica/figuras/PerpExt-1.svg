@@ -1,49 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="130.88" height="123.46" viewBox="0 0 130.88 123.46">
 <defs>
-<filter id="filter-remove-color-and-invert-alpha" x="0%" y="0%" width="100%" height="100%">
-<feColorMatrix color-interpolation-filters="sRGB" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1 1"/>
-</filter>
-<filter id="filter-0" x="0%" y="0%" width="100%" height="100%">
-<feImage xlink:href="#compositing-group-1" result="source" x="0" y="0" width="157.06" height="148.15"/>
-<feImage xlink:href="#compositing-group-2" result="destination" x="0" y="0" width="157.06" height="148.15"/>
-<feBlend in="source" in2="destination" mode="multiply" color-interpolation-filters="sRGB"/>
-</filter>
-<filter id="filter-1" x="0%" y="0%" width="100%" height="100%">
-<feImage xlink:href="#compositing-group-3" result="source" x="0" y="0" width="157.06" height="148.15"/>
-<feImage xlink:href="#compositing-group-4" result="destination" x="0" y="0" width="157.06" height="148.15"/>
-<feComposite in="source" in2="destination" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" color-interpolation-filters="sRGB"/>
-</filter>
-<filter id="filter-2" x="0%" y="0%" width="100%" height="100%">
-<feImage xlink:href="#compositing-group-6" result="source" x="0" y="0" width="157.06" height="148.15"/>
-<feImage xlink:href="#compositing-group-7" result="destination" x="0" y="0" width="157.06" height="148.15"/>
-<feBlend in="source" in2="destination" mode="multiply" color-interpolation-filters="sRGB"/>
-</filter>
-<filter id="filter-3" x="0%" y="0%" width="100%" height="100%">
-<feImage xlink:href="#compositing-group-8" result="source" x="0" y="0" width="157.06" height="148.15"/>
-<feImage xlink:href="#compositing-group-9" result="destination" x="0" y="0" width="157.06" height="148.15"/>
-<feComposite in="source" in2="destination" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" color-interpolation-filters="sRGB"/>
-</filter>
-<filter id="filter-4" x="0%" y="0%" width="100%" height="100%">
-<feImage xlink:href="#compositing-group-11" result="source" x="0" y="0" width="157.06" height="148.15"/>
-<feImage xlink:href="#compositing-group-12" result="destination" x="0" y="0" width="157.06" height="148.15"/>
-<feBlend in="source" in2="destination" mode="multiply" color-interpolation-filters="sRGB"/>
-</filter>
-<filter id="filter-5" x="0%" y="0%" width="100%" height="100%">
-<feImage xlink:href="#compositing-group-13" result="source" x="0" y="0" width="157.06" height="148.15"/>
-<feImage xlink:href="#compositing-group-14" result="destination" x="0" y="0" width="157.06" height="148.15"/>
-<feComposite in="source" in2="destination" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" color-interpolation-filters="sRGB"/>
-</filter>
-<filter id="filter-6" x="0%" y="0%" width="100%" height="100%">
-<feImage xlink:href="#compositing-group-16" result="source" x="0" y="0" width="157.06" height="148.15"/>
-<feImage xlink:href="#compositing-group-17" result="destination" x="0" y="0" width="157.06" height="148.15"/>
-<feBlend in="source" in2="destination" mode="multiply" color-interpolation-filters="sRGB"/>
-</filter>
-<filter id="filter-7" x="0%" y="0%" width="100%" height="100%">
-<feImage xlink:href="#compositing-group-18" result="source" x="0" y="0" width="157.06" height="148.15"/>
-<feImage xlink:href="#compositing-group-19" result="destination" x="0" y="0" width="157.06" height="148.15"/>
-<feComposite in="source" in2="destination" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" color-interpolation-filters="sRGB"/>
-</filter>
 <g>
 <g id="glyph-0-0">
 <path d="M 0.17 -1.02 C 0.14 -0.98 0.11 -0.95 0.11 -0.92 C 0.11 -0.88 0.17 -0.78 0.23 -0.78 C 0.3 -0.78 0.31 -0.81 0.61 -1.11 C 0.69 -1.17 0.91 -1.38 0.98 -1.45 C 1.08 -0.64 1.39 0.12 2.14 0.12 C 2.55 0.12 2.91 -0.11 3.12 -0.27 C 3.28 -0.38 3.77 -0.78 3.77 -0.88 C 3.77 -0.91 3.73 -1 3.64 -1 C 3.61 -1 3.59 -0.98 3.5 -0.91 C 2.84 -0.27 2.45 -0.11 2.16 -0.11 C 1.69 -0.11 1.53 -0.64 1.53 -1.45 C 1.53 -1.52 1.55 -1.98 1.58 -2.03 C 1.59 -2.06 1.59 -2.09 1.81 -2.3 C 2.64 -3.12 4.11 -4.88 4.11 -6.47 C 4.11 -6.66 4.11 -7.28 3.5 -7.28 C 2.64 -7.28 1.88 -5.58 1.78 -5.34 C 1.28 -4.22 0.95 -3 0.95 -1.78 Z M 1.62 -2.47 C 1.66 -2.58 2.09 -4.88 2.69 -6.08 C 2.97 -6.64 3.19 -7.05 3.52 -7.05 C 3.86 -7.05 3.86 -6.69 3.86 -6.52 C 3.86 -4.8 2.12 -2.98 1.62 -2.47 Z M 1.62 -2.47 "/>
@@ -70,27 +27,7 @@
 <clipPath id="clip-1">
 <path clip-rule="nonzero" d="M 110 47 L 130.54 47 L 130.54 74 L 110 74 Z M 110 47 "/>
 </clipPath>
-<g id="compositing-group-0" transform="translate(13.09, 12.35)">
-<rect x="-13.09" y="-12.35" width="157.06" height="148.15" fill="rgb(0%, 0%, 0%)" fill-opacity="0"/>
-<rect x="-13.09" y="-12.35" width="157.06" height="148.15" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
-</g>
-<mask id="mask-0">
-<use xlink:href="#compositing-group-0"/>
-</mask>
-<mask id="mask-1">
-<use xlink:href="#compositing-group-0" filter="url(#filter-remove-color-and-invert-alpha)"/>
-</mask>
-<mask id="mask-2">
-<g transform="translate(13.09, 12.35)">
-<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 19.69 60.42 L 33.8 60.42 C 33.8 56.68 32.31 53.09 29.66 50.44 Z M 19.69 60.42 "/>
-</g>
-</mask>
-<g id="compositing-group-1" mask="url(#mask-2)">
-<g transform="translate(13.09, 12.35)">
-<rect x="-13.09" y="-12.35" width="157.06" height="148.15" fill="rgb(85%, 91%, 88%)" fill-opacity="1"/>
-</g>
-</g>
-<g id="compositing-group-2" transform="translate(13.09, 12.35)">
+</defs>
 <path fill="none" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M -11.89 0 L 103.45 0 " transform="matrix(1, 0, 0, -1, 19.69, 60.42)"/>
 <path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 4.73 60.42 L 9.09 62.07 L 7.65 60.42 L 9.09 58.77 Z M 4.73 60.42 "/>
 <g clip-path="url(#clip-0)">
@@ -104,110 +41,10 @@
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 <use xlink:href="#glyph-0-0" x="120.76" y="57.84"/>
 </g>
-</g>
-<g id="compositing-group-3" filter="url(#filter-0)" mask="url(#mask-0)">
-<rect x="0" y="0" width="157.06" height="148.15" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
-</g>
-<g id="compositing-group-4" mask="url(#mask-1)">
-<use xlink:href="#compositing-group-2"/>
-</g>
-<g id="compositing-group-5" transform="translate(13.09, 12.35)">
-<rect x="-13.09" y="-12.35" width="157.06" height="148.15" fill="rgb(0%, 0%, 0%)" fill-opacity="0"/>
-<rect x="-13.09" y="-12.35" width="157.06" height="148.15" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
-</g>
-<mask id="mask-3">
-<use xlink:href="#compositing-group-5"/>
-</mask>
-<mask id="mask-4">
-<use xlink:href="#compositing-group-5" filter="url(#filter-remove-color-and-invert-alpha)"/>
-</mask>
-<mask id="mask-5">
-<g transform="translate(13.09, 12.35)">
-<path fill="none" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(100%, 100%, 100%)" stroke-opacity="1" stroke-miterlimit="10" d="M 14.18 0 C 14.18 3.76 12.68 7.36 10.02 10.02 " transform="matrix(1, 0, 0, -1, 19.69, 60.42)"/>
-</g>
-</mask>
-<g id="compositing-group-6" mask="url(#mask-5)">
-<g transform="translate(13.09, 12.35)">
-<rect x="-13.09" y="-12.35" width="157.06" height="148.15" fill="rgb(0%, 40%, 20%)" fill-opacity="1"/>
-</g>
-</g>
-<g id="compositing-group-7" transform="translate(13.09, 12.35)">
-<g filter="url(#filter-1)" transform="translate(-13.09, -12.35)">
-<rect x="0" y="0" width="157.06" height="148.15" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
-</g>
-</g>
-<g id="compositing-group-8" filter="url(#filter-2)" mask="url(#mask-3)">
-<rect x="0" y="0" width="157.06" height="148.15" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
-</g>
-<g id="compositing-group-9" mask="url(#mask-4)">
-<use xlink:href="#compositing-group-7"/>
-</g>
-<g id="compositing-group-10" transform="translate(13.09, 12.35)">
-<rect x="-13.09" y="-12.35" width="157.06" height="148.15" fill="rgb(0%, 0%, 0%)" fill-opacity="0"/>
-<rect x="-13.09" y="-12.35" width="157.06" height="148.15" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
-</g>
-<mask id="mask-6">
-<use xlink:href="#compositing-group-10"/>
-</mask>
-<mask id="mask-7">
-<use xlink:href="#compositing-group-10" filter="url(#filter-remove-color-and-invert-alpha)"/>
-</mask>
-<mask id="mask-8">
-<g transform="translate(13.09, 12.35)">
-<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 19.69 60.42 L 29.66 70.39 C 32.31 67.75 33.8 64.16 33.8 60.42 Z M 19.69 60.42 "/>
-</g>
-</mask>
-<g id="compositing-group-11" mask="url(#mask-8)">
-<g transform="translate(13.09, 12.35)">
-<rect x="-13.09" y="-12.35" width="157.06" height="148.15" fill="rgb(85%, 91%, 88%)" fill-opacity="1"/>
-</g>
-</g>
-<g id="compositing-group-12" transform="translate(13.09, 12.35)">
-<g filter="url(#filter-3)" transform="translate(-13.09, -12.35)">
-<rect x="0" y="0" width="157.06" height="148.15" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
-</g>
-</g>
-<g id="compositing-group-13" filter="url(#filter-4)" mask="url(#mask-6)">
-<rect x="0" y="0" width="157.06" height="148.15" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
-</g>
-<g id="compositing-group-14" mask="url(#mask-7)">
-<use xlink:href="#compositing-group-12"/>
-</g>
-<g id="compositing-group-15" transform="translate(13.09, 12.35)">
-<rect x="-13.09" y="-12.35" width="157.06" height="148.15" fill="rgb(0%, 0%, 0%)" fill-opacity="0"/>
-<rect x="-13.09" y="-12.35" width="157.06" height="148.15" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
-</g>
-<mask id="mask-9">
-<use xlink:href="#compositing-group-15"/>
-</mask>
-<mask id="mask-10">
-<use xlink:href="#compositing-group-15" filter="url(#filter-remove-color-and-invert-alpha)"/>
-</mask>
-<mask id="mask-11">
-<g transform="translate(13.09, 12.35)">
-<path fill="none" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(100%, 100%, 100%)" stroke-opacity="1" stroke-miterlimit="10" d="M 10.02 -10.02 C 12.68 -7.36 14.18 -3.76 14.18 0 " transform="matrix(1, 0, 0, -1, 19.69, 60.42)"/>
-</g>
-</mask>
-<g id="compositing-group-16" mask="url(#mask-11)">
-<g transform="translate(13.09, 12.35)">
-<rect x="-13.09" y="-12.35" width="157.06" height="148.15" fill="rgb(0%, 40%, 20%)" fill-opacity="1"/>
-</g>
-</g>
-<g id="compositing-group-17" transform="translate(13.09, 12.35)">
-<g filter="url(#filter-5)" transform="translate(-13.09, -12.35)">
-<rect x="0" y="0" width="157.06" height="148.15" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
-</g>
-</g>
-<g id="compositing-group-18" filter="url(#filter-6)" mask="url(#mask-9)">
-<rect x="0" y="0" width="157.06" height="148.15" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
-</g>
-<g id="compositing-group-19" mask="url(#mask-10)">
-<use xlink:href="#compositing-group-17"/>
-</g>
-</defs>
-<g filter="url(#filter-7)" transform="translate(-13.09, -12.35)">
-<rect x="0" y="0" width="157.06" height="148.15" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
-</g>
+<path fill-rule="nonzero" fill="rgb(85%, 91%, 88%)" fill-opacity="0.55" d="M 19.69 60.42 L 33.8 60.42 C 33.8 56.68 32.31 53.09 29.66 50.44 Z M 19.69 60.42 "/>
+<path fill="none" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 40%, 20%)" stroke-opacity="1" stroke-miterlimit="10" d="M 14.18 0 C 14.18 3.76 12.68 7.36 10.02 10.02 " transform="matrix(1, 0, 0, -1, 19.69, 60.42)"/>
+<path fill-rule="nonzero" fill="rgb(85%, 91%, 88%)" fill-opacity="0.55" d="M 19.69 60.42 L 29.66 70.39 C 32.31 67.75 33.8 64.16 33.8 60.42 Z M 19.69 60.42 "/>
+<path fill="none" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 40%, 20%)" stroke-opacity="1" stroke-miterlimit="10" d="M 10.02 -10.02 C 12.68 -7.36 14.18 -3.76 14.18 0 " transform="matrix(1, 0, 0, -1, 19.69, 60.42)"/>
 <path fill="none" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0 0 L 45.78 45.78 " transform="matrix(1, 0, 0, -1, 19.69, 60.42)"/>
 <path fill="none" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0 0 L 45.78 -45.78 " transform="matrix(1, 0, 0, -1, 19.69, 60.42)"/>
 <path fill="none" stroke-width="0.45" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 19.84 25.94 L 25.94 19.84 " transform="matrix(1, 0, 0, -1, 19.69, 60.42)"/>
