@@ -91,7 +91,7 @@
         o = o || {}; var a = o.px ? p : this.X(p);
         var dx = o.dx || 0, dy = o.dy || 0;
         this.put('<text x="' + (a[0] + dx) + '" y="' + (a[1] + dy) + '" fill="' + (o.c || '#222') + '" font-size="' + (o.size || 16) +
-          '" text-anchor="' + (o.anchor || 'middle') + '" dominant-baseline="middle" font-family="Palatino Linotype,Book Antiqua,Palatino,Georgia,serif"' +
+          '" text-anchor="' + (o.anchor || 'middle') + '" dominant-baseline="middle" font-family="KaTeX_Main,Palatino Linotype,Book Antiqua,Palatino,Georgia,serif"' +
           (o.bold ? ' font-weight="700"' : '') + (o.it === false ? '' : ' font-style="italic"') +
           ' paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">' + t + '</text>');
       },

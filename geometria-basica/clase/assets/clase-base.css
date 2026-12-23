@@ -233,3 +233,64 @@ ol.incisos>li>strong:first-child{margin-right:.25em}
 .slide.actividad .act figure.actfig svg.actfig{max-height:440px}
 .figu figure.interp svg{width:100%;height:auto;max-height:470px;display:block;margin:0 auto}
 .figu figure.interp figcaption{font-size:16px;color:var(--gris,#5a5a5a);text-align:center;margin-top:6px}
+
+/* ---------- pruebas por pasos ---------- */
+.slide .cols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.slide.bloque .figu{min-height:0;align-self:center}
+.slide .figu figure.fig svg.actfig{width:100%;height:auto;max-height:500px;display:block;margin:0 auto}
+.slide .figu figure figcaption{font-size:20px!important;color:#3d4a43;line-height:1.35;margin-top:10px}
+.slide .figu figcaption .katex{font-size:1.05em}
+.slide .prueba:not(.zona){border-left:0;padding-left:0;margin-top:16px}
+.slide .prueba .ptit{display:flex;align-items:center;gap:12px;font-size:17px;margin-bottom:8px}
+.prueba .ptit::after{content:attr(data-cuenta);font-weight:600;font-size:14px;color:var(--gris);font-variant-numeric:tabular-nums}
+.pvista{overflow:hidden}
+.caja .bbody{overflow:hidden}.dz{position:relative;transition:transform .35s ease}.bbody.corrida{-webkit-mask-image:linear-gradient(transparent 0,#000 34px);mask-image:linear-gradient(transparent 0,#000 34px)}
+.katex.junta{white-space:nowrap}
+.slide.seccion .sc,.slide.oscura .sc,.slide.gancho .sc{flex:none;overflow:visible}
+.pvista.corrida{-webkit-mask-image:linear-gradient(transparent 0,#000 34px);mask-image:linear-gradient(transparent 0,#000 34px)}
+.pasos-d{list-style:none;margin:0;padding:0;counter-reset:paso;position:relative;transition:transform .35s ease}
+.pasos-d>.paso{counter-increment:paso;position:relative;padding:5px 10px 5px 44px;margin:0 0 5px;border-radius:8px}
+.pasos-d>.paso::before{content:counter(paso);position:absolute;left:4px;top:9px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--sans);color:var(--verde);background:var(--verdeC);transition:background .3s,color .3s}
+.pasos-d>.paso.ultimo::before{background:var(--verde);color:#fff}
+.enfoque .pasos-d>.paso.vis:not(.ultimo){opacity:.5}
+.paso p{margin:0}
+.paso .katex-display{margin:.35em 0}
+.paso .qed{float:none!important;margin-left:10px;color:var(--verde)}
+.paso .nro{color:var(--verde);font-family:var(--sans);font-size:.85em}
+.f.fi{transform:none}
+
+/* ideas cortas */
+.s-texto .texto{font-size:29px;line-height:1.42}
+.ideas{list-style:none;margin:0!important;padding:0;display:grid;gap:17px;max-width:1090px}
+.ideas li{position:relative;padding:2px 10px 2px 30px;border-radius:8px}
+.ideas li::before{content:"";position:absolute;left:4px;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--verde)}
+.ideas li:first-child{font-size:1.06em}
+.slide.bloque .caja{font-size:26px}
+
+/* etiquetas de las figuras, compuestas con LaTeX */
+.etq path{stroke:var(--papel,#fcfcfa);stroke-width:.17;stroke-linejoin:round;paint-order:stroke;transition:fill .3s}
+.etq.cita path{fill:#b3261e}
+.etq.limpia path{stroke:none}
+.columna{overflow:hidden}.columna.corrida{-webkit-mask-image:linear-gradient(transparent 0,#000 34px);mask-image:linear-gradient(transparent 0,#000 34px)}
+.razon{display:block;font-size:.8em;color:var(--teal);line-height:1.35;margin-top:2px}
+.slide .caja.historia .btit::first-letter{margin:0}
+.slide .caja.historia::before{content:none}
+
+/* figura por etapas: cambia con los pasos de la prueba */
+.pila{display:grid;align-items:center;justify-items:center}
+.slide .pila img{grid-area:1/1;opacity:0;transition:opacity .4s ease;width:100%!important;max-height:470px;object-fit:contain;cursor:default}
+.slide .pila img.on{opacity:1}
+
+/* actividades: aprovechan todo el ancho */
+.slide.actividad .act{max-width:none}
+.slide.actividad .act.ordena .abody,.slide.actividad .act.ordena .abody:has(>figure.actfig){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;align-items:start}
+.slide.actividad .act.ordena .abody>*{grid-column:1/-1}
+.slide.actividad .act.ordena .abody>.enun{grid-column:1;grid-row:1;align-self:center}
+.slide.actividad .act.ordena .abody>figure.actfig{grid-column:2;grid-row:1;position:static;margin:0}
+.slide.actividad .act.ordena figure.actfig svg.actfig{max-height:135px}
+.slide.actividad .act.ordena .ztit:has(+.banco){grid-column:1;grid-row:2}
+.slide.actividad .act.ordena .banco{grid-column:1;grid-row:3}
+.slide.actividad .act.ordena .ztit:has(+.prueba){grid-column:2;grid-row:2}
+.slide.actividad .act.ordena .zona.prueba{grid-column:2;grid-row:3;margin:0;min-height:200px}
+.slide.actividad .act.ordena .bloque{font-size:20px}
+.slide .paso.bloq table{font-size:.8em!important}.slide .paso.bloq th,.slide .paso.bloq td{padding:5px 8px!important}
