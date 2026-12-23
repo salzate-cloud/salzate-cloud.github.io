@@ -294,3 +294,21 @@ ol.incisos>li>strong:first-child{margin-right:.25em}
 .slide.actividad .act.ordena .zona.prueba{grid-column:2;grid-row:3;margin:0;min-height:200px}
 .slide.actividad .act.ordena .bloque{font-size:20px}
 .slide .paso.bloq table{font-size:.8em!important}.slide .paso.bloq th,.slide .paso.bloq td{padding:5px 8px!important}
+
+/* ---------- guion de clase ---------- */
+.chip{font-family:var(--sans);font-size:14px;font-weight:700;border-radius:999px;padding:5px 13px;margin-bottom:4px;white-space:nowrap;color:#fff;background:var(--verde)}
+.chip.idea{background:var(--teal)}.chip.libro{background:#fff;color:var(--gris);box-shadow:inset 0 0 0 1.5px #b9c4be}
+.chip.pregunta{background:#664896}.chip.ejemplo{background:#22357e}.chip.reto{background:#a85f00}
+.st h2{min-width:0}
+.idea-c{margin-top:16px}.idea-c .ptit{font-family:var(--sans);font-size:17px;font-weight:700;color:var(--teal);margin-bottom:8px}
+.pasos-d.sin-num>.paso{padding-left:26px}.pasos-d.sin-num>.paso::before{content:"";left:6px;top:17px;width:9px;height:9px;background:var(--teal)}
+.prueba.plegada .ptit,.prueba.plegada .pvista{display:none}
+.ver-prueba{font:600 15px var(--sans);color:var(--teal);background:#fff;border:1.5px solid #a7cfd3;border-radius:9px;padding:7px 14px;cursor:pointer;margin-bottom:10px}
+.ver-prueba:hover{border-color:var(--teal)}
+.slide .caja.enun-ejemplo{background:#eef1fa;border-left-color:#22357e}.slide .caja.enun-reto{background:#fdf3e3;border-left-color:#a85f00}
+.g-pregunta .ideas{font-size:28px}.g-pregunta .ideas li::before{background:#664896}
+.limpia{list-style:none;padding:0!important;display:grid;gap:9px}
+.plan{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:11px;font-size:25px}.plan b{display:inline-block;width:92px;font:700 18px var(--sans);opacity:.85}
+.slide.oscura.sesion h1{font-size:44px;max-width:960px}
+.vf{margin:0;padding-left:1.3em;display:grid;gap:26px;font-size:28px}.vf .resp{font-size:25px;margin-top:8px;padding:8px 16px;border-radius:8px;background:#fbeaea}.vf .resp.v{background:#e8f3ec}
+.st .chip{display:inline-flex;align-items:center;height:28px;padding:0 13px;line-height:1;align-self:center;flex:none;margin:0}

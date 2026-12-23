@@ -1,6 +1,6 @@
 /* Presentación interactiva de clase — Geometría Básica (UdeA)
    Santiago Alzate Suárez · santiagoalzates.com
-   Teclas: → / espacio / PgDn avanzan · ← / PgUp retroceden · F pantalla completa · P pizarra · O índice · T mostrar toda la diapositiva · B pantalla negra */
+   Teclas: → / espacio / PgDn avanzan · ← / PgUp retroceden · F pantalla completa · P pizarra · O índice · D prueba completa · T mostrar toda la diapositiva · B pantalla negra */
 (function () {
   'use strict';
   var W = 1280, H = 720;
@@ -24,10 +24,10 @@
     if (sl._aj) return; sl._aj = 1; sl._desl = null;
     var c = sl.querySelector('.sc'); if (!c || c.classList.contains('sin-ajuste')) return;
     var dentro = c.firstElementChild; if (!dentro) return;
-    var vista = sl.querySelector('.prueba .pvista');
+    var vista = sl.querySelector('.prueba:not(.plegada) .pvista');
     if (!vista) {   /* definición o ejemplo largo: se desliza el cuerpo de la caja */
       var bb = sl.querySelectorAll('.caja .bbody'); bb = bb[bb.length - 1];
-      if (bb && bb.querySelector('.f')) {
+      if (bb && (bb.querySelector('.f') || sl.querySelector('.idea-c'))) {
         if (!bb.querySelector('.dz')) { var w = document.createElement('div'); w.className = 'dz'; while (bb.firstChild) w.appendChild(bb.firstChild); bb.appendChild(w); }
         vista = bb;
       }
@@ -42,7 +42,7 @@
       k = KMIN; dentro.style.width = (100 / k) + '%';
       var esc = vista.getBoundingClientRect().width / vista.offsetWidth || 1;
       var h = disp / k - (vista.getBoundingClientRect().top - dentro.getBoundingClientRect().top) / esc - (vista.classList.contains('bbody') ? 22 : 4);
-      if (h < 270 && vista.classList.contains('pvista')) {  /* enunciado largo: se desplaza la columna completa */
+      if (sl.querySelector('.prueba.plegada') || (h < 270 && vista.classList.contains('pvista'))) {  /* enunciado largo: se desplaza la columna completa */
         if (!col.querySelector(':scope > .dz')) { var z = document.createElement('div'); z.className = 'dz'; while (col.firstChild) z.appendChild(col.firstChild); col.appendChild(z); }
         vista = col; vista.classList.add('columna'); h = disp / k - 2;
       }
@@ -84,7 +84,7 @@
     });
   }
 
-  function frags(sl) { return Array.prototype.slice.call(sl.querySelectorAll('.f')); }
+  function frags(sl) { return Array.prototype.filter.call(sl.querySelectorAll('.f'), function (e) { return !e.closest('.plegada'); }); }
   function muestra(n, f, sinAnim) {
     n = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach(function (s, k) { s.classList.toggle('activa', k === n); s.classList.toggle('antes', k < n); });
@@ -109,6 +109,17 @@
   }
   function sig() { var F = frags(slides[i]); if (frag < F.length) { frag++; muestra(i, frag); } else if (i < slides.length - 1) muestra(i + 1, 0); }
   function ant() { if (frag > 0) { frag--; muestra(i, frag); } else if (i > 0) muestra(i - 1, 'fin'); }
+  /* pruebas plegadas: «Solo la idea» y «Para leer en casa» */
+  function pliega() {
+    var sl = slides[i], p = sl.querySelector('.prueba.plegable, .prueba.plegada'); if (!p) return;
+    var abre = p.classList.contains('plegada'), idea = sl.querySelector('.idea-c');
+    p.classList.add('plegable'); p.classList.toggle('plegada', !abre); if (idea) idea.style.display = abre ? 'none' : '';
+    p.querySelector('.ver-prueba').textContent = abre ? 'Volver a la idea' : 'Ver la prueba completa';
+    if (idea) idea.querySelectorAll('.paso').forEach(function (e) { e.classList.toggle('f', !abre); });
+    sl._aj = 0; var d = sl.querySelector('.sc > *'); d.style.transform = d.style.width = d.style.marginTop = '';
+    muestra(i, 0); if (!abre) muestra(i, 'fin');
+  }
+  document.querySelectorAll('.ver-prueba').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); pliega(); b.blur(); }); });
   function todo() { var n = frags(slides[i]).length; muestra(i, frag < n ? n : 0); }
   window.Clase = { todo: todo, sig: sig, ant: ant, ir: function (n) { muestra(n, 0); }, actual: function () { return slides[i]; } };
 
@@ -124,6 +135,7 @@
     else if (k === 'f' || k === 'F') pantalla();
     else if (k === 'o' || k === 'O') indice();
     else if (k === 't' || k === 'T') todo();
+    else if (k === 'd' || k === 'D') pliega();
     else if (k === 'b' || k === 'B' || k === '.') document.body.classList.toggle('negro');
     else if (k === 'Escape') { document.body.classList.remove('negro'); cierraIndice(); }
   });
