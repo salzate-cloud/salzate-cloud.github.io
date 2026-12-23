@@ -15,7 +15,7 @@
     '<div class="pz-barra">' +
     [['mover', '✋', 'Mover (arrastre puntos)'], ['punto', '•', 'Punto'], ['seg', '⁄', 'Segmento'], ['recta', '↔', 'Recta'], ['rayo', '→', 'Semirrecta'],
      ['circ', '◯', 'Circunferencia (centro y punto)'], ['perp', '⊥', 'Perpendicular (recta y punto)'], ['para', '∥', 'Paralela (recta y punto)'],
-     ['medio', 'M', 'Punto medio (dos puntos)'], ['mediatriz', '⊥M', 'Mediatriz (dos puntos)'], ['bisec', '∠½', 'Bisectriz (punto, vértice, punto)'],
+     ['medio', 'M', 'Punto medio (dos puntos)'], ['mediatriz', '⊥M', 'Mediatriz (dos puntos)'], ['bisec', '∡½', 'Bisectriz (punto, vértice, punto)'],
      ['inter', '✕', 'Intersección (dos líneas)'], ['poli', '▱', 'Polígono (clic en el primer punto para cerrar)'], ['ang', '∡', 'Medir ángulo (punto, vértice, punto)'],
      ['dist', '↦', 'Medir distancia (dos puntos)'], ['lapiz', '✎', 'Lápiz'], ['borrar', '⌫', 'Borrar objeto']].map(function (h) {
       return '<button class="pz-h" data-h="' + h[0] + '" title="' + h[2] + '">' + h[1] + '</button>';

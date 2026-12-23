@@ -134,7 +134,7 @@
       texto: function (p, t, o) {
         o = o || {}; var a = this.P(p);
         this.items.push({ z: 1e6, svg: '<text x="' + (a[0] + (o.dx || 0)).toFixed(1) + '" y="' + (a[1] + (o.dy || 0)).toFixed(1) + '" fill="' + (o.c || '#1d2420') + '" font-size="' + (o.size || 16) +
-          '" text-anchor="middle" dominant-baseline="middle" font-family="Palatino Linotype,Book Antiqua,Palatino,Georgia,serif"' + (o.it === false ? '' : ' font-style="italic"') + (o.bold ? ' font-weight="700"' : '') +
+          '" text-anchor="middle" dominant-baseline="middle" font-family="KaTeX_Main,Palatino Linotype,Book Antiqua,Palatino,Georgia,serif"' + (o.it === false ? '' : ' font-style="italic"') + (o.bold ? ' font-weight="700"' : '') +
           ' paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">' + t + '</text>' });
       },
       // etiqueta empujada hacia afuera desde el centro c (en pantalla)
