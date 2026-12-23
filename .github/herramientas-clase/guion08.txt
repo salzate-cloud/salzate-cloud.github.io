@@ -1,0 +1,29 @@
+@sesion inicio | Sesión 1 | Semejanza | §6.3 Criterios de semejanza, 70 || §6.4 El teorema de la bisectriz, 40 || Pregunta de salida, 10
+@sesion antes:§6.5 | Sesión 2 | Pitágoras y sus parientes | §6.6 El teorema de Pitágoras, 50 || §6.7 Herón y el paralelogramo, 45 || Actividades y quiz, 25
+@clase e6-3-2 | 10
+@clase e6-4-1 | 8
+@clase e6-5-1 | 10
+@clase e6-5-2 | 4
+@idea e6-3-4 | 4 | Se copia el triángulo pequeño en la esquina $A$ del grande, con L-A-L. || El recíproco de Tales dice que $\seg{E'F'}$ es paralelo a $\seg{BC}$. Y una paralela da un triángulo semejante.
+@idea e6-3-5 | 4 | Otra vez se copia el pequeño en la esquina $A$, tomando dos lados. || Por P-A-P, la copia es semejante al grande; el tercer lado también coincide, y termina L-L-L.
+@idea e6-3-6 | 4 | Una altura parte a cada triángulo en triángulos rectángulos semejantes: las alturas también van en la razón $k$. || En el área se multiplican base y altura: $k\cdot k=k^2$.
+@idea e6-4-3 | 3 | {0}Es la misma construcción, con la bisectriz del ángulo de afuera. || {1}Vuelve a aparecer un triángulo isósceles, y luego Tales.
+@idea e6-5-3 | 4 | Se construye un triángulo rectángulo con catetos $a$ y $b$. || Por Pitágoras, su hipotenusa mide $c$. Por L-L-L es <b>el mismo</b> triángulo.
+@idea e6-6-1 | 6 | {0}La altura desde $C$ forma dos triángulos rectángulos: Pitágoras en cada uno. || {0}Al restar, se va $h^2$ y queda $a^2=b^2+c^2-2c\cdot AH$. || {1}Si $\ang A$ es obtuso, $H$ cae del otro lado y cambia el signo.
+@idea e6-6-4 | 5 | Se aplica el lema a las dos diagonales: en una el ángulo es agudo y en la otra, obtuso. || Los términos $\pm2\,AB\cdot x$ se cancelan al sumar.
+@idea e6-6-6 | 5 | Con el lema se halla $AH$, y con Pitágoras, la altura $h$. || Lo demás es factorizar dos diferencias de cuadrados hasta que aparezcan $s$, $s-a$, $s-b$ y $s-c$.
+@libro e6-3-3 | Dos ángulos fijan el tercero, porque suman $180\grado$. Ya estamos en A-A-A.
+@libro e6-4-2 | La bisectriz divide al lado en esa razón, y solo un punto lo hace.
+@libro e6-6-2 | Es el lema leído con los tres casos: agudo, recto y obtuso.
+@libro e6-6-5 | Se completa un paralelogramo con el simétrico de $A$ y se usa la ley anterior.
+@pregunta antes:e6-3-2 | ¿La misma forma? | - | 5 | Dibujen un triángulo con ángulos de $40\grado$, $60\grado$ y $80\grado$, del tamaño que quieran. || Midan los lados y calculen los cocientes con los del vecino. ¿Qué observan? || ¿Pasaría lo mismo con cuadriláteros de ángulos iguales?
+@reto despues:e6-3-6 | ¿Una grande o dos pequeñas? | pizza | 5 | Una pizza de $40$ cm de diámetro cuesta lo mismo que dos de $20$ cm. ¿Qué conviene? | Los círculos son semejantes, con razón $k=\frac{40}{20}=2$. || Las áreas están en la razón $k^2=4$. || La grande equivale a <b>cuatro</b> pequeñas: conviene la grande.
+@reto despues:e6-4-4 | Con la bisectriz | - | 4 | En $\tri ABC$, $AB=8$, $AC=12$ y la bisectriz desde $A$ corta a $\seg{BC}$ en $D$, con $BD=6$. Hallen $DC$ y $BC$. | $\frac{BD}{DC}=\frac{AB}{AC}=\frac{8}{12}=\frac23$. || $\frac6{DC}=\frac23$, luego $DC=9$. || $BC=6+9=15$.
+@vf despues:e6-4-4 | Pregunta de salida: ¿verdadero o falso? | 8 | Dos triángulos rectángulos son siempre semejantes. | Falso. Falta otro ángulo congruente. || Dos triángulos equiláteros son siempre semejantes. | Verdadero. Todos sus ángulos miden $60\grado$. || Si los lados se triplican, el área se triplica. | Falso. Se multiplica por $9$.
+@pregunta antes:e6-5-1 | Uno que se vuelve tres | - | 5 | Recorten un triángulo rectángulo y córtenlo por la altura que sale del ángulo recto. || Comparen los dos pedazos entre sí y con otro triángulo igual al original. ¿Qué tienen en común? || Midan los ángulos.
+@ejemplo despues:e6-5-1 | Con las proyecciones | @e6-5-1:1 | 5 | La altura divide a la hipotenusa en $m=4$ y $n=9$. Halle $h$, $b$ y $a$. | $h^2=mn=36$, luego $h=6$. || $b^2=mc=4\cdot13=52$, luego $b=2\sqrt{13}$. || $a^2=nc=9\cdot13=117$, luego $a=3\sqrt{13}$. || Comprobación: $52+117=169=13^2$.
+@reto despues:e6-5-2 | Una escalera contra la pared | escaleranum | 4 | Una escalera de $2{,}5$ m tiene el pie a $0{,}7$ m de la pared. ¿A qué altura llega? | $h^2=2{,}5^2-0{,}7^2=6{,}25-0{,}49=5{,}76$. || $h=2{,}4$ m.
+@reto despues:e6-6-3 | ¿Agudo u obtuso? | - | 3 | ¿Es acutángulo, rectángulo u obtusángulo el triángulo de lados $5$, $6$ y $7$? | Se compara el lado mayor: $7^2=49$ y $5^2+6^2=61$. || $49<61$: el ángulo mayor es agudo. Es <b>acutángulo</b>.
+@reto despues:e6-6-7 | Herón | - | 4 | Hallen el área del triángulo de lados $5$, $6$ y $7$. | $s=\frac{5+6+7}{2}=9$. || $\area=\sqrt{9\cdot4\cdot3\cdot2}=\sqrt{216}$. || $\area=6\sqrt6\approx14{,}7$.
+@mueve homotecia antes:e6-3-6 | Ampliar una figura | Cambien la razón. Si los lados se duplican, ¿qué le pasa al perímetro? ¿Y al área?
+@mueve pitagoras antes:e6-5-2 | Pitágoras con áreas | Muevan los vértices. ¿Qué relación hay siempre entre los tres cuadrados?

@@ -11,6 +11,7 @@ def pide(t):
     if t not in KTX: KTX.append(t)
     return '@@K%d@@'%KTX.index(t)
 from notacion import arregla
+PARTE=(r'\no\bigl(\forall x',r'\text{(a)}',r'(A\cup B)^c=A^c',r'\seg{AB}\cong\seg{DE},\quad',r'P(t)=A+t(B-A),\quad t',r'(u_1-v_1)^2+(u_2-v_2)^2=u_1',r'y-y_0=m(x-x_0)\qquad',r'P(t)=P_0+tU,\qquad',r'x=1+2t,\quad y=2-3t',r'L=\{P: ',r'\vv u\times\vv v=(u_2v_3-u_3v_2)',r'\vv u\times\vv v=\begin{vmatrix}\ii&\jj&\kk\\1&2')
 def rk(s): return re.sub(r'\$([^$]+)\$',lambda m:pide(arregla(m[1])),s)
 def pie(t,sem):
     t=t.strip(); v=tex(t,sem>=15)
@@ -247,10 +248,30 @@ def pagina(f,sem,en):
             if sem==4 and s.select_one('.caja[id=e3-5-2],.caja[id=e3-5-3]'):  # el texto toma el ángulo exterior en C
                 for x in v.select('text'):
                     x.string=x.get_text().translate(str.maketrans('BC','CB'))
+            c0=s.select_one('.caja[id]'); G={'e5-3-3':('AB','BC'),'e11-2-9':('ABC','BCA')}.get(c0['id'] if c0 else '')
+            if G:
+                for x in v.select('text'): x.string=x.get_text().translate(str.maketrans(*G)) if 'MN' not in x.get_text() else x.get_text().replace('AB','BC')
+                fc=s.figcaption
+                if fc and c0['id']=='e11-2-9': fc.clear(); fc.append(P(rk(r'$MN=\tfrac12 BC$')))
             VEC[0]=sem>=15 or (sem==14 and n0>=36)
             figura(S,v,sem)
+    for d in S.select('.slide .katex-display'):
+        a=d.annotation; z=re.sub(r'\s+',' ',a.text) if a else ''
+        if z.startswith('\\begin{aligned} x\\in(A\\cup B)^c'):
+            d.replace_with(P('<div class="partes"><div>%s</div></div>'%rk(r'$\begin{aligned}x\in(A\cup B)^c&\sii\no(x\in A\cup B)\\&\sii\no(x\in A\ou x\in B)\\&\sii\no(x\in A)\y\no(x\in B)\ \text{(De Morgan)}\\&\sii x\in A^c\y x\in B^c\\&\sii x\in A^c\cap B^c\end{aligned}$'))); continue
+        if not z.startswith(PARTE): continue
+        if z.startswith(r'\vv u\times\vv v=(u_2'): L=[r'\vv u\times\vv v=\begin{vmatrix}\ii&\jj&\kk\\ u_1&u_2&u_3\\ v_1&v_2&v_3\end{vmatrix}',r'=(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1).']
+        elif z.startswith(r'\vv u\times\vv v=\begin'): L=[r'\vv u\times\vv v=\begin{vmatrix}\ii&\jj&\kk\\1&2&3\\4&5&6\end{vmatrix}',r'=(12-15)\,\ii-(6-12)\,\jj+(5-8)\,\kk',r'=(-3,6,-3).']
+        elif '\\qquad' in z:
+            L=[]; pre=''
+            for x in [y.strip() for y in re.split(r'(?:\\qquad\s*)+',z) if y.strip()]:
+                if re.fullmatch(r'\\text\{[^}]*\},?',x) and '(' not in x[:7]: pre=x+'\\ \\ '
+                elif x.startswith(('\\text{(p','\\text{(s','t\\in')) and L: L[-1]+='\\quad '+x
+                else: L.append(pre+x); pre=''
+        else: L=[x if j==0 else q+x for q,(j,x) in zip(('','\\iff ' if '\\iff' in z else '='),enumerate(re.split(r'\\iff|=(?=\\begin\{vm)|(?<=\})\s*=(?=\(12)',z,maxsplit=1)))]
+        d.replace_with(P('<div class="partes">%s</div>'%''.join('<div>%s</div>'%rk('$\\displaystyle '+x+'$') for x in L)))
     if not en:
-        VEC[0]=False; import guion; guion.aplica(S,sem,rk,figura,None)
+        VEC[0]=sem>=15; import guion; guion.aplica(S,sem,rk,figura,None)
     # cada figura con sus propios ids: si se repiten, la flecha se busca en una diapositiva oculta y no se dibuja
     for n,v in enumerate(S.select('svg')):
         ids={x['id'] for x in v.find_all(id=True)}

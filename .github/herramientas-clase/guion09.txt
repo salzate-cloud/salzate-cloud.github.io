@@ -1,0 +1,27 @@
+@sesion inicio | Sesión 1 | La circunferencia, las rectas y los triángulos | §7.1 Definición y elementos, 20 || §7.2 La circunferencia y las rectas, 45 || §7.3 Circunferencias y triángulos, 45 || Pregunta de salida, 10
+@sesion antes:§7.4 | Sesión 2 | Arcos y ángulos | §7.4 Arcos y cuerdas, 35 || §7.5 Ángulos en la circunferencia, 60 || Repaso y quiz, 25
+@clase e7-2-3 | 5
+@clase e7-3-1 | 10
+@clase e7-4-4 | 6
+@clase e7-5-2 | 15
+@idea e7-2-1 | 4 | Si hubiera tres puntos comunes, $O$ estaría en las mediatrices de $\seg{AB}$ y de $\seg{BC}$. || Serían dos perpendiculares a la misma recta desde $O$. Imposible.
+@idea e7-2-2 | 5 | {0}Si $d>r$, el punto más cercano de la recta ya está fuera. || {1}Si $d=r$, solo el pie $H$ está a distancia $r$. || {2}Si $d<r$, Pitágoras da dos puntos: $HP=\sqrt{r^2-d^2}$, uno a cada lado.
+@idea e7-2-4 | 4 | Los radios a los puntos de tangencia forman dos triángulos rectángulos con la hipotenusa $\seg{OP}$ común. || Por hipotenusa-cateto son congruentes: tangentes iguales y ángulos iguales.
+@idea e7-3-3 | 6 | {0}Dos bisectrices se cortan en un punto $I$ dentro del triángulo. || {1}$I$ equidista de los tres lados: está también en la tercera. || {1}Esa distancia es el radio de la circunferencia inscrita.
+@idea e7-3-4 | 3 | El incentro parte al triángulo en tres, todos con altura $r$. || Sus bases suman el perímetro.
+@idea e7-4-5 | 4 | La mitad de la cuerda, la distancia $d$ y el radio forman un triángulo rectángulo. || $AB=2\sqrt{r^2-d^2}$: a menor distancia, mayor cuerda.
+@idea e7-5-3 | 4 | Todos miden la mitad del <b>mismo</b> arco: son iguales. || En una semicircunferencia, la mitad de $180\grado$: un ángulo recto.
+@idea e7-5-5 | 4 | El diámetro por $T$ forma con la tangente un ángulo recto: la mitad de $180\grado$. || Se suma o se resta un ángulo inscrito.
+@idea e7-5-6 | 6 | {0}<b>Vértice adentro:</b> se traza $\seg{BC}$ y el ángulo es exterior de un triángulo. Se <b>suman</b> los inscritos. || {1}<b>Vértice afuera:</b> ahora el inscrito es el exterior. Se <b>restan</b>.
+@libro e7-4-3 | Los triángulos con vértice en el centro son congruentes por L-A-L o por L-L-L.
+@reto despues:e7-2-2 | ¿Cuánto mide la cuerda? | cuerda | 4 | Una recta está a distancia $3$ del centro de una circunferencia de radio $5$. ¿Cuánto mide la cuerda que determina? | La mitad de la cuerda es un cateto: $\sqrt{5^2-3^2}=4$. || La cuerda mide $8$.
+@ejemplo despues:e7-2-4 | El segmento tangente | @e7-2-4 | 4 | Desde $P$, con $OP=13$, se trazan las tangentes a una circunferencia de radio $5$. ¿Cuánto miden los segmentos tangentes? | El radio es perpendicular a la tangente: $\tri OT_1P$ es rectángulo en $T_1$. || $PT_1=\sqrt{13^2-5^2}=\sqrt{144}=12$. || $PT_2$ mide lo mismo.
+@pregunta antes:e7-3-1 | El plato roto | plato | 5 | Un arqueólogo encuentra un pedazo de un plato circular. ¿Cómo sabe de qué tamaño era el plato? || ¿Cuántos puntos del borde necesita? || ¿Dónde estaba el centro?
+@reto despues:e7-3-4 | El inradio | - | 4 | Hallen el radio de la circunferencia inscrita en el triángulo de lados $3$, $4$ y $5$. | Es rectángulo: su área es $\frac{3\cdot4}{2}=6$. || Semiperímetro: $s=6$. || $6=r\cdot6$, luego $r=1$.
+@vf despues:e7-3-4 | Pregunta de salida: ¿verdadero o falso? | 8 | Por tres puntos cualesquiera pasa una circunferencia. | Falso. No pueden ser colineales. || El circuncentro puede quedar fuera del triángulo. | Verdadero. Pasa en los obtusángulos. || El incentro puede quedar fuera del triángulo. | Falso. Las bisectrices se cortan siempre adentro.
+@reto despues:e7-5-3 | Un diámetro escondido | diametro | 4 | $\seg{AB}$ es un diámetro y $C$ es un punto de la circunferencia, con $\med(\ang A)=35\grado$. Hallen $\med(\ang C)$ y $\med(\ang B)$. | $\ang C$ está inscrito en una semicircunferencia: mide $90\grado$. || $\med(\ang B)=90\grado-35\grado=55\grado$.
+@ejemplo despues:e7-5-6 | Adentro y afuera | @e7-5-6:0 | 5 | Dos arcos miden $80\grado$ y $40\grado$. ¿Cuánto mide el ángulo si las cuerdas se cortan adentro? ¿Y si las secantes se cortan afuera? | Adentro, la semisuma: $\frac{80\grado+40\grado}{2}=60\grado$. || Afuera, la semidiferencia: $\frac{80\grado-40\grado}{2}=20\grado$. || Truco: afuera el ángulo se ve más pequeño.
+@vf despues:e7-5-6 | Repaso: ¿verdadero o falso? | 8 | Un ángulo inscrito mide lo mismo que el central que abarca el mismo arco. | Falso. Mide la mitad. || La mediatriz de una cuerda pasa por el centro. | Verdadero. El centro equidista de los extremos. || Si $\ang ACB$ es recto, $C$ está en la circunferencia de diámetro $\seg{AB}$. | Verdadero. Es el recíproco del ángulo inscrito en una semicircunferencia.
+@mueve tangentes antes:e7-2-4 | Dos tangentes | Muevan el punto $P$. ¿Cómo son siempre los dos segmentos? ¿Qué ángulo forma el radio con la tangente?
+@mueve incentro antes:e7-3-3 | La circunferencia más grande que cabe | Muevan los vértices. ¿Qué tienen en común las distancias del centro a los tres lados?
+@mueve angulo-inscrito antes:e7-5-2 | Inscrito y central | Muevan el vértice del ángulo inscrito sobre la circunferencia. ¿Cambia su medida? Compárenla con la del central.

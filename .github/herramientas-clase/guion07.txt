@@ -1,0 +1,29 @@
+@sesion inicio | Sesión 1 | Áreas | §5.1 El postulado del área, 15 || §5.2 Rectángulos, triángulos y paralelogramos, 60 || §5.3 Razones entre áreas, 35 || Pregunta de salida, 10
+@sesion antes:§5.4 | Sesión 2 | De las áreas al teorema de Tales | §5.4 Áreas y medianas, 25 || §6.1 Razones y proporciones, 20 || §6.2 El teorema de Tales, 50 || Actividades y quiz, 25
+@clase e5-2-1 | 8
+@clase e5-2-4 | 8
+@clase e5-3-1 | 3
+@clase e5-3-2 | 3
+@clase e5-4-1 | 8
+@clase e6-2-1 | 12
+@idea e5-2-6 | 7 | {0}<b>Paralelogramo:</b> dos triángulos congruentes, $2\cdot\frac{bh}{2}$. || {1}<b>Rombo:</b> una diagonal es la base común y la otra se reparte en las dos alturas. || {2}<b>Trapecio:</b> dos triángulos con la misma altura y bases $B$ y $b$.
+@idea e5-2-7 | 4 | Se une el centro con los vértices: quedan $n$ triángulos congruentes. || Cada uno tiene base $\ell$ y altura $a$. Al sumar las bases aparece el perímetro.
+@idea e5-4-2 | 5 | {0}<b>Ida:</b> la mediana parte en áreas iguales a $\tri ABC$ y a $\tri PBC$. Se restan. || {1}<b>Vuelta:</b> áreas iguales con la misma base $\seg{AP}$ dan alturas iguales, y L-A-A obliga a que $D$ sea el punto medio.
+@idea e6-2-2 | 4 | Por $D$ trazamos la paralela: corta a $\seg{AC}$ en $E'$. || Por Tales, $E'$ divide al lado en la misma razón que $E$. Solo un punto lo hace: $E'=E$.
+@idea e6-2-3 | 5 | Se traslada una transversal hasta que las dos salgan del mismo punto $A$. || Al trasladar, los segmentos no cambian (paralelogramos). || Queda un triángulo: es el Tales que ya conocemos.
+@libro e5-2-2 | Es la mitad de un rectángulo, partido por la diagonal.
+@libro e6-1-2 | Son cuentas con fracciones: multiplicar, invertir, sumar $1$ a los dos lados.
+@pregunta antes:e5-2-1 | ¿Por qué se multiplica? | - | 5 | Un piso de $3\times4$ metros: ¿cuántas baldosas de $1\times1$ caben? Fácil: se cuentan. || ¿Y uno de $2{,}5\times3{,}2$? ¿Y uno de $\sqrt2\times\sqrt3$? || ¿Cómo se justifica $a\cdot b$ si las baldosas no caben exactas?
+@reto despues:e5-2-5 | La otra altura | - | 4 | En un triángulo, la altura sobre el lado de $6$ mide $4$. Hallen el área y la altura sobre el lado de $8$. | Área: $\frac{6\cdot4}{2}=12$. || Con la otra base, $\frac{8\,h}{2}=12$. || $h=3$. Al lado mayor le toca la altura menor.
+@ejemplo despues:e5-3-2 | Repartir el área | @e5-3-2 | 4 | $D$ está en $\seg{BC}$, con $BD=4$ y $DC=6$. El área de $\tri ABC$ es $30$. Halle las áreas de $\tri ABD$ y $\tri ADC$. | Tienen la misma altura: sus áreas están en la razón $4:6=2:3$. || $30$ repartido en $5$ partes: cada parte vale $6$. || $\area(\tri ABD)=12$ y $\area(\tri ADC)=18$.
+@reto despues:e5-3-3 | Una herencia triangular | - | 5 | Un lote triangular $ABC$ se reparte entre tres hermanos con dos cercas rectas que salen de $A$. ¿Dónde deben llegar para que las áreas sean iguales? | Los tres pedazos tienen la misma altura desde $A$. || Áreas iguales significa bases iguales. || Las cercas llegan a los puntos que dividen a $\seg{BC}$ en <b>tres partes iguales</b>.
+@vf despues:e5-3-4 | Pregunta de salida: ¿verdadero o falso? | 8 | Dos triángulos con la misma área son congruentes. | Falso. Base $6$ y altura $2$, o base $4$ y altura $3$: área $6$ en ambos. || Una mediana parte al triángulo en dos triángulos de igual área. | Verdadero. Misma altura y bases iguales. || Si se duplican la base y la altura, el área se duplica. | Falso. Se multiplica por $4$.
+@reto despues:e6-1-2 | Repartir en proporción | - | 4 | $\frac ab=\frac35$ y $a+b=40$. Hallen $a$ y $b$. | $\frac a3=\frac b5=\frac{a+b}{3+5}=\frac{40}{8}=5$. || $a=15$ y $b=25$.
+@pregunta antes:e6-2-1 | Un lápiz sobre el cuaderno | cuaderno | 5 | Los renglones del cuaderno son paralelos y están igual de separados. Atraviesen un lápiz torcido. || ¿Cómo son los pedazos que marcan los renglones sobre el lápiz? || ¿Y si los renglones no estuvieran igual de separados?
+@ejemplo despues:e6-2-1 | Un segmento que falta | tales | 4 | En la figura, $\recta{DE}\paralelo\recta{BC}$. Halle $EC$. | Por Tales, $\frac{AD}{DB}=\frac{AE}{EC}$. || $\frac46=\frac5{EC}$, luego $4\cdot EC=30$. || $EC=7{,}5$.
+@reto despues:e6-2-2 | ¿Es paralela? | - | 4 | En $\tri ABC$, con $D\in\seg{AB}$ y $E\in\seg{AC}$: $AD=2$, $DB=3$, $AE=4$ y $EC=5$. ¿Es $\recta{DE}\paralelo\recta{BC}$? | Hay que comparar $\frac23$ con $\frac45$. || $2\cdot5=10$ y $3\cdot4=12$: no son iguales. || <b>No</b> es paralela. Si lo fuera, por Tales las razones serían iguales.
+@mueve paralelogramo-area antes:e5-2-6 | Cortar y pegar | Muevan el lado de arriba. ¿Cambia el área? ¿Cómo se convierte el paralelogramo en un rectángulo?
+@mueve misma-base antes:e5-3-3 | Un vértice que se pasea | Muevan el vértice por la paralela. ¿Qué cambia: los lados, el perímetro, el área?
+@mueve seis-triangulos antes:e5-4-1 | Seis pedazos | Muevan los vértices. Los seis triángulos no son congruentes. ¿Qué tienen en común?
+@mueve thales antes:e6-2-3 | Tres paralelas, dos transversales | Muevan las rectas. ¿Qué cociente se mantiene igual en las dos transversales?
+@enunciado e5-2-6 | Las áreas: || <b>Paralelogramo:</b> $\area=b\,h$. || <b>Diagonales perpendiculares</b> (rombo): $\area=\frac{D\,d}{2}$. || <b>Trapecio:</b> $\area=\frac{(B+b)\,h}{2}$, base media por altura.

@@ -1,0 +1,19 @@
+@sesion inicio | Sesión 1 | Combinar vectores | §11.3 Colinealidad y bases del plano, 60 || §11.4 Vectores en el espacio, 45 || Pregunta de salida, 15
+@sesion antes:§12.1 | Sesión 2 | El producto interno | §12.1 El producto interno, 50 || §12.2 Proyección y bases ortonormales, 50 || Quiz, 20
+@clase e11-3-4 | 8
+@clase e12-1-3 | 6
+@clase e12-2-1 | 7
+@idea e11-3-3 | 4 | Si una combinación da $\cero$ y algún coeficiente no es cero, se despeja: un vector es múltiplo del otro. || Al revés, si $\vv v=\lambda\vv u$, entonces $\lambda\vv u-\vv v=\cero$.
+@idea e11-4-2 | 4 | Es la misma idea, con un vector más: se despeja uno en términos de los otros dos. || Una combinación de dos vectores se queda en el plano que ellos forman.
+@idea e11-4-3 | 5 | Desde $X$ se baja en la dirección de $\vv w$ hasta el plano de $\vv u$ y $\vv v$. || Ya en el plano, se usa el teorema de las bases del plano.
+@libro e12-1-4 | Casi todas salen de la fórmula en coordenadas. Cauchy–Schwarz es $\abs{\cos\theta}\leq1$.
+@reto despues:e11-3-3 | ¿Dependientes? | - | 3 | ¿Son linealmente independientes $(2,-3)$ y $(-4,6)$? ¿Y $(2,-3)$ y $(1,1)$? | $2\cdot6-(-3)(-4)=0$: dependientes. El segundo es $-2$ veces el primero. || $2\cdot1-(-3)\cdot1=5\neq0$: independientes.
+@pregunta antes:e11-3-4 | Solo dos direcciones | - | 4 | En un barrio las calles van en dos direcciones que no son perpendiculares. ¿Se puede llegar a cualquier punto usando solo esas dos? || ¿Hay más de una manera de decir «tanto por esta y tanto por la otra»? || ¿Y si las dos direcciones fueran la misma?
+@reto despues:e11-3-6 | Cambiar de base | - | 5 | Escriban $\vv w=(5,1)$ en la base $\vv u=(1,1)$, $\vv v=(1,-1)$. | $\alpha+\beta=5$ y $\alpha-\beta=1$. || Sumando, $2\alpha=6$: $\alpha=3$ y $\beta=2$. || Comprobación: $3(1,1)+2(1,-1)=(5,1)$.
+@vf despues:e11-4-6 | Pregunta de salida: ¿verdadero o falso? | 8 | Tres vectores del plano son siempre linealmente dependientes. | Verdadero. Con dos independientes ya se obtiene el tercero. || Si un conjunto contiene a $\cero$, es linealmente dependiente. | Verdadero. $1\cdot\cero=\cero$ es una combinación no trivial. || Tres vectores no colineales dos a dos son independientes. | Falso. Pueden estar los tres en un mismo plano.
+@pregunta antes:e12-1-2 | Jalar una maleta | maleta | 5 | Al jalar una maleta con ruedas, la fuerza va inclinada, pero la maleta avanza en horizontal. || ¿Toda la fuerza ayuda a avanzar? ¿Qué parte sí? || ¿Y si jalamos completamente hacia arriba?
+@reto despues:e12-1-5 | ¿Para qué $k$ son perpendiculares? | - | 3 | Hallen $k$ para que $(2,k,-1)$ y $(3,1,4)$ sean perpendiculares. | El producto interno debe ser cero: $6+k-4=0$. || $k=-2$.
+@ejemplo despues:e12-2-1 | Una proyección | @e12-2-1 | 5 | Descomponga $\vv v=(5,5)$ en una parte colineal con $\vv u=(3,4)$ y otra perpendicular. | $\vv v\cdot\vv u=15+20=35$ y $\vv u\cdot\vv u=25$. || $\vv p=\frac{35}{25}(3,4)=\left(\frac{21}5,\frac{28}5\right)$. || $\vv q=\vv v-\vv p=\left(\frac45,-\frac35\right)$. || Comprobación: $\vv q\cdot\vv u=\frac{12}5-\frac{12}5=0$.
+@mueve base-plano antes:e11-3-4 | Coordenadas en una base torcida | Muevan $\vv w$. ¿Cuánto hay que avanzar en cada dirección para llegar? ¿Hay más de una respuesta?
+@mueve producto-interno antes:e12-2-1 | La sombra de un vector | Muevan $\vv v$. ¿Cuándo es cero la proyección? ¿Cuándo apunta hacia el otro lado?
+@figura e12-1-5 | obtuso | $\cos\theta<0$: el ángulo es obtuso

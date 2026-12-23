@@ -1,0 +1,26 @@
+@sesion inicio | Sesión 1 | El espacio con coordenadas | §10.1 Coordenadas, 25 || §10.2 Rectas en el espacio, 35 || §10.3 Planos en el espacio, 50 || Pregunta de salida, 10
+@sesion antes:§11.1 | Sesión 2 | Vectores | §11.1 Segmentos dirigidos, 25 || §11.2 Vectores, 70 || Quiz, 25
+@clase e10-1-2 | 5
+@clase e10-3-1 | 10
+@clase e11-2-5 | 6
+@idea e10-2-3 | 3 | Paralelas: un director es múltiplo del otro. || Perpendiculares: Pitágoras con los directores en el origen, igual que en el plano, pero con tres sumandos.
+@idea e10-3-3 | 5 | Todo lo de los planos se lee en sus <b>normales</b>. || Normales paralelas, planos paralelos; normales perpendiculares, planos perpendiculares. || Con una recta es al revés: es paralela al plano si es perpendicular a la normal.
+@idea e10-3-5 | 4 | Desde el punto se camina en la dirección de la normal hasta tocar el plano. || Es la misma cuenta de la distancia de un punto a una recta, con una coordenada más.
+@idea e11-1-3 | 4 | Todo se resume en una cuenta: $B-A=D-C$. || La misma diferencia significa la misma longitud, la misma dirección y el mismo sentido. || Y como es una igualdad, es una relación de equivalencia.
+@libro e10-1-3 | Se repiten las pruebas del plano, coordenada por coordenada.
+@libro e11-2-6 | Cada propiedad es la de los números reales, componente a componente.
+@libro e11-2-7 | Es la desigualdad triangular de siempre, escrita con vectores.
+@reto despues:e10-1-2 | Distancia en el espacio | - | 3 | Hallen la distancia entre $(1,2,2)$ y $(3,5,8)$. | Diferencias: $(2,3,6)$. || $\sqrt{4+9+36}=\sqrt{49}=7$.
+@reto despues:e10-2-2 | ¿Está en la recta? | - | 4 | La recta es $x=1+2t$, $y=2-3t$, $z=-1+5t$. ¿Pasa por $(5,-4,9)$? ¿Y por $(3,-1,5)$? | $(5,-4,9)$: $t=2$ sirve en las tres ecuaciones. Sí. || $(3,-1,5)$: $x$ y $y$ dan $t=1$, pero entonces $z=4\neq5$. No.
+@pregunta antes:e10-2-4 | Dos aviones | - | 4 | Dos aviones vuelan en línea recta y sus rutas no son paralelas. ¿Tienen que cruzarse las rutas? || Si las rutas se cruzan, ¿chocan los aviones? || ¿Qué diferencia hay entre preguntar por la <b>recta</b> y preguntar por el <b>tiempo</b>?
+@reto despues:e10-3-1 | Un plano con punto y normal | - | 3 | Hallen el plano que pasa por $(1,2,3)$ y tiene normal $(2,-1,1)$. ¿Contiene al punto $(0,0,3)$? | $2(x-1)-(y-2)+(z-3)=0$. || $2x-y+z=3$. || Sí contiene a $(0,0,3)$: $0-0+3=3$.
+@vf despues:e10-3-6 | Pregunta de salida: ¿verdadero o falso? | 8 | En el espacio, $x+y=1$ representa una recta. | Falso. Representa un plano, paralelo al eje $z$. || Los planos $x+y+z=1$ y $2x+2y+2z=5$ son paralelos. | Verdadero. Las normales son múltiplos, y no son el mismo plano. || Dos rectas del espacio con directores no paralelos se cortan. | Falso. Pueden ser alabeadas.
+@pregunta antes:e11-1-2 | ¿El mismo movimiento? | - | 4 | Todos en el salón dan dos pasos al frente y uno a la derecha. || ¿Hicieron el <b>mismo</b> movimiento, si salieron de sitios distintos? || ¿Qué habría que comparar para decir que dos flechas son «iguales»?
+@reto despues:e11-2-5 | El cuarto vértice | - | 5 | $ABCD$ es un paralelogramo con $A=(1,1)$, $B=(4,3)$ y $D=(2,5)$. Hallen $C$. | $\VV{AC}=\VV{AB}+\VV{AD}$. || $\VV{AB}=(3,2)$ y $\VV{AD}=(1,4)$. Suman $(4,6)$. || $C=(1,1)+(4,6)=(5,7)$.
+@mueve plano-ecuacion antes:e10-3-1 | La ecuación del plano | Cambien los coeficientes. ¿Qué le hacen al plano $a$, $b$ y $c$? ¿Y qué le hace $d$?
+@mueve suma-vectores antes:e11-2-5 | Sumar flechas | Muevan los dos vectores. ¿Dónde aparece la suma en el dibujo? ¿Y la diferencia?
+@figura e10-3-6 | @e10-3-5 | Distancia de un punto a un plano
+@enunciado e10-3-3 | Dos planos con normales $N_1$, $N_2$ y una recta $L$ con director $U$: || $\alpha_1\paralelo\alpha_2$ (o son iguales) $\sii N_2=\lambda N_1$. Si no, se cortan en una recta. || $\alpha_1\perp\alpha_2\sii N_1\perp N_2$. || $L\paralelo\alpha_1$ (o está en él) $\sii U\perp N_1$. || $L\perp\alpha_1\sii U\paralelo N_1$.
+@enunciado e11-1-3 | Son equivalentes: || $\VV{AB}\sim\VV{CD}$; || $D=C+(B-A)$, es decir, $B-A=D-C$; || $\seg{AD}$ y $\seg{BC}$ tienen el mismo punto medio. || Además, $\sim$ es una relación de equivalencia.
+@enunciado e11-2-6 | La suma de vectores y el producto por números se comportan como en los reales: || $\vv u+\vv v=\vv v+\vv u$, $\ (\vv u+\vv v)+\vv w=\vv u+(\vv v+\vv w)$ || $\vv u+\cero=\vv u$, $\ \vv u+(-\vv u)=\cero$, $\ 1\,\vv u=\vv u$ || $\lambda(\mu\vv u)=(\lambda\mu)\vv u$, $\ (\lambda+\mu)\vv u=\lambda\vv u+\mu\vv u$ || $\lambda(\vv u+\vv v)=\lambda\vv u+\lambda\vv v$
+@enunciado e10-3-1 | El plano que pasa por $P_0=(x_0,y_0,z_0)$ y es perpendicular a la dirección $N=(a,b,c)\neq(0,0,0)$ tiene ecuación || $a(x-x_0)+b(y-y_0)+c(z-z_0)=0$, || es decir, $ax+by+cz+d=0$. El vector $N$ es un <b>normal</b>. || Recíprocamente, toda ecuación así, con $(a,b,c)\neq(0,0,0)$, representa un plano.

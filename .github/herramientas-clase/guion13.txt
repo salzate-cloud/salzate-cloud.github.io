@@ -1,0 +1,29 @@
+@sesion inicio | Sesión 1 | Puntos, segmentos y coordenadas | §9.1 La recta orientada, 20 || §9.2 Coordenadas en el plano, 35 || §9.3 Segmentos en el plano, 55 || Pregunta de salida, 10
+@sesion antes:§9.4 | Sesión 2 | Rectas con ecuaciones | §9.4 Forma paramétrica, distancia y ángulo, 50 || §9.5 Pendiente, ecuación general y distancia, 50 || Actividades y quiz, 20
+@clase e9-3-1 | 8
+@clase e9-4-1 | 5
+@clase e9-4-9 | 6
+@clase e9-5-3 | 7
+@clase e9-5-5 | 7
+@idea e9-2-4 | 5 | Al girar $90\grado$, el triángulo rectángulo de catetos $a$ y $b$ se para sobre el otro eje. || Los catetos cambian de papel: lo horizontal pasa a vertical, y lo vertical, a horizontal hacia la izquierda. || Por eso $(a,b)$ va a $(-b,a)$.
+@idea e9-3-5 | 3 | Las dos diagonales tienen el mismo punto medio, $\frac{B+C}{2}$. || Si las diagonales se bisecan, es un paralelogramo.
+@idea e9-3-6 | 5 | Se trasladan los dos segmentos al origen: son paralelos si quedan en la misma recta. || Eso es $V=\lambda U$. Y dos parejas son proporcionales cuando los productos cruzados son iguales.
+@idea e9-4-2 | 3 | $P$ está en la recta si $\seg{AP}$ y $\seg{AB}$ tienen la misma dirección. || Es decir, $P-A$ es un múltiplo de $B-A$.
+@idea e9-4-10 | 5 | Se escribe $d(U,V)^2$ de dos maneras: con la ley del coseno y con coordenadas. || Al comparar, solo sobrevive $u_1v_1+u_2v_2$.
+@idea e9-5-1 | 3 | Triángulos semejantes: con cualquier par de puntos, el cociente es el mismo. || Despejando $t$ de una ecuación y reemplazando en la otra, sale $y-y_0=m(x-x_0)$.
+@idea e9-5-7 | 4 | Base por altura sobre $2$: la base es $AB$ y la altura, la distancia de $C$ a la recta $\recta{AB}$. || La raíz del denominador se cancela con la longitud de la base.
+@libro e9-1-3 | $(b-a)+(c-b)=c-a$: los signos se encargan del orden.
+@libro e9-2-2 | Las perpendiculares a los ejes existen y son únicas.
+@libro e9-4-4 | Es un sistema de dos ecuaciones con dos incógnitas: todo depende de su determinante.
+@libro e9-4-6 | La paralela tiene el mismo director; la perpendicular, el director girado $90\grado$.
+@pregunta antes:e9-3-1 | ¿Dónde va el bus? | bus | 5 | Un bus va en línea recta de $A=(1,2)$ a $B=(7,5)$, a velocidad constante. || ¿Dónde está a la mitad del viaje? ¿Y cuando lleva la tercera parte? || ¿Pueden dar una fórmula para cualquier momento $t$?
+@reto despues:e9-3-3 | Mitad y tercio | - | 4 | Sean $A=(2,-1)$ y $B=(8,11)$. Hallen el punto medio y el punto que está a un tercio del camino de $A$ a $B$. | $B-A=(6,12)$. || Punto medio: $(2,-1)+\frac12(6,12)=(5,5)$. || Un tercio: $(2,-1)+\frac13(6,12)=(4,3)$.
+@reto despues:e9-3-7 | ¿Están alineados? | - | 4 | ¿Son colineales $A=(1,2)$, $B=(3,5)$ y $C=(7,11)$? | $B-A=(2,3)$ y $C-A=(6,9)$. || $2\cdot9-3\cdot6=0$. || Sí: además, $C-A=3(B-A)$.
+@vf despues:e9-3-7 | Pregunta de salida: ¿verdadero o falso? | 8 | Al girar $(3,1)$ un ángulo recto en sentido antihorario se obtiene $(-1,3)$. | Verdadero. $(a,b)$ va a $(-b,a)$. || $P(t)=A+t(B-A)$ con $t=2$ está entre $A$ y $B$. | Falso. Está más allá de $B$. || $(2,3)$ y $(-4,-6)$ tienen la misma dirección. | Verdadero. El segundo es $-2$ veces el primero: misma dirección, sentido contrario.
+@reto despues:e9-4-1 | ¿Qué triángulo es? | - | 5 | Clasifiquen el triángulo de vértices $O=(0,0)$, $A=(3,4)$ y $B=(-4,3)$. | $OA=\sqrt{9+16}=5$ y $OB=\sqrt{16+9}=5$. || $AB=\sqrt{49+1}=\sqrt{50}$. || Isósceles. Y como $25+25=50$, también <b>rectángulo</b> en $O$.
+@pregunta antes:e9-4-9 | ¿Recto, sin dibujar? | - | 3 | Un segmento va de $O$ a $(3,1)$ y otro de $O$ a $(-1,3)$. ¿Son perpendiculares? || ¿Cómo lo sabrían solo con los números? || Pista: Pitágoras y la fórmula de la distancia.
+@reto despues:e9-5-4 | Una perpendicular | - | 4 | Hallen la ecuación de la perpendicular a $3x-4y+5=0$ que pasa por $(2,1)$. | Una normal de la perpendicular es $(4,3)$, porque $3\cdot4+(-4)\cdot3=0$. || Tiene la forma $4x+3y+c=0$. Con $(2,1)$: $8+3+c=0$. || $4x+3y-11=0$.
+@reto despues:e9-5-5 | Una distancia | - | 3 | Hallen la distancia de $(5,1)$ a la recta $3x+4y-4=0$. | $\frac{\abs{3\cdot5+4\cdot1-4}}{\sqrt{3^2+4^2}}=\frac{15}{5}=3$.
+@mueve recta antes:e9-5-1 | La recta por dos puntos | Muevan los puntos sin salirse de la recta. ¿Qué número no cambia?
+@mueve pendiente antes:e9-5-4 | Pendientes de dos rectas perpendiculares | Giren las rectas. ¿Qué pasa con el producto de las pendientes?
+@mueve distancia-recta antes:e9-5-5 | ¿A qué distancia está? | Muevan el punto y la recta. ¿Cuál es el camino más corto? ¿Qué ángulo forma con la recta?
