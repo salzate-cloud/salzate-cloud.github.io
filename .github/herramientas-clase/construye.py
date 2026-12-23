@@ -10,7 +10,8 @@ KTX=[];KAT={}
 def pide(t):
     if t not in KTX: KTX.append(t)
     return '@@K%d@@'%KTX.index(t)
-def rk(s): return re.sub(r'\$([^$]+)\$',lambda m:pide(m[1]),s)
+from notacion import arregla
+def rk(s): return re.sub(r'\$([^$]+)\$',lambda m:pide(arregla(m[1])),s)
 def pie(t,sem):
     t=t.strip(); v=tex(t,sem>=15)
     if v=='\\text{'+t+'}': return None
