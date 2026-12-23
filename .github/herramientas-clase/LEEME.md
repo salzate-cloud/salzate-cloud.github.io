@@ -4,3 +4,8 @@ Fuente: las páginas `geometria-basica/clase/semanaNN.html` del commit d0faed6 (
 2. `coloca.py DESTINO`: compone las etiquetas con pdflatex (`etiquetas.py`) y las ubica sin tocar trazos (`optimiza.js`; retoques en `manual.json`).
 3. `todo.sh` corre los dos pasos y pone la versión nueva en las direcciones. Requiere pdflatex, pdftocairo, node con katex@0.16.11 y playwright.
 Para cambiar un texto corto se edita `ideas.txt`; para rehacer una figura, `figuras_nuevas.py`.
+
+## Guion de cada semana (`guionNN.txt`, lo aplica `guion.py`)
+Cada línea es una orden; los campos van separados por ` | ` y los ítems por ` || `. Los identificadores son los de la fuente (antes de renumerar).
+`@sesion` plan por minutos · `@clase` / `@idea` / `@libro` qué se hace con cada prueba · `@pregunta` · `@ejemplo` · `@reto` · `@vf` pregunta de salida · `@enunciado` enunciado corto · `@figura` cambia la figura · `@mueve` lleva un interactivo antes del teorema · `@borra`.
+La figura es un nombre de `figuras_guion.py`, `@id[:etapa]` para repetir la de otra lámina, o `-` si no lleva.

@@ -303,7 +303,7 @@ ol.incisos>li>strong:first-child{margin-right:.25em}
 .idea-c{margin-top:16px}.idea-c .ptit{font-family:var(--sans);font-size:17px;font-weight:700;color:var(--teal);margin-bottom:8px}
 .pasos-d.sin-num>.paso{padding-left:26px}.pasos-d.sin-num>.paso::before{content:"";left:6px;top:17px;width:9px;height:9px;background:var(--teal)}
 .prueba.plegada .ptit,.prueba.plegada .pvista{display:none}
-.ver-prueba{font:600 15px var(--sans);color:var(--teal);background:#fff;border:1.5px solid #a7cfd3;border-radius:9px;padding:7px 14px;cursor:pointer;margin-bottom:10px}
+.ver-prueba{font:600 14px var(--sans);color:var(--teal);background:#fff;border:1.5px solid #a7cfd3;border-radius:9px;padding:4px 12px;cursor:pointer;order:9;margin-left:auto}
 .ver-prueba:hover{border-color:var(--teal)}
 .slide .caja.enun-ejemplo{background:#eef1fa;border-left-color:#22357e}.slide .caja.enun-reto{background:#fdf3e3;border-left-color:#a85f00}
 .g-pregunta .ideas{font-size:28px}.g-pregunta .ideas li::before{background:#664896}
@@ -312,3 +312,8 @@ ol.incisos>li>strong:first-child{margin-right:.25em}
 .slide.oscura.sesion h1{font-size:44px;max-width:960px}
 .vf{margin:0;padding-left:1.3em;display:grid;gap:26px;font-size:28px}.vf .resp{font-size:25px;margin-top:8px;padding:8px 16px;border-radius:8px;background:#fbeaea}.vf .resp.v{background:#e8f3ec}
 .st .chip{display:inline-flex;align-items:center;height:28px;padding:0 13px;line-height:1;align-self:center;flex:none;margin:0}
+.slide .cols.una{grid-template-columns:minmax(0,1fr);max-width:1000px}
+.slide .figu img.solo{width:100%!important;max-height:470px}
+.slide .idea-c .ptit{display:flex;align-items:center;gap:12px}
+.st h2 .tagi{display:inline-block;margin:0 10px 0 0;vertical-align:middle}
+.partes{margin:10px 0;text-align:center}.partes>div{margin:5px 0}

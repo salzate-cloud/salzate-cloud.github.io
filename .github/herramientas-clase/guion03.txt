@@ -1,0 +1,29 @@
+@sesion inicio | Sesión 1 | Medir: distancias y ángulos | §2.2 Distancia y orden, 55 || §2.3 Ángulos, 55 || Pregunta de salida, 10
+@sesion antes:§2.4 | Sesión 2 | Perpendiculares y triángulos congruentes | §2.4 Perpendicularidad y bisectriz, 20 || §2.5 Lo que viene, 5 || §3.1 El triángulo, 15 || §3.2 Congruencia, 60 || Quiz, 20
+@clase e2-2-6 | 8
+@clase e2-3-6 | 6
+@clase e3-2-4 | 6
+@clase e3-2-7 | 8
+@idea e2-2-4 | 4 | Si $a<b<c$, las distancias se suman sin problema: $(b-a)+(c-b)=c-a$. || Si $b$ se sale de ese intervalo, la suma da <b>más</b> que $AC$.
+@idea e2-2-10 | 3 | Dos puntos de la intersección están en las dos figuras. || Cada figura, por ser convexa, contiene el segmento. Entonces la intersección también.
+@idea e2-2-12 | 4 | {0}$\ell$ deja a $A$ y a $B$ en lados opuestos. || {1}$C$ tiene que estar en alguno de los dos lados: $\ell$ lo separa de $A$ o lo separa de $B$.
+@idea e2-3-8 | 5 | {0}Prolongamos $\seg{CB}$ hasta $E$ y aplicamos Pasch a $\tri AEC$ con la recta $\recta{BD}$. || {1}Los semiplanos descartan que corte a $\seg{AE}$. || {2}Solo queda una opción: corta a $\seg{AC}$.
+@idea e2-4-5 | 5 | {0}El transportador da un rayo $\rayo{BD}$ con la mitad de la medida. || {1}¿Y si $D$ quedara fuera del ángulo? La mitad sería mayor que el todo. || {2}Es única porque solo hay un rayo con esa medida en ese lado.
+@idea e3-2-3 | 5 | {0}Marcamos $C'$ en $\rayo{DF}$ con $DC'=AC$. Por L-A-L, $\tri ABC\cong\tri DEC'$. || {1}El ángulo en $E$ obliga a que $\rayo{EC'}$ y $\rayo{EF}$ sean el mismo rayo. || {2}Entonces $C'=F$.
+@idea e3-2-8 | 6 | {0}Pegamos una copia de $\tri DEF$ por debajo de $\seg{AC}$: es $\tri AGC$. || {1}Aparecen dos triángulos isósceles, $\tri ABG$ y $\tri CBG$. || {1}Sumando sus ángulos de la base, $\ang ABC\cong\ang AGC$. Termina L-A-L.
+@libro e2-3-7 | A dos números iguales se les resta de $180\grado$, o de $90\grado$, y quedan iguales.
+@libro e2-4-2 | Cada vecino de un ángulo recto mide $180\grado-90\grado$; el cuarto es opuesto por el vértice.
+@libro e2-4-3 | Es el postulado del transportador con $r=90$: existe el rayo y es único.
+@libro e3-2-5 | El mismo truco del triángulo leído al revés, ahora con A-L-A.
+@enunciado e2-3-3 | El transportador, en cuatro reglas: || <b>T1 · Medida.</b> Cada ángulo tiene una única medida, con $0<\med(\ang ABC)<180$. || <b>T2 · Construcción.</b> Para cada $r$ entre $0$ y $180$ hay <b>un solo</b> rayo que forma ese ángulo, de cada lado de la recta. || <b>T3 · Adición.</b> Si $D$ está en el interior de $\ang ABC$, entonces $\med(\ang ABD)+\med(\ang DBC)=\med(\ang ABC)$. || <b>T4 · Suplemento.</b> Los ángulos de un par lineal suman $180$.
+@reto despues:e2-2-4 | Dos respuestas | - | 5 | $A$, $B$ y $C$ están en una recta, con $AB=7$ y $BC=3$. ¿Cuánto mide $AC$? | Depende del orden. || Si $A{-}B{-}C$: $AC=7+3=10$. || Si $A{-}C{-}B$: $AC=7-3=4$. || $B{-}A{-}C$ es imposible, porque $BC<AB$.
+@reto despues:e2-2-6 | Coordenadas y puntos medios | - | 4 | En una regla, $A$ tiene coordenada $-3$ y $B$, coordenada $5$. Hallen el punto medio de $\seg{AB}$ y el punto $C$ tal que $B$ es punto medio de $\seg{AC}$. | El punto medio tiene coordenada $\frac{-3+5}{2}=1$. || Si $C$ tiene coordenada $c$: $\frac{-3+c}{2}=5$. || $c=13$.
+@reto despues:e2-3-6 | Dos rectas que se cortan | cruz | 5 | Hallen los cuatro ángulos. | Son opuestos por el vértice: $4x-10=2x+30$. || $x=20$, y cada uno mide $70\grado$. || Los otros dos miden $180\grado-70\grado=110\grado$.
+@vf despues:e2-3-8 | Pregunta de salida: ¿verdadero o falso? | 8 | Dos ángulos suplementarios forman siempre un par lineal. | Falso. Pueden estar en lugares distintos: solo importa que sumen $180\grado$. || Un segmento tiene un único punto medio. | Verdadero. Lo probamos con la regla. || Si $AB+BC=AC$, entonces $B$ está entre $A$ y $C$. | Verdadero. Es la definición, si son tres puntos distintos.
+@pregunta antes:e3-2-2 | Copiar un triángulo por teléfono | - | 6 | Dibujen un triángulo sin mostrarlo. Tienen que dictárselo a un compañero para que haga una copia exacta. || ¿Cuántas medidas le dictan? ¿Hacen falta las seis? || ¿Sirven tres cualesquiera?
+@ejemplo despues:e3-2-2 | La mariposa | mariposa | 6 | $M$ es punto medio de $\seg{AB}$ y también de $\seg{CD}$. Pruebe que $\seg{AC}\cong\seg{BD}$. | $\seg{AM}\cong\seg{MB}$ y $\seg{CM}\cong\seg{MD}$, por ser $M$ punto medio. || $\ang AMC\cong\ang BMD$: opuestos por el vértice. || Por L-A-L, $\tri AMC\cong\tri BMD$. || Partes correspondientes: $\seg{AC}\cong\seg{BD}$.
+@reto despues:e3-2-7 | Dos puntos en la base | isode | 6 | En $\tri ABC$, $\seg{AB}\cong\seg{AC}$. En la base se marcan $D$ y $E$ con $\seg{BD}\cong\seg{CE}$. Prueben que $\seg{AD}\cong\seg{AE}$. | $\ang B\cong\ang C$: son los ángulos de la base. || $\tri ABD\cong\tri ACE$ por L-A-L: $\seg{AB}\cong\seg{AC}$, $\ang B\cong\ang C$, $\seg{BD}\cong\seg{CE}$. || Partes correspondientes: $\seg{AD}\cong\seg{AE}$.
+@reto despues:e3-2-8 | La cometa | cometa | 5 | $\seg{AB}\cong\seg{AD}$ y $\seg{CB}\cong\seg{CD}$. Prueben que $\rayo{AC}$ biseca al ángulo $\ang BAD$. | $\tri ABC$ y $\tri ADC$ comparten el lado $\seg{AC}$. || Por L-L-L son congruentes. || $\ang BAC\cong\ang DAC$: $\rayo{AC}$ es la bisectriz.
+@pregunta antes:e3-2-4 | Doblar un isósceles | - | 4 | Recorten un triángulo con dos lados iguales y dóblenlo por la mitad. ¿Qué coincide con qué? || ¿Qué propiedad de los ángulos sugiere el doblez? || Reto: probarla <b>sin doblar</b> ni trazar nada.
+@mueve recta-real antes:e2-2-6 | La regla y el punto medio | Muevan $A$ y $B$. ¿Cómo se calcula la coordenada del punto medio a partir de las otras dos?
+@mueve opuestos-vertice antes:e2-3-6 | Dos rectas en movimiento | Giren las rectas. ¿Cuáles ángulos son siempre iguales? ¿Cómo lo explicarían sin medir?

@@ -1,0 +1,18 @@
+@sesion inicio | Sesión 1 | El producto vectorial y el producto mixto | §12.3 El producto vectorial, 65 || §12.4 El producto mixto, 45 || Pregunta de salida, 10
+@sesion antes:§12.5 | Sesión 2 | Rectas, planos y física | §12.5 Rectas y planos con vectores, 40 || §12.7 Aplicaciones a la física, 50 || Actividades y quiz, 30
+@clase e12-3-3 | 6
+@clase e12-4-2 | 8
+@clase e12-5-1 | 5
+@idea e12-3-2 | 6 | Al cambiar el orden, la mano derecha apunta al otro lado: cambia el signo. || La distributividad: multiplicar por $\vv u$ es proyectar y girar $90\grado$. || Proyectar y girar convierten paralelogramos en paralelogramos: respetan la suma.
+@idea e12-5-2 | 6 | <b>Punto y recta:</b> el área del paralelogramo, dividida por la base, da la altura. || <b>Rectas alabeadas:</b> el volumen del paralelepípedo, dividido por el área de la base, da la altura.
+@libro e12-4-4 | Basta verificarla con los vectores de la base canónica, porque los dos lados son lineales.
+@pregunta antes:e12-3-1 | Un vector perpendicular a dos | - | 4 | Con dos lápices sobre la mesa, ¿en qué dirección va uno perpendicular a los dos? ¿Cuántas respuestas hay? || ¿Cómo elegimos el sentido? || ¿Qué longitud convendría darle para que además diga algo útil?
+@reto despues:e12-3-4 | Calcular y comprobar | - | 5 | Calculen $(1,0,2)\times(0,3,1)$ y comprueben que es perpendicular a los dos. | $(0\cdot1-2\cdot3,\ -(1\cdot1-2\cdot0),\ 1\cdot3-0\cdot0)=(-6,-1,3)$. || Con el primero: $-6+0+6=0$. || Con el segundo: $0-3+3=0$.
+@reto despues:e12-4-3 | ¿Coplanares? | - | 4 | ¿Son coplanares $(1,1,0)$, $(0,1,1)$ y $(1,2,1)$? | $\begin{vmatrix}1&1&0\\0&1&1\\1&2&1\end{vmatrix}=1(1-2)-1(0-1)+0=0$. || Volumen cero: sí son coplanares. || Se veía: el tercero es la suma de los otros dos.
+@vf despues:e12-4-3 | Pregunta de salida: ¿verdadero o falso? | 8 | $\vv u\times\vv v=\vv v\times\vv u$. | Falso. Cambia el signo. || $\vv u\cdot\vv v$ y $\vv u\times\vv v$ son vectores. | Falso. El primero es un número. || Si $\vv u\times\vv v=\cero$, los vectores son colineales. | Verdadero. El paralelogramo tiene área cero.
+@reto despues:e12-5-1 | Un plano con dos direcciones | - | 5 | Hallen la ecuación del plano que pasa por $(1,0,0)$ con direcciones $(1,1,0)$ y $(0,1,1)$. | Normal: $(1,1,0)\times(0,1,1)=(1,-1,1)$. || $1(x-1)-1(y-0)+1(z-0)=0$. || $x-y+z=1$.
+@reto despues:e12-6-2 | Una fuerza que no trabaja | - | 3 | Una fuerza $(2,1)$ N mueve un objeto según el desplazamiento $(-3,6)$ m. ¿Qué trabajo realiza? | $W=2\cdot(-3)+1\cdot6=0$ J. || La fuerza es perpendicular al desplazamiento.
+@pregunta antes:e12-6-3 | ¿Por dónde se empuja una puerta? | puerta | 4 | Empujen una puerta junto a la bisagra. Ahora, junto a la manija. ¿Qué cambia? || ¿Y si empujan hacia la bisagra, a lo largo de la puerta? || ¿De qué tres cosas depende el giro?
+@mueve producto-vectorial antes:e12-3-2 | El producto vectorial en el espacio | Cambien el ángulo entre los vectores. ¿Cuándo es más largo el producto? ¿Cuándo desaparece?
+@mueve producto-mixto antes:e12-4-2 | El producto mixto y el volumen | Muevan los vectores. ¿Cuándo se aplasta el paralelepípedo? ¿Qué número lo detecta?
+@enunciado e12-3-2 | Propiedades: || $\vv v\times\vv u=-(\vv u\times\vv v)$; en particular, $\vv u\times\vv u=\cero$. || $(\lambda\vv u)\times\vv v=\lambda(\vv u\times\vv v)$ || $\vv u\times(\vv v+\vv w)=\vv u\times\vv v+\vv u\times\vv w$ || $\vv u\times\vv v=\cero\sii$ son colineales. || $\ii\times\jj=\kk$, $\jj\times\kk=\ii$, $\kk\times\ii=\jj$

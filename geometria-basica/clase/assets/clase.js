@@ -114,7 +114,8 @@
     var sl = slides[i], p = sl.querySelector('.prueba.plegable, .prueba.plegada'); if (!p) return;
     var abre = p.classList.contains('plegada'), idea = sl.querySelector('.idea-c');
     p.classList.add('plegable'); p.classList.toggle('plegada', !abre); if (idea) idea.style.display = abre ? 'none' : '';
-    p.querySelector('.ver-prueba').textContent = abre ? 'Volver a la idea' : 'Ver la prueba completa';
+    var bt = sl.querySelector('.ver-prueba'); (abre || !idea ? p : idea).querySelector('.ptit').appendChild(bt);
+    bt.textContent = abre ? 'Volver a la idea' : 'Ver la prueba completa';
     if (idea) idea.querySelectorAll('.paso').forEach(function (e) { e.classList.toggle('f', !abre); });
     sl._aj = 0; var d = sl.querySelector('.sc > *'); d.style.transform = d.style.width = d.style.marginTop = '';
     muestra(i, 0); if (!abre) muestra(i, 'fin');

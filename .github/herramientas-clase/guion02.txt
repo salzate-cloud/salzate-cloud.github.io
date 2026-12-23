@@ -1,0 +1,27 @@
+@sesion inicio | Sesión 1 | ¿Qué es demostrar? | §1.1 Teorías matemáticas, 25 || §1.2 Demostración directa, 30 || §1.3 Contrarrecíproco, 20 || §1.4 Reducción al absurdo, 35 || Pregunta de salida, 10
+@sesion antes:§1.5 | Sesión 2 | Más métodos y los primeros postulados | §1.5 Casos, 20 || §1.6 Existencia y unicidad, 15 || §1.7 y §1.8 Contraejemplos y consejos, 25 || §2.1 Incidencia, 40 || Quiz, 20
+@borra e1-2-3
+@clase e1-2-1 | 6
+@clase e1-2-2 | 5
+@clase e1-3-1 | 5
+@clase e1-4-1 | 12
+@clase e1-5-1 | 6
+@clase e1-6-1 | 5
+@clase e2-1-3 | 6
+@idea e1-3-2 | 3 | Negar la tesis con De Morgan: $x\leq5$ <b>y</b> $y\leq5$. || Al sumar, $x+y\leq10$: la hipótesis es falsa.
+@idea e1-4-2 | 6 | Si la lista de primos fuera finita, los multiplicamos todos y sumamos $1$: $N=p_1p_2\cdots p_n+1$. || Al dividir $N$ entre cualquiera de la lista, sobra $1$. || Pero $N$ tiene algún divisor primo: ¡falta uno en la lista!
+@idea e1-5-2 | 5 | Todo número cumple $a\leq\abs a$ y $-a\leq\abs a$. || Si $x+y\geq0$, se usa la primera; si $x+y<0$, la segunda. En los dos casos se suman.
+@idea e2-1-4 | 5 | En $\ell$ hay dos puntos $A$ y $B$. Con $P$ son tres puntos no colineales. || Por tres puntos no colineales pasa <b>exactamente un</b> plano: ahí están la existencia y la unicidad.
+@libro e1-8-1 | La ida es una cuenta directa; la vuelta ya la probamos por el contrarrecíproco.
+@libro e2-1-5 | Se toma otro punto en la segunda recta y se aplica el teorema anterior.
+@enunciado e1-1-1 | Una <b>teoría matemática</b> tiene: || <b>Términos primitivos:</b> no se definen (punto, recta, plano). || <b>Axiomas o postulados:</b> se aceptan sin demostrar. || <b>Reglas de inferencia:</b> cómo pasar de unas afirmaciones a otras. || <b>Definiciones:</b> nombres nuevos para lo ya conocido. || <b>Resultados probados:</b> todo lo que se deduce de lo anterior.
+@enunciado e1-1-3 | Términos primitivos: <em>punto</em> y <em>línea</em>. Tres axiomas: || <b>A1.</b> Hay exactamente cuatro puntos. || <b>A2.</b> Cada par de puntos está en exactamente una línea. || <b>A3.</b> Cada línea contiene exactamente dos puntos. || <b>Teorema.</b> ¿Cuántas líneas hay? Una por cada par de puntos: $\binom42=6$. || No usamos qué «es» un punto. Sirve también para cuatro personas y sus apretones de manos.
+@pregunta antes:e1-2-1 | ¿Siempre? | - | 5 | Eleven al cuadrado cinco números impares. ¿Qué tienen en común los resultados? || ¿Basta con cinco? ¿Con cien? ¿Con un millón? || ¿Cómo hablamos de <b>todos</b> los impares a la vez?
+@ejemplo despues:e1-2-1 | La suma de dos impares | - | 4 | Pruebe que la suma de dos números impares es par. | Sean $m=2k+1$ y $n=2l+1$, con $k$ y $l$ enteros. Ojo: $k$ y $l$ pueden ser distintos. || $m+n=2k+2l+2=2(k+l+1)$. || $k+l+1$ es entero: $m+n$ es par.
+@reto despues:e1-2-2 | Divisibilidad y suma | - | 5 | Prueben que si $a\mid b$ y $a\mid c$, entonces $a\mid(b+c)$. | $b=ak$ y $c=al$, con $k$ y $l$ enteros. || $b+c=ak+al=a(k+l)$. || $k+l$ es entero: $a\mid(b+c)$.
+@reto despues:e1-3-1 | ¿Directo o contrarrecíproco? | - | 6 | Sea $n$ un entero. Prueben que si $3n+2$ es impar, entonces $n$ es impar. | Conviene el contrarrecíproco: si $n$ es par, entonces $3n+2$ es par. || Si $n=2k$, entonces $3n+2=6k+2=2(3k+1)$. || Es par. Queda probado.
+@pregunta antes:e1-4-1 | Un número que no se deja | - | 4 | La diagonal del cuadrado de lado $1$ mide $\sqrt2\approx1{,}41421356\ldots$ || ¿Será una fracción con un denominador muy grande? || ¿Cómo se prueba que algo <b>no existe</b>, si no podemos revisar todas las fracciones?
+@vf despues:e1-4-2 | Pregunta de salida: ¿verdadero o falso? | 8 | Para probar un «para todo» basta verificar mil casos. | Falso. Ningún número de ejemplos alcanza. || En el absurdo se supone la negación de lo que se quiere probar. | Verdadero. || Para probar $p\entonces q$ por el contrarrecíproco se supone $\no p$. | Falso. Se supone $\no q$ y se llega a $\no p$.
+@reto despues:e1-5-1 | Restos al dividir entre $3$ | - | 7 | Prueben que el cuadrado de un entero, al dividirlo entre $3$, deja resto $0$ o $1$. | Hay tres casos: $n=3k$, $n=3k+1$, $n=3k+2$. || $n=3k$: $n^2=3(3k^2)$. Resto $0$. || $n=3k+1$: $n^2=3(3k^2+2k)+1$. Resto $1$. || $n=3k+2$: $n^2=3(3k^2+4k+1)+1$. Resto $1$. Nunca sobra $2$.
+@pregunta antes:e2-1-3 | ¿En cuántos puntos? | - | 3 | Dos rectas distintas que se cortan, ¿en cuántos puntos lo hacen? || «En uno, se ve en el dibujo». ¿Cuál postulado lo garantiza?
+@mueve contraejemplo antes:e1-7-1 | ¿Siempre da un número primo? | Prueben varios valores. ¿Cuántos aciertos seguidos los convencen?
