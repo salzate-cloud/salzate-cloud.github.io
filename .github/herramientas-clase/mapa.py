@@ -38,6 +38,7 @@ for k,v in list(MANUAL.items()):
     MANUAL.setdefault(k2,v2)
 MANUAL.update({'1 (tangente)':r'1\text{ (tangente)}','1 (tangent)':r'1\text{ (tangent)}','N = 2·3·5·7·11·13 + 1':r'N=2\cdot3\cdot5\cdot7\cdot11\cdot13+1','Π':r'\alpha','Pi':r'\alpha'})
 MANUAL.update({'m(arco AB) = m∠AOB':r'\med(\arco{AB})=\med(\ang AOB)','m(arc AB) = m∠AOB':r'\med(\arco{AB})=\med(\ang AOB)','m∠ABC = ½ m(arco AC)':r'\med(\ang ABC)=\tfrac12\,\med(\arco{AC})','m∠ABC = ½ m(arc AC)':r'\med(\ang ABC)=\tfrac12\,\med(\arco{AC})'})
+MANUAL.update({'?':r'\text{\textbf{?}}'})
 MANUAL['AA criterion']=r'\text{AA criterion}'; MANUAL['SAS~ criterion']=r'\text{SAS}\sim\text{ criterion}'; MANUAL['a single line']=r'\text{a single line}'; MANUAL['a single plane']=r'\text{a single plane}'
 MANUAL['n² + n + 41 (verde: primo)']=r'n^2+n+41\ \text{ (verde: primo)}'; MANUAL['n² + n + 41 (green: prime)']=r'n^2+n+41\ \text{ (green: prime)}'
 MANUAL['The three similarity criteria: AA, SAS~ and SSS~.']=r'\text{The three similarity criteria: AA, SAS}\sim\text{ and SSS}\sim'

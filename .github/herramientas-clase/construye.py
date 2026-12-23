@@ -249,6 +249,8 @@ def pagina(f,sem,en):
                     x.string=x.get_text().translate(str.maketrans('BC','CB'))
             VEC[0]=sem>=15 or (sem==14 and n0>=36)
             figura(S,v,sem)
+    if not en:
+        VEC[0]=False; import guion; guion.aplica(S,sem,rk,figura,None)
     # cada figura con sus propios ids: si se repiten, la flecha se busca en una diapositiva oculta y no se dibuja
     for n,v in enumerate(S.select('svg')):
         ids={x['id'] for x in v.find_all(id=True)}
