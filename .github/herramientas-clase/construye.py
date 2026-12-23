@@ -226,6 +226,7 @@ def pagina(f,sem,en):
         # 5. pies de figura
         for c in s.select('figcaption'):
             if not c.select('.katex'):
+                if sem==4 and s.select_one('.caja[id=e3-5-2]'): c.string=c.get_text().translate(str.maketrans('BC','CB'))
                 r=pie(c.get_text(),sem)
                 if r: c.clear(); c.append(P(r))
         # 6. etiquetas de figuras
@@ -243,6 +244,9 @@ def pagina(f,sem,en):
                 for x in P(EXTRA[es]).find_all('text'): v.append(x)
             for x in v.select('text'):
                 if any(x.get_text().startswith(q) for q in QUITA.get(es,())): x.decompose()
+            if sem==4 and s.select_one('.caja[id=e3-5-2],.caja[id=e3-5-3]'):  # el texto toma el ángulo exterior en C
+                for x in v.select('text'):
+                    x.string=x.get_text().translate(str.maketrans('BC','CB'))
             VEC[0]=sem>=15 or (sem==14 and n0>=36)
             figura(S,v,sem)
     # cada figura con sus propios ids: si se repiten, la flecha se busca en una diapositiva oculta y no se dibuja
