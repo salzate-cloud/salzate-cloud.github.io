@@ -40,6 +40,8 @@
 .gran .guia p{border-left-color:rgba(255,255,255,.28)}.gran .guia p.ultimo{border-left-color:#ffc94d}
 .gran .op{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.28)}.gran .op:hover{border-color:#ffc94d}
 .gran .op i{background:#ffc94d;color:#3b2a00}.gran .op.dice{background:rgba(255,201,77,.18);border-color:#ffc94d}.gran .op.dice::after{color:#ffc94d}
+.gran .guia:has(.resuelve.vis) .op.si{background:rgba(143,224,180,.24);border-color:#8fe0b4}.gran .guia:has(.resuelve.vis) .op.si i{background:#8fe0b4;color:#063b25}.gran .guia p.resuelve{border-left-color:#8fe0b4}
+.op{font-size:.9em}.gran h2{font-size:1.62em}
 .gran .formula{border:0!important;padding:0!important;font-size:33px;color:#ffc94d}
 .gran .formula .katex{font-size:1.02em}
 /* cronómetro */
