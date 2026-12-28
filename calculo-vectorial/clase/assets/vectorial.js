@@ -45,13 +45,20 @@
   /* ---------- 3D: se carga el motor la primera vez que una figura 3D se acerca a la pantalla ---------- */
   var base = (function () { var s = document.currentScript && document.currentScript.src; return s ? s.replace(/[^/]*$/, '') : 'assets/'; })();
   var cola = [], pedido = false;
-  function con3d(cb) {
+  var fallos = [], hay3d = null;
+  /* ¿puede este navegador dibujar en 3D? (algunos equipos lo tienen apagado y los robots de búsqueda no lo tienen) */
+  function puede3d() {
+    if (hay3d !== null) return hay3d;
+    try { var g = document.createElement('canvas').getContext('webgl2'); hay3d = !!g; var x = g && g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { hay3d = false; }
+    return hay3d;
+  }
+  function con3d(cb, falla) {
     if (window.V3D && window.V3D.listo) return cb();
-    cola.push(cb);
+    cola.push(cb); fallos.push(falla);
     if (pedido) return; pedido = true;
     window.V3D_LISTO = cola;
     var s = document.createElement('script'); s.src = base + 'vectorial3d.min.js?v=1'; s.async = true;
-    s.onerror = function () { cola.forEach(function () {}); };
+    s.onerror = function () { var fs = fallos; fallos = []; cola = []; pedido = false; s.remove(); fs.forEach(function (f) { f('No se pudo descargar la figura 3D. Revise la conexión y vuelva a cargar la página.'); }); };
     document.head.appendChild(s);
   }
   function lienzo3d(cu, op, cb) {
@@ -60,7 +67,13 @@
     var ayuda = el('div', { class: 'ayuda3d' }, 'Arrastre para girar · rueda o pellizco para acercar · Mayús + arrastre para desplazar · doble clic para volver');
     cu.appendChild(ayuda);
     var hecho = false;
-    function arranca() { if (hecho) return; hecho = true; con3d(function () { cargando.remove(); var S = window.V3D.escena(cont, op || {}); cb(S); }); }
+    function falla(msg) { cont.querySelectorAll('canvas').forEach(function (k) { k.remove(); }); cargando.textContent = msg; if (!cargando.parentNode) cont.appendChild(cargando); ayuda.style.display = 'none'; }
+    var SIN3D = 'Esta figura es en 3D y este navegador no puede mostrarla. Active la aceleración gráfica en la configuración del navegador o abra la página en otro equipo.';
+    function arranca() {
+      if (hecho) return; hecho = true;
+      if (!puede3d()) return falla(SIN3D);
+      con3d(function () { var S; try { S = window.V3D.escena(cont, op || {}); } catch (e) { return falla(SIN3D); } cargando.remove(); cb(S); }, falla);
+    }
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); arranca(); } }, { rootMargin: '400px' });
       io.observe(cont);
