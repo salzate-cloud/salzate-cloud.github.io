@@ -1,3 +1,5 @@
+@borra t=Desde el colegio sabemos
+@borra t=I3, I4 e I5 hablan del espacio
 @sesion inicio | Sesión 1 | ¿Qué es demostrar? | §1.1 Teorías matemáticas, 25 || §1.2 Demostración directa, 30 || §1.3 Contrarrecíproco, 20 || §1.4 Reducción al absurdo, 35 || Pregunta de salida, 10
 @sesion antes:§1.5 | Sesión 2 | Más métodos y los primeros postulados | §1.5 Casos, 20 || §1.6 Existencia y unicidad, 15 || §1.7 y §1.8 Contraejemplos y consejos, 25 || §2.1 Incidencia, 40 || Quiz, 20
 @borra e1-2-3
@@ -20,8 +22,17 @@
 @ejemplo despues:e1-2-1 | La suma de dos impares | - | 4 | Pruebe que la suma de dos números impares es par. | Sean $m=2k+1$ y $n=2l+1$, con $k$ y $l$ enteros. Ojo: $k$ y $l$ pueden ser distintos. || $m+n=2k+2l+2=2(k+l+1)$. || $k+l+1$ es entero: $m+n$ es par.
 @reto despues:e1-2-2 | Divisibilidad y suma | - | 5 | Prueben que si $a\mid b$ y $a\mid c$, entonces $a\mid(b+c)$. | $b=ak$ y $c=al$, con $k$ y $l$ enteros. || $b+c=ak+al=a(k+l)$. || $k+l$ es entero: $a\mid(b+c)$.
 @reto despues:e1-3-1 | ¿Directo o contrarrecíproco? | - | 6 | Sea $n$ un entero. Prueben que si $3n+2$ es impar, entonces $n$ es impar. | Conviene el contrarrecíproco: si $n$ es par, entonces $3n+2$ es par. || Si $n=2k$, entonces $3n+2=6k+2=2(3k+1)$. || Es par. Queda probado.
-@pregunta antes:e1-4-1 | Un número que no se deja | - | 4 | La diagonal del cuadrado de lado $1$ mide $\sqrt2\approx1{,}41421356\ldots$ || ¿Será una fracción con un denominador muy grande? || ¿Cómo se prueba que algo <b>no existe</b>, si no podemos revisar todas las fracciones?
 @vf despues:e1-4-2 | Pregunta de salida: ¿verdadero o falso? | 8 | Para probar un «para todo» basta verificar mil casos. | Falso. Ningún número de ejemplos alcanza. || En el absurdo se supone la negación de lo que se quiere probar. | Verdadero. || Para probar $p\entonces q$ por el contrarrecíproco se supone $\no p$. | Falso. Se supone $\no q$ y se llega a $\no p$.
 @reto despues:e1-5-1 | Restos al dividir entre $3$ | - | 7 | Prueben que el cuadrado de un entero, al dividirlo entre $3$, deja resto $0$ o $1$. | Hay tres casos: $n=3k$, $n=3k+1$, $n=3k+2$. || $n=3k$: $n^2=3(3k^2)$. Resto $0$. || $n=3k+1$: $n^2=3(3k^2+2k)+1$. Resto $1$. || $n=3k+2$: $n^2=3(3k^2+4k+1)+1$. Resto $1$. Nunca sobra $2$.
 @pregunta antes:e2-1-3 | ¿En cuántos puntos? | - | 3 | Dos rectas distintas que se cortan, ¿en cuántos puntos lo hacen? || «En uno, se ve en el dibujo». ¿Cuál postulado lo garantiza?
 @mueve contraejemplo antes:e1-7-1 | ¿Siempre da un número primo? | Prueben varios valores. ¿Cuántos aciertos seguidos los convencen?
+@gran inicio | Reto para empezar | ¿Cuántas regiones? | regiones | Con $2$ puntos en el borde y una cuerda, el círculo queda en $2$ regiones. || Con $3$ puntos: $4$ regiones. || Con $4$ puntos: $8$. || Con $5$ puntos: $16$. || ¿Y con $6$ puntos? || [ ] $30$ || [x] $31$ || [ ] $32$ | 5
+@visual e1-1-3 | cuatro | Términos primitivos: <em>punto</em> y <em>línea</em>. No decimos qué «son». || <b>A1.</b> Hay exactamente cuatro puntos. || <b>A2.</b> Cada par de puntos está en exactamente una línea. Desde un punto salen $3$. || <b>A3.</b> Cada línea contiene exactamente dos puntos. Desde el segundo salen $2$ nuevas... || <b>Teorema:</b> hay $\binom42=6$ líneas. Sirve igual para cuatro personas y sus apretones de manos.
+@escena e1-2-1 | impar
+@gran despues:e1-2-1 | Volvamos al círculo | Los ejemplos no demuestran | regiones2 | $2,\ 4,\ 8,\ 16$... ¿sigue $32$? || Contémoslas: con $6$ puntos hay $31$ regiones. || Cuatro ejemplos seguidos nos <b>engañaron</b>. || Por eso en matemáticas un patrón no basta: hay que <b>demostrar</b>.
+@gran antes:e1-4-1 | Para pensar | Un número que no se deja | raiz | La diagonal de un cuadrado de lado $1$ mide $\sqrt2$. || ¿Será una fracción con un denominador muy grande? Voten. || Llevémosla a la recta: cae en un punto bien preciso. || ¿Cómo se prueba que algo <b>no existe</b>, si no podemos revisar todas las fracciones? | 4
+@gran antes:S2 | Reto para empezar | El tablero incompleto | tablero | A un tablero de $8\times8$ le faltan dos esquinas opuestas. Quedan $62$ casillas. || ¿Se puede cubrir con $31$ fichas de dominó? ¿Sí o no? || Pintemos el tablero. Cada ficha tapa <b>una clara y una verde</b>. || Pero quedan $30$ claras y $32$ verdes. ¡Es <b>imposible</b>! || Probamos que algo no existe sin revisar todos los intentos. | 6
+@voto antes:e2-1-4 | ¿Cuál banco nunca cojea? | banco | En un piso torcido, ¿cuál banco siempre queda firme? || [x] El de tres patas || [ ] El de cuatro patas || [ ] Depende del piso || !El de <b>tres</b>: por tres puntos no colineales pasa exactamente un plano. | 3
+@metas 1 | Hoy: escribir demostraciones directas, por el contrarrecíproco y por reducción al absurdo.
+@metas 2 | Hoy: demostrar por casos, refutar con un contraejemplo y conocer los primeros postulados.
+@limpia
