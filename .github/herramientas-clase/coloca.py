@@ -9,7 +9,7 @@ async def main():
     async with async_playwright() as p:
         br=await p.chromium.launch(args=['--no-sandbox']); pg=await br.new_page(viewport={'width':1280,'height':720}); await pg.context.route('**/*.js*',lambda r:r.abort())
         for d in('clase','en/clase'):
-            for f in sorted(glob.glob(f'{D}/{d}/semana*.html')):
+            for f in sorted(glob.glob(f'{D}/{d}/semana'+os.environ.get('SEM','*')+'.html')):
                 S=BeautifulSoup(open(f).read(),'html.parser'); 
                 await pg.goto('file://'+f,wait_until='load'); R=await pg.evaluate(JS); V=S.select('svg.actfig')
                 for r in R:

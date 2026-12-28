@@ -9,3 +9,7 @@ Para cambiar un texto corto se edita `ideas.txt`; para rehacer una figura, `figu
 Cada línea es una orden; los campos van separados por ` | ` y los ítems por ` || `. Los identificadores son los de la fuente (antes de renumerar).
 `@sesion` plan por minutos · `@clase` / `@idea` / `@libro` qué se hace con cada prueba · `@pregunta` · `@ejemplo` · `@reto` · `@vf` pregunta de salida · `@enunciado` enunciado corto · `@figura` cambia la figura · `@mueve` lleva un interactivo antes del teorema · `@borra`.
 La figura es un nombre de `figuras_guion.py`, `@id[:etapa]` para repetir la de otra lámina, o `-` si no lleva.
+
+## Escenas (muestra en la semana 9)
+`clase/assets/escenas.js` y `escenas.css`: figuras grandes que se construyen con cada clic. Órdenes: `@gran` (pantalla completa), `@visual` y `@visualmas` (figura grande y frases), `@voto` (opciones `[ ]`, correcta `[x]`, respuesta `!`), `@escena` (cambia la figura de una lámina), `@metas`, `@limpia` (quita separadores y pone el cronómetro).
+Una sola semana: `SEM=09 bash todo.sh`.
