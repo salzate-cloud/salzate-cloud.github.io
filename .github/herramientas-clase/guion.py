@@ -133,10 +133,13 @@ def aplica(S,sem,rk,figura,cita):
         t=s.get_text()
         if sem==4 and (('Existencia (ya probada) y unicidad' in t) or ('relación de equivalencia' in t and 's-texto' in s['class']) or s.get('data-titulo')=='Observación'): s.decompose()
     E={x['data-escena'] for x in S.select('[data-escena]')}
+    if E:
+        falta=[x for x in E if 'REG.%s '%x not in open('/home/claude/salzate-cloud.github.io/geometria-basica/clase/assets/escenas-%02d.js'%sem).read()]
+        if falta: raise SystemExit('semana %d: falta la escena %s'%(sem,falta))
     if E:   # etiquetas de las escenas, compuestas con LaTeX, y sus dos archivos
-        js=open('/home/claude/salzate-cloud.github.io/geometria-basica/clase/assets/escenas.js').read()
+        js=open('/home/claude/salzate-cloud.github.io/geometria-basica/clase/assets/escenas-%02d.js'%sem).read()
         T=sorted({m.replace('\\\\','\\').replace("\\'","'") for m in re.findall(r"'(\$(?:[^'\\]|\\.)+\$)'",js)})
         esc=lambda s:s.replace('&','&amp;').replace('"','&quot;').replace('<','&lt;')
         S.body.select_one('script[src]').insert_before(P('<div id="escenas-tex" hidden>%s</div>'%''.join('<span data-k="%s">%s</span>'%(esc(x),rk0(x)) for x in T)))
-        S.select_one('script[src*="assets/clase.js"]').insert_after(P('<script src="assets/escenas.js?v=1"></script>'))
+        S.select_one('script[src*="assets/clase.js"]').insert_after(P('<script src="assets/escenas.js?v=1"></script><script src="assets/escenas-%02d.js?v=1"></script>'%sem))
         S.select_one('link[href*="clase-base.css"]').insert_after(P('<link href="assets/escenas.css?v=1" rel="stylesheet"/>'))
