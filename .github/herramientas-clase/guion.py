@@ -12,7 +12,10 @@ def aplica(S,sem,rk,figura,cita):
         k=k.rstrip('+')
         if k.startswith('§'): return next(s for s in S.select('section.seccion') if s.select_one('.sn').get_text().strip()==k)
         if k=='s42': return next(s for s in S.select('section.s-texto') if 'Lugar geométrico' in s.get_text())
-        if k.startswith('t='): return next(s for s in S.select('section.slide') if k[2:] in s.get_text())
+        if k.startswith('t='):
+            for s in S.select('section.s-texto')+S.select('section.slide'):
+                if k[2:] in s.get_text(): return s
+            raise SystemExit('semana %d: no existe el texto %s'%(sem,k))
         for s in S.select('section.slide'):
             if s.select_one('.caja[id="%s"]'%k): return s
         raise SystemExit('semana %d: no existe %s'%(sem,k))
@@ -95,8 +98,12 @@ def aplica(S,sem,rk,figura,cita):
             for x in it: a,b=x.split(' | '); pares.append((a,b))
             pone(C[0],'<section class="slide bloque g-reto" data-titulo="%s" data-tipo="bloque">%s<div class="sc"><div class="dentro"><ol class="vf">%s</ol></div></div></section>'%(C[1],enc(C[1],'reto',C[2],'Salida'),''.join('<li><div>%s</div><div class="f resp %s">%s</div></li>'%(rk(a),'v' if b.startswith('Verd') else 'n',rk(re.sub(r'^(\w+)\.',r'<b>\1.</b>',b))) for a,b in pares)))
         elif cab=='escena':
-            r=busca(C[0]); q=r.select_one('.figu') or r.select_one('.cols'); q.clear(); q.append(P(escn(C[1])))
-            if r.select_one('.cols.una'): raise SystemExit('sin figura: '+C[0])
+            r=busca(C[0]); q=r.select_one('.figu')
+            if not q:
+                z=r.select_one('.cols')
+                if not z: raise SystemExit('sin columnas: '+C[0])
+                z['class']=['cols']; q=P('<div class="figu"></div>').div; z.append(q)
+            q.clear(); q.append(P(escn(C[1])))
         elif cab=='visual':   # la lámina del libro se vuelve figura grande + frases
             r=busca(C[0]); a=r.select_one('.caja .btit a'); r['class']=['slide','bloque','visual']; c=r.select_one('.sc > .dentro'); ids=r.select_one('.caja[id]')['id']
             c.clear(); c.append(P(lienzo(C[1],C[2]))); r.select_one('.escn')['id']='v-'+ids
@@ -105,12 +112,16 @@ def aplica(S,sem,rk,figura,cita):
         elif cab in('visualmas','voto'):   # lámina nueva, después (o antes) de otra
             d=C[0]; w,k=d.split(':',1) if ':' in d else ('despues',d); r=vis.get(k) if k in vis else busca(k); h=r.select_one('.st .kick').get_text()
             ch='<button type="button" class="chip pregunta crono" data-min="%s" title="Cronómetro (C)">Votemos · %s min</button>'%(C[4],C[4]) if cab=='voto' else ''
-            n=P('<section class="slide bloque visual" data-titulo="%s" data-tipo="bloque"><header class="st">%s<h2>%s</h2><span class="kick">%s</span></header><div class="sc"><div class="dentro">%s</div></div></section>'%(C[1],ch,rk(C[1]),h,lienzo(C[2],C[3]))).section
+            n=P('<section class="slide bloque visual" data-titulo="%s" data-tipo="bloque"><header class="st">%s<h2>%s</h2><span class="kick">%s</span></header><div class="sc"><div class="dentro">%s</div></div></section>'%(C[1].replace('$',''),ch,rk(C[1]),h,lienzo(C[2],C[3]))).section
             if w=='antes': r.insert_before(n)
             else: (ult.get('v'+k) or r).insert_after(n); ult['v'+k]=n
+        elif cab=='cambia':   # reemplaza una lámina (casi siempre de texto) por una visual
+            r=busca(C[0]); h=r.select_one('.st .kick')
+            n=P('<section class="slide bloque visual" data-titulo="%s" data-tipo="bloque"><header class="st"><h2>%s</h2><span class="kick">%s</span></header><div class="sc"><div class="dentro">%s</div></div></section>'%(re.sub(r'\$','',C[1]),rk(C[1]),h.get_text() if h else '',lienzo(C[2],C[3]))).section
+            r.insert_before(n); r.decompose()
         elif cab=='gran':   # momento grande, a pantalla completa
             ch=' <button type="button" class="chip pregunta crono" data-min="%s" title="Cronómetro (C)">%s min</button>'%(C[5],C[5]) if len(C)>5 else ''
-            n=P('<section class="slide gran" data-titulo="%s" data-tipo="oscura"><div class="sc sin-ajuste"><div class="dentro">%s<div class="guia"><div class="sobre">%s%s</div><h2>%s</h2>%s</div></div></div></section>'%(C[2],escn(C[3]),C[1],ch,rk(C[2]),frases(C[4]))).section
+            n=P('<section class="slide gran" data-titulo="%s" data-tipo="oscura"><div class="sc sin-ajuste"><div class="dentro">%s<div class="guia"><div class="sobre">%s%s</div><h2>%s</h2>%s</div></div></div></section>'%(C[2].replace('$',''),escn(C[3]),C[1],ch,rk(C[2]),frases(C[4]))).section
             w,k=C[0].split(':',1) if ':' in C[0] else ('despues','')
             r=S.select_one('section.portada') if C[0]=='inicio' else S.select('section.sesion')[int(k[1:])-1] if k[0]=='S' else vis.get(k) or busca(k)
             (r.insert_before if w=='antes' else r.insert_after)(n)

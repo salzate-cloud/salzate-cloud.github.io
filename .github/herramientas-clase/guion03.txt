@@ -1,3 +1,8 @@
+@borra t=Rectas, rayos y segmentos son convexos
+@borra t=Una recta que «entra» a un triángulo
+@borra t=En el dibujo parece evidente
+@borra t=Ya tenemos: incidencia
+@borra t=uno se puede poner exactamente encima
 @sesion inicio | Sesión 1 | Medir: distancias y ángulos | §2.2 Distancia y orden, 55 || §2.3 Ángulos, 55 || Pregunta de salida, 10
 @sesion antes:§2.4 | Sesión 2 | Perpendiculares y triángulos congruentes | §2.4 Perpendicularidad y bisectriz, 20 || §2.5 Lo que viene, 5 || §3.1 El triángulo, 15 || §3.2 Congruencia, 60 || Quiz, 20
 @clase e2-2-6 | 8
@@ -16,14 +21,24 @@
 @libro e2-4-3 | Es el postulado del transportador con $r=90$: existe el rayo y es único.
 @libro e3-2-5 | El mismo truco del triángulo leído al revés, ahora con A-L-A.
 @enunciado e2-3-3 | El transportador, en cuatro reglas: || <b>T1 · Medida.</b> Cada ángulo tiene una única medida, con $0<\med(\ang ABC)<180$. || <b>T2 · Construcción.</b> Para cada $r$ entre $0$ y $180$ hay <b>un solo</b> rayo que forma ese ángulo, de cada lado de la recta. || <b>T3 · Adición.</b> Si $D$ está en el interior de $\ang ABC$, entonces $\med(\ang ABD)+\med(\ang DBC)=\med(\ang ABC)$. || <b>T4 · Suplemento.</b> Los ángulos de un par lineal suman $180$.
-@reto despues:e2-2-4 | Dos respuestas | - | 5 | $A$, $B$ y $C$ están en una recta, con $AB=7$ y $BC=3$. ¿Cuánto mide $AC$? | Depende del orden. || Si $A{-}B{-}C$: $AC=7+3=10$. || Si $A{-}C{-}B$: $AC=7-3=4$. || $B{-}A{-}C$ es imposible, porque $BC<AB$.
 @reto despues:e2-2-6 | Coordenadas y puntos medios | - | 4 | En una regla, $A$ tiene coordenada $-3$ y $B$, coordenada $5$. Hallen el punto medio de $\seg{AB}$ y el punto $C$ tal que $B$ es punto medio de $\seg{AC}$. | El punto medio tiene coordenada $\frac{-3+5}{2}=1$. || Si $C$ tiene coordenada $c$: $\frac{-3+c}{2}=5$. || $c=13$.
 @reto despues:e2-3-6 | Dos rectas que se cortan | cruz | 5 | Hallen los cuatro ángulos. | Son opuestos por el vértice: $4x-10=2x+30$. || $x=20$, y cada uno mide $70\grado$. || Los otros dos miden $180\grado-70\grado=110\grado$.
 @vf despues:e2-3-8 | Pregunta de salida: ¿verdadero o falso? | 8 | Dos ángulos suplementarios forman siempre un par lineal. | Falso. Pueden estar en lugares distintos: solo importa que sumen $180\grado$. || Un segmento tiene un único punto medio. | Verdadero. Lo probamos con la regla. || Si $AB+BC=AC$, entonces $B$ está entre $A$ y $C$. | Verdadero. Es la definición, si son tres puntos distintos.
-@pregunta antes:e3-2-2 | Copiar un triángulo por teléfono | - | 6 | Dibujen un triángulo sin mostrarlo. Tienen que dictárselo a un compañero para que haga una copia exacta. || ¿Cuántas medidas le dictan? ¿Hacen falta las seis? || ¿Sirven tres cualesquiera?
 @ejemplo despues:e3-2-2 | La mariposa | mariposa | 6 | $M$ es punto medio de $\seg{AB}$ y también de $\seg{CD}$. Pruebe que $\seg{AC}\cong\seg{BD}$. | $\seg{AM}\cong\seg{MB}$ y $\seg{CM}\cong\seg{MD}$, por ser $M$ punto medio. || $\ang AMC\cong\ang BMD$: opuestos por el vértice. || Por L-A-L, $\tri AMC\cong\tri BMD$. || Partes correspondientes: $\seg{AC}\cong\seg{BD}$.
 @reto despues:e3-2-7 | Dos puntos en la base | isode | 6 | En $\tri ABC$, $\seg{AB}\cong\seg{AC}$. En la base se marcan $D$ y $E$ con $\seg{BD}\cong\seg{CE}$. Prueben que $\seg{AD}\cong\seg{AE}$. | $\ang B\cong\ang C$: son los ángulos de la base. || $\tri ABD\cong\tri ACE$ por L-A-L: $\seg{AB}\cong\seg{AC}$, $\ang B\cong\ang C$, $\seg{BD}\cong\seg{CE}$. || Partes correspondientes: $\seg{AD}\cong\seg{AE}$.
 @reto despues:e3-2-8 | La cometa | cometa | 5 | $\seg{AB}\cong\seg{AD}$ y $\seg{CB}\cong\seg{CD}$. Prueben que $\rayo{AC}$ biseca al ángulo $\ang BAD$. | $\tri ABC$ y $\tri ADC$ comparten el lado $\seg{AC}$. || Por L-L-L son congruentes. || $\ang BAC\cong\ang DAC$: $\rayo{AC}$ es la bisectriz.
-@pregunta antes:e3-2-4 | Doblar un isósceles | - | 4 | Recorten un triángulo con dos lados iguales y dóblenlo por la mitad. ¿Qué coincide con qué? || ¿Qué propiedad de los ángulos sugiere el doblez? || Reto: probarla <b>sin doblar</b> ni trazar nada.
 @mueve recta-real antes:e2-2-6 | La regla y el punto medio | Muevan $A$ y $B$. ¿Cómo se calcula la coordenada del punto medio a partir de las otras dos?
 @mueve opuestos-vertice antes:e2-3-6 | Dos rectas en movimiento | Giren las rectas. ¿Cuáles ángulos son siempre iguales? ¿Cómo lo explicarían sin medir?
+@gran inicio | Reto para empezar | Tres pueblos | pueblos | $A$, $B$ y $C$ están en una carretera recta. De $A$ a $B$ hay $7$ km, y de $B$ a $C$ hay $3$ km. ¿Cuánto hay de $A$ a $C$? || [ ] $10$ km || [ ] $4$ km || [x] No se puede saber || !Si $B$ está entre $A$ y $C$, son $10$ km. || Pero si $C$ está entre $A$ y $B$, son $4$. Falta decir el <b>orden</b>. | 4
+@visual e2-2-9 | convexa | Una figura es <b>convexa</b> si al unir dos de sus puntos nunca nos salimos. || El círculo es convexo: muevan $P$ y $Q$, el segmento $\seg{PQ}$ siempre queda adentro. || Esta no: basta <b>un</b> par de puntos cuyo segmento se sale.
+@voto antes:e2-2-12 | ¿Por dónde sale la recta? | pasch | Una recta entra a un triángulo por el lado $\seg{AB}$, sin pasar por los vértices. ¿Qué pasa después? || [ ] Se puede quedar adentro || [x] Sale por $\seg{AC}$ o por $\seg{BC}$ || [ ] Sale por los otros dos lados || !Sale por <b>exactamente uno</b> de los otros dos. Euclides lo usaba sin decirlo: es el teorema de Pasch. | 2
+@visual e2-3-4 | clases | Abramos el ángulo y leamos su medida. || <b>Agudo:</b> mide menos de $90\grado$. || <b>Recto:</b> mide $90\grado$. || <b>Obtuso:</b> mide más de $90\grado$. Dos ángulos son <b>congruentes</b> si tienen la misma medida.
+@visual e2-3-5 | pares | ¿Cómo pueden estar dos ángulos? || <b>Adyacentes:</b> mismo vértice, un lado común y sin interior en común. || <b>Par lineal:</b> adyacentes y con los otros lados opuestos. Suman $180\grado$. || <b>Opuestos por el vértice:</b> los lados de uno son los rayos opuestos a los del otro.
+@gran antes:S2 | Reto para empezar | Un triángulo por teléfono | telefono | Quieren que un compañero haga una <b>copia exacta</b> de este triángulo, sin verlo. ¿Cuántas medidas le dictan? || [ ] Las seis: tres lados y tres ángulos || [ ] Tres, cualesquiera || [x] Tres, bien escogidas | 5
+@visual e3-1-4 | notables | Desde $A$ salen tres segmentos famosos. || <b>Mediana:</b> llega al punto medio $M$ del lado. || <b>Bisectriz:</b> parte el ángulo en dos iguales. || <b>Altura:</b> llega perpendicular a la recta del lado. ¿Cuándo coinciden las tres? Muevan $A$.
+@gran antes:e3-2-2 | Volvamos al teléfono | Tres medidas bastan | telefono2 | Dictemos, y que el otro dibuje. || Un <b>lado</b>. || El <b>ángulo</b> en uno de sus extremos. || El otro <b>lado</b> de ese ángulo. || Ya no hay nada que escoger: el triángulo se cierra de <b>una sola</b> manera. || Con tres ángulos no basta: salen copias de todos los tamaños.
+@visualmas antes:e3-2-4 | Doblar un isósceles | doblar | Un triángulo con $\seg{AB}\cong\seg{AC}$. || Lo doblamos por la mitad. ¿Qué va a coincidir con qué? || $C$ cae sobre $B$: los ángulos de la base <b>coinciden</b>. Ahora hay que probarlo sin doblar.
+@escena t=No existe un criterio lado-lado-ángulo | lla
+@metas 1 | Hoy: medir distancias y ángulos, y decir con precisión qué está entre qué.
+@metas 2 | Hoy: saber cuándo dos triángulos son iguales sin medirlo todo.
+@limpia
