@@ -288,7 +288,7 @@ def pagina(f,sem,en):
     return S
 pag={}
 for d in('clase','en/clase'):
-    for f in sorted(glob.glob(f'{ORI}/{d}/semana*.html')):
+    for f in sorted(glob.glob(f'{ORI}/{d}/semana'+os.environ.get('SEM','*')+'.html')):
         sem=int(f[-7:-5]); pag[f'{d}/{os.path.basename(f)}']=pagina(f,sem,d[:2]=='en')
 print('ideas sin usar',set(IDEAS)-usadas)
 json.dump(KTX,open('/tmp/k.json','w')); subprocess.run(['node',os.path.join(os.path.dirname(os.path.abspath(__file__)),'katexlote.js'),'/tmp/k.json','/tmp/k2.json'],check=True); KAT=json.load(open('/tmp/k2.json'))

@@ -41,6 +41,23 @@ def aplica(S,sem,rk,figura,cita):
     def base(tit,tipo,mn,txt,izq): 
         pl=re.sub(r'\$([^$]*)\$',r'\1',tit); return '<section class="slide bloque g-%s" data-titulo="%s" data-tipo="bloque">%s<div class="sc"><div class="dentro"><div class="cols"><div>%s</div><div class="figu"><figure class="fig interp"></figure></div></div></div></div></section>'%(tipo,pl,enc(tit,tipo,mn,txt),izq)
     def pasos(L): return ''.join('<li class="f paso">%s</li>'%rk(x) for x in L)
+    vis={}
+    escn=lambda n:'<div class="escn no-avanza" data-escena="%s"></div>'%n
+    def frases(t):
+        o=''; op=''; k=0; n=0
+        def suelta():
+            nonlocal o,op
+            if op: o+='<div class="voto">%s</div>'%op; op=''
+        for x in t.split(' || '):
+            m=re.match(r'\[([ x])\]\s*(.*)',x)
+            if m: op+='<button type="button" class="op%s"><i>%s</i><span>%s</span></button>'%(' si' if m[1]=='x' else '','ABCD'[k],rk(m[2])); k+=1; continue
+            suelta(); cl=[]
+            if n: cl.append('f')
+            if x[0]=='!': cl.append('resuelve'); x=x[1:].strip()
+            if x[0]=='=': cl.append('formula'); x=x[1:].strip()
+            o+='<p class="%s">%s</p>'%(' '.join(cl),rk(x)); n+=1
+        suelta(); return o
+    lienzo=lambda e,t:'<div class="lienzo"><div>%s</div><div class="guia">%s</div></div>'%(escn(e),frases(t))
     for l in open(f):
         l=l.strip()
         if not l or l[0]=='#': continue
@@ -77,6 +94,37 @@ def aplica(S,sem,rk,figura,cita):
             it=resto.split(' | ',3)[3].split(' || '); pares=[]
             for x in it: a,b=x.split(' | '); pares.append((a,b))
             pone(C[0],'<section class="slide bloque g-reto" data-titulo="%s" data-tipo="bloque">%s<div class="sc"><div class="dentro"><ol class="vf">%s</ol></div></div></section>'%(C[1],enc(C[1],'reto',C[2],'Salida'),''.join('<li><div>%s</div><div class="f resp %s">%s</div></li>'%(rk(a),'v' if b.startswith('Verd') else 'n',rk(re.sub(r'^(\w+)\.',r'<b>\1.</b>',b))) for a,b in pares)))
+        elif cab=='escena':
+            r=busca(C[0]); q=r.select_one('.figu') or r.select_one('.cols'); q.clear(); q.append(P(escn(C[1])))
+            if r.select_one('.cols.una'): raise SystemExit('sin figura: '+C[0])
+        elif cab=='visual':   # la lámina del libro se vuelve figura grande + frases
+            r=busca(C[0]); a=r.select_one('.caja .btit a'); r['class']=['slide','bloque','visual']; c=r.select_one('.sc > .dentro'); ids=r.select_one('.caja[id]')['id']
+            c.clear(); c.append(P(lienzo(C[1],C[2]))); r.select_one('.escn')['id']='v-'+ids
+            if a: a.string='Texto completo en el libro'; r.select_one('.guia').append(P('<div class="fuente"></div>').div); r.select_one('.fuente').append(a)
+            vis[C[0]]=r
+        elif cab in('visualmas','voto'):   # lámina nueva, después (o antes) de otra
+            d=C[0]; w,k=d.split(':',1) if ':' in d else ('despues',d); r=vis.get(k) if k in vis else busca(k); h=r.select_one('.st .kick').get_text()
+            ch='<button type="button" class="chip pregunta crono" data-min="%s" title="Cronómetro (C)">Votemos · %s min</button>'%(C[4],C[4]) if cab=='voto' else ''
+            n=P('<section class="slide bloque visual" data-titulo="%s" data-tipo="bloque"><header class="st">%s<h2>%s</h2><span class="kick">%s</span></header><div class="sc"><div class="dentro">%s</div></div></section>'%(C[1],ch,rk(C[1]),h,lienzo(C[2],C[3]))).section
+            if w=='antes': r.insert_before(n)
+            else: (ult.get('v'+k) or r).insert_after(n); ult['v'+k]=n
+        elif cab=='gran':   # momento grande, a pantalla completa
+            ch=' <button type="button" class="chip pregunta crono" data-min="%s" title="Cronómetro (C)">%s min</button>'%(C[5],C[5]) if len(C)>5 else ''
+            n=P('<section class="slide gran" data-titulo="%s" data-tipo="oscura"><div class="sc sin-ajuste"><div class="dentro">%s<div class="guia"><div class="sobre">%s%s</div><h2>%s</h2>%s</div></div></div></section>'%(C[2],escn(C[3]),C[1],ch,rk(C[2]),frases(C[4]))).section
+            w,k=C[0].split(':',1) if ':' in C[0] else ('despues','')
+            r=S.select_one('section.portada') if C[0]=='inicio' else S.select('section.sesion')[int(k[1:])-1] if k[0]=='S' else vis.get(k) or busca(k)
+            (r.insert_before if w=='antes' else r.insert_after)(n)
+        elif cab=='metas':
+            S.select('section.sesion')[int(C[0])-1].select_one('.dentro').append(P('<p class="metas">%s</p>'%rk(C[1])))
+        elif cab=='limpia':
+            for s in S.select('section.s-agenda, section.gancho')+[x for x in S.select('section.oscura') if x.select_one('.num-g')]: s.decompose()
+            for s in S.select('section.seccion'):
+                x=s.find_next_sibling('section')
+                while x and not x.select_one('.st .kick'): x=x.find_next_sibling('section')
+                x.select_one('.st .kick')['class']=['kick','nueva']; s.decompose()
+            for c in S.select('.g-reto .chip.reto, .g-pregunta .chip.pregunta'):
+                m=re.search(r'(\d+) min',c.get_text())
+                if m and 'crono' not in c['class']: c.name='button'; c['type']='button'; c['class']=c['class']+['crono']; c['data-min']=m[1]; c['title']='Cronómetro (C)'
         else: raise SystemExit('orden desconocida: '+cab)
     for s in S.select('section.slide'):
         if s.select_one('.prueba:not(.solucion)') and not s.select_one('.chip'): print('SIN MARCAR',sem,s['data-titulo'])
@@ -84,3 +132,14 @@ def aplica(S,sem,rk,figura,cita):
     for s in S.select('section.slide'):
         t=s.get_text()
         if sem==4 and (('Existencia (ya probada) y unicidad' in t) or ('relación de equivalencia' in t and 's-texto' in s['class']) or s.get('data-titulo')=='Observación'): s.decompose()
+    E={x['data-escena'] for x in S.select('[data-escena]')}
+    if E:
+        falta=[x for x in E if 'REG.%s '%x not in open('/home/claude/salzate-cloud.github.io/geometria-basica/clase/assets/escenas-%02d.js'%sem).read()]
+        if falta: raise SystemExit('semana %d: falta la escena %s'%(sem,falta))
+    if E:   # etiquetas de las escenas, compuestas con LaTeX, y sus dos archivos
+        js=open('/home/claude/salzate-cloud.github.io/geometria-basica/clase/assets/escenas-%02d.js'%sem).read()
+        T=sorted({m.replace('\\\\','\\').replace("\\'","'") for m in re.findall(r"'(\$(?:[^'\\]|\\.)+\$)'",js)})
+        esc=lambda s:s.replace('&','&amp;').replace('"','&quot;').replace('<','&lt;')
+        S.body.select_one('script[src]').insert_before(P('<div id="escenas-tex" hidden>%s</div>'%''.join('<span data-k="%s">%s</span>'%(esc(x),rk0(x)) for x in T)))
+        S.select_one('script[src*="assets/clase.js"]').insert_after(P('<script src="assets/escenas.js?v=1"></script><script src="assets/escenas-%02d.js?v=1"></script>'%sem))
+        S.select_one('link[href*="clase-base.css"]').insert_after(P('<link href="assets/escenas.css?v=1" rel="stylesheet"/>'))
